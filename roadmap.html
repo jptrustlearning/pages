@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="mood2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>JPT Roadmap — 90 วัน สู่พอร์ตการลงทุนที่ยั่งยืน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./jp-settings.js?v=1776968647"></script>
 <style>
@@ -2200,13 +2200,123 @@ body > * { position: relative; z-index: 1; }
   background: linear-gradient(90deg, #D4AF37, #F4E4BA); color: #1a0a0e; border-color: #F4E4BA;
 }
 </style>
+<style id="mood2-css">
+/* ===== A364 · Roadmap mood เลือดหมูแบบเว็บ (จูน 2 ธ.ค. 2026 11:56 "ต่อไปหน้า roadmap" → 12:14 "ลงมือทำทั้งหมดเลย")
+   แผ่นความคืบหน้าวงแหวนทอง · การ์ดบทเรียนวันนี้ · แท็บ Cycle · วงกลมเลขวัน 30 วันต่อ Cycle (แทนปฏิทินรายเดือน)
+   ของเดิมที่ไม่ใช้ซ่อนด้วย .m2-hide — markup + JS + id เดิมยังอยู่ครบ (JS เดิมยังเขียนค่าลง id เดิม) · หน้ารายละเอียดวัน / ตั้งค่า / JPT Framework ไม่แตะ
+   ย้อนทั้งชุด = cp roadmap-backup-v30.html roadmap.html ===== */
+html.mood2{background:#1a0a0e}
+body.mood2{background:transparent;font-family:'IBM Plex Sans Thai','Sarabun','Anuphan',sans-serif}
+body.mood2::before{position:fixed;top:0;right:0;bottom:0;left:0;height:auto;z-index:-1;opacity:1;-webkit-mask-image:none;mask-image:none;
+  background:radial-gradient(90% 30% at 80% 6%,rgba(212,175,55,.10) 0%,rgba(212,175,55,0) 60%),linear-gradient(160deg,#1a0a0e 0%,#2d1018 28%,#3a1520 48%,#2d1018 70%,#1a0a0e 100%)}
+body.mood2 .m2-hide{display:none!important}
+body.mood2 .m2-rule{display:block;width:40px;height:2px;margin-top:12px;background:linear-gradient(90deg,#B8892A,#E8C766,#B8892A)}
+body.mood2 .m2-eyebrow{font-family:'Cinzel','IBM Plex Sans Thai',serif;font-weight:500;font-size:11.5px;letter-spacing:3px;line-height:1.5;color:#EBC872}
+body.mood2 .m2-wrap{max-width:720px;margin:0 auto;padding:22px 16px 0}
+/* หัวหน้า */
+body.mood2 .m2-rm-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+body.mood2 .m2-title{margin:6px 0 0;font-weight:300;font-size:26px;line-height:1.3;color:#FFFFFF}
+body.mood2 .m2-ibtn{flex:none;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);color:#E8C766;display:flex;align-items:center;justify-content:center;cursor:pointer}
+body.mood2 .m2-ibtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* แผ่นความคืบหน้า */
+body.mood2 .m2-prog{display:flex;align-items:center;gap:20px;margin-top:18px;padding:20px 22px;border-radius:20px;
+  background:linear-gradient(160deg,rgba(40,14,21,.92) 0%,rgba(58,21,32,.86) 50%,rgba(26,10,14,.95) 100%);border:1px solid rgba(212,175,55,.4);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+body.mood2 .m2-ring{position:relative;flex:none;width:108px;height:108px}
+body.mood2 .m2-ring svg{display:block}
+body.mood2 .m2-ring-c{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.mood2 .m2-ring-c span{font-weight:200;font-size:28px;line-height:1;color:#FFFFFF}
+body.mood2 .m2-ring-c small{margin-top:5px;font-size:11.5px;font-weight:300;color:rgba(255,255,255,.72)}
+body.mood2 .m2-prog-tx{min-width:0}
+body.mood2 .m2-prog-title{margin-top:4px;font-size:17px;font-weight:300;line-height:1.35;color:#FFFFFF}
+body.mood2 .m2-prog-sub{margin-top:6px;font-size:13px;font-weight:300;color:rgba(255,255,255,.72)}
+/* การ์ดบทเรียนวันนี้ */
+body.mood2 .m2-lesson{margin-top:18px;padding:18px 18px 16px;border-radius:18px;background:#FFFDF8;border:1px solid rgba(212,175,55,.4);box-shadow:0 24px 56px rgba(0,0,0,.4)}
+body.mood2 .m2-l-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.4;color:#6E4C55}
+body.mood2 .m2-l-tag{flex:none;padding:2px 10px;border-radius:999px;border:1px solid rgba(184,137,42,.55);font-size:11.5px;font-weight:500;color:#8C6100;white-space:nowrap}
+body.mood2 .m2-l-title{margin-top:8px;font-size:18px;font-weight:500;line-height:1.4;color:#1E0C11}
+body.mood2 .m2-l-sub{margin-top:4px;font-size:12.5px;line-height:1.5;color:#6E4C55}
+body.mood2 .m2-l-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;margin-top:14px;border-radius:999px;background:#3A1520;border:1px solid #B8892A;font-family:inherit;font-size:14.5px;font-weight:500;color:#FFFFFF;cursor:pointer}
+body.mood2 .m2-l-btn i{font-style:normal;color:#E8C766}
+body.mood2 .m2-l-btn:active{background:#2D1018}
+/* แท็บ Cycle */
+body.mood2 .cycles-nav{margin-top:8px;padding:10px 16px;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .2s ease}
+body.mood2 .cycles-nav.m2-stuck{background:rgba(26,10,14,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.mood2 .cycles-tabs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:688px;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3)}
+body.mood2 .cycle-tab{min-width:0;gap:1px;padding:9px 4px;border-radius:12px;border:1px solid transparent;background:transparent;box-shadow:none;font-family:inherit}
+body.mood2 .cycle-tab::after{display:none}
+body.mood2 .cycle-tab:hover{transform:none;box-shadow:none;border-color:transparent}
+body.mood2 .cycle-tab .ct-num{font-family:inherit;font-size:13.5px;font-weight:500;line-height:1.4;color:#FFFFFF}
+body.mood2 .cycle-tab .ct-range{font-family:inherit;font-size:11.5px;font-weight:400;letter-spacing:0;opacity:1;color:rgba(255,255,255,.62)}
+body.mood2 .cycle-tab.active,body.mood2 .cycle-tab.active:hover{background:#F3EBDC;border-color:#B8892A;box-shadow:none}
+body.mood2 .cycle-tab.active .ct-num{color:#3A1520}
+body.mood2 .cycle-tab.active .ct-range{color:#6E4C55;opacity:1}
+/* วงกลมเลขวัน */
+body.mood2 .container{padding:6px 16px 96px}
+body.mood2 .login-banner{box-sizing:border-box;width:calc(100% - 32px);max-width:688px;margin:8px auto 0;padding:12px 16px;line-height:1.55;background:#F3EBDC;border:1px solid rgba(193,69,69,.35);border-radius:14px;color:#7A2323;font-size:13px}
+body.mood2 .dg-range{margin:14px 0 0;text-align:center;font-size:12px;font-weight:300;color:rgba(255,255,255,.66)}
+body.mood2 .dg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 0;margin-top:16px}
+body.mood2 .dg-cell{justify-self:center;position:relative;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:transparent;font-family:inherit;font-size:16px;font-weight:300;color:rgba(255,255,255,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.mood2 .dg-cell .cal-status{display:none}
+body.mood2 .dg-cell.missed{border:1px dashed rgba(255,154,143,.65);color:#FFB4AA;font-weight:400}
+body.mood2 .dg-cell.done{border-color:#F3EBDC;background:#F3EBDC;color:#3A1520;font-weight:500}
+body.mood2 .dg-cell.today{border:2px solid #E8C766;background:rgba(232,199,102,.12);color:#FFFFFF;font-weight:500;box-shadow:0 0 22px rgba(232,199,102,.35)}
+body.mood2 .dg-cell.today.done{background:#F3EBDC;color:#3A1520}
+body.mood2 .dg-cell.jp-day::after{content:'';position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(232,199,102,.75)}
+body.mood2 .dg-cell.jp-day.done::after{background:#B8892A}
+body.mood2 .dg-cell:focus-visible,body.mood2 .m2-ibtn:focus-visible,body.mood2 .m2-l-btn:focus-visible,body.mood2 .cycle-tab:focus-visible{outline:2px solid #E8C766;outline-offset:3px}
+body.mood2 .m2-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:20px;font-size:12px;font-weight:300;color:rgba(255,255,255,.75)}
+body.mood2 .m2-legend span{display:inline-flex;align-items:center;gap:6px}
+body.mood2 .m2-legend i{box-sizing:border-box;width:10px;height:10px;border-radius:50%}
+body.mood2 .m2-legend .l-done{background:#F3EBDC}
+body.mood2 .m2-legend .l-today{border:2px solid #E8C766}
+body.mood2 .m2-legend .l-miss{border:1px dashed rgba(255,154,143,.8)}
+body.mood2 .m2-legend .l-lock{border:1px solid rgba(255,255,255,.35)}
+body.mood2 .m2-note{margin:10px 0 0;text-align:center;font-size:11.5px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.55)}
+body.mood2 .fab{background:#3A1520;border:1px solid rgba(212,175,55,.55);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+body.mood2 #jpt-toast{background:#FFFDF8;border:1px solid rgba(184,137,42,.6);color:#1E0C11;font-family:inherit;font-weight:400;letter-spacing:0;box-shadow:0 18px 40px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+</style>
   <!-- JP Trust hard auth-gate (redirect to login if no session) -->
   <script src="./jp-gate.js?v=1783134367"></script>
 </head>
-<body>
+<body class="mood2">
+<!-- ===== A364 · ส่วนบนแบบใหม่ (mood เลือดหมู) ===== -->
+<div class="m2-wrap">
+  <header class="m2-rm-top">
+    <div>
+      <div class="m2-eyebrow">ROADMAP 90 วัน</div>
+      <h1 class="m2-title">สู่พอร์ตการลงทุนที่ยั่งยืน</h1>
+      <span class="m2-rule" aria-hidden="true"></span>
+    </div>
+    <button type="button" class="m2-ibtn" onclick="openRoadmapSettings()" aria-label="ตั้งค่า Roadmap (วันเริ่มต้น)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+    </button>
+  </header>
+
+  <section class="m2-prog" aria-label="ความคืบหน้า">
+    <div class="m2-ring" id="m2Ring" role="img" aria-label="ความคืบหน้ารอบนี้">
+      <svg width="108" height="108" viewBox="0 0 108 108" aria-hidden="true">
+        <circle cx="54" cy="54" r="46" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/>
+        <circle id="m2Arc" cx="54" cy="54" r="46" fill="none" stroke="#E8C766" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 289.03" transform="rotate(-90 54 54)"/>
+      </svg>
+      <div class="m2-ring-c"><span id="m2Pct">0%</span><small><b id="m2Done" style="font-weight:inherit">0</b> / 30 วัน</small></div>
+    </div>
+    <div class="m2-prog-tx">
+      <div class="m2-eyebrow" id="m2Cycle" style="font-size:11px;letter-spacing:2.5px">CYCLE 1</div>
+      <div class="m2-prog-title" id="m2CycleTitle">Foundation — พื้นฐาน</div>
+      <div class="m2-prog-sub" id="m2Today">&nbsp;</div>
+    </div>
+  </section>
+
+  <section class="m2-lesson" aria-label="บทเรียนวันนี้">
+    <div class="m2-l-row"><span id="m2LMeta">บทเรียนวันนี้</span><span class="m2-l-tag" id="m2LPhase" hidden></span></div>
+    <div class="m2-l-title" id="m2LTitle">กำลังโหลดบทเรียน</div>
+    <div class="m2-l-sub" id="m2LSub">&nbsp;</div>
+    <button type="button" class="m2-l-btn" id="m2LBtn" onclick="m2LessonGo()"><span id="m2LBtnTx">เริ่มบทเรียน</span><i aria-hidden="true">›</i></button>
+  </section>
+</div>
 
 <!-- ===== HERO ===== -->
-<div class="hero">
+<div class="hero m2-hide">
   <div class="hero-inner">
     <div class="hero-label">JP Trust Learning</div>
     <h1 class="hero-title">Roadmap <span class="th">90 วัน</span><br><span class="th hero-title-sub">สู่พอร์ตการลงทุนที่ยั่งยืน</span></h1>
@@ -2242,14 +2352,14 @@ body > * { position: relative; z-index: 1; }
 
 
 <!-- ===== QUOTE — between Planning Toolkit and JPTrust Learning ===== -->
-<section class="brand-quote">
+<section class="brand-quote m2-hide">
   <span class="bq-mark bq-open">“</span>
   <span class="bq-text">Discipline Today, Freedom Tomorrow.</span>
   <span class="bq-mark bq-close">”</span>
 </section>
 
 <!-- ===== JPTRUST LEARNING SECTION (calendar + progress) ===== -->
-<section class="learning-section">
+<section class="learning-section m2-hide">
 
   <!-- Cycle Progress card (full width) — settings gear floats top-right -->
   <div class="hero-cards single">
@@ -2306,7 +2416,7 @@ body > * { position: relative; z-index: 1; }
 </nav>
 
 <!-- ===== STATUS LEGEND ===== -->
-<div style="max-width: 900px; margin: 14px auto 0; padding: 0 18px;">
+<div class="m2-hide" style="max-width: 900px; margin: 14px auto 0; padding: 0 18px;">
   <div class="legend-row">
     <div class="lg-item">
       <span class="lg-dot lg-today"></span>
@@ -2335,7 +2445,7 @@ body > * { position: relative; z-index: 1; }
 
 <!-- ===== MAIN: CALENDAR PER CYCLE ===== -->
 <div id="loginBanner" class="login-banner" style="display:none;">
-  ⚠️ คุณยังไม่ได้ login — สามารถอ่านเนื้อหาได้ แต่ความคืบหน้าจะไม่ถูกบันทึก
+  คุณยังไม่ได้ login — สามารถอ่านเนื้อหาได้ แต่ความคืบหน้าจะไม่ถูกบันทึก
 </div>
 
 <main class="container">
@@ -2343,8 +2453,17 @@ body > * { position: relative; z-index: 1; }
   <div class="cycle-panel" id="cyclePanel-2"></div>
   <div class="cycle-panel" id="cyclePanel-3"></div>
 
+  <!-- A364 · คำอธิบายสัญลักษณ์ของวงกลมเลขวัน -->
+  <div class="m2-legend" aria-hidden="true">
+    <span><i class="l-done"></i>เรียนแล้ว</span>
+    <span><i class="l-today"></i>วันนี้</span>
+    <span><i class="l-miss"></i>ยังไม่ได้ทำ</span>
+    <span><i class="l-lock"></i>ยังไม่ถึง</span>
+  </div>
+  <p class="m2-note">จุดทองใต้เลข = JP Day ทุก 7 วัน หยุดเทรดเพื่อทบทวน</p>
+
   <!-- Today summary card -->
-  <div class="today-card" id="todayCard">
+  <div class="today-card m2-hide" id="todayCard">
     <div class="tc-badge">
       <div class="tc-day-num" id="tcDayNum">—</div>
       <div class="tc-day-label" id="tcDayLabel">รอเริ่มต้น</div>
@@ -2880,7 +2999,36 @@ function monthsBetween(sd, ed) {
   return months;
 }
 
+// A364 — วงกลมเลขวัน 30 วันต่อ Cycle (ปฏิทินรายเดือนเดิมเก็บไว้ข้างล่างในชื่อ renderCalendarForCycle_month)
+function m2DayLabel(d, st) {
+  const th = { locked: 'ยังไม่ถึง', completed: 'เรียนแล้ว', today: 'วันนี้ ยังไม่ได้ทำ', missed: 'ยังไม่ได้ทำ' }[st] || '';
+  return 'Day ' + d + ' · ' + formatThaiDate(dateForDay(d)) + (th ? ' · ' + th : '') + (d % 7 === 0 ? ' · JP Day' : '');
+}
 function renderCalendarForCycle(cycle) {
+  const startDay = (cycle - 1) * ROADMAP_CONFIG.cycleDays + 1;
+  const endDay = cycle * ROADMAP_CONFIG.cycleDays;
+  const fmt = d => `${d.getDate()} ${THAI_MONTHS_SHORT[d.getMonth()]} ${(d.getFullYear() + 543) % 100}`;
+  const today = startOfDay(new Date());
+  let html = `<div class="dg-range">Cycle ${cycle} · ${fmt(dateForDay(startDay))} — ${fmt(dateForDay(endDay))}</div>`;
+  html += `<div class="dg" role="group" aria-label="Cycle ${cycle} · Day ${startDay} ถึง ${endDay}">`;
+  for (let d = startDay; d <= endDay; d++) {
+    const st = getDayState(d);
+    let cls = 'dg-cell';
+    if (sameDate(dateForDay(d), today)) cls += ' today';
+    if (d % 7 === 0) cls += ' jp-day';
+    if (st === 'locked') cls += ' locked';
+    else if (st === 'completed') cls += ' done';
+    else if (st === 'missed') cls += ' missed';
+    const click = st === 'locked'
+      ? `onclick="onLockedDayTap(${d})" aria-disabled="true"`
+      : `onclick="openDayModal(${d})"`;
+    html += `<button type="button" class="${cls}" data-day="${d}" ${click} aria-label="${m2DayLabel(d, st)}"><span class="dg-n">${d}</span><span class="cal-status" aria-hidden="true">${statusIconSvg(st)}</span></button>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderCalendarForCycle_month(cycle) {
   const startDay = (cycle - 1) * ROADMAP_CONFIG.cycleDays + 1;
   const endDay = cycle * ROADMAP_CONFIG.cycleDays;
   const sd = dateForDay(startDay);
@@ -3080,6 +3228,7 @@ function updateCycleProgress() {
   }
   renderProgressBar(done);
   renderProgressRing(getCurrentCycle(), done);   // A188
+  try { m2Sync(); } catch (e) { console.warn('[roadmap] m2Sync', e); }   // A364
 }
 
 // A188 — การ์ด Your Progress (วงแหวน) · ทั้ง 3 กลุ่มรวมกัน = 30 วันของรอบปัจจุบันเสมอ
@@ -3177,7 +3326,7 @@ function onTodayClick() {
 }
 
 function onBellClick() {
-  jptToast('🔔 การแจ้งเตือน · เร็วๆ นี้');
+  jptToast('การแจ้งเตือน · เร็วๆ นี้');
 }
 
 // ========================================
@@ -3219,9 +3368,9 @@ function formatThaiDate(d) {
 function saveRoadmapSettings() {
   const input = document.getElementById('rmsStartDate');
   const v = input.value;
-  if (!v) { jptToast('⚠️ กรุณาเลือกวันเริ่มต้น'); return; }
+  if (!v) { jptToast('กรุณาเลือกวันเริ่มต้น'); return; }
   const d = new Date(v);
-  if (isNaN(d.getTime())) { jptToast('⚠️ วันที่ไม่ถูกต้อง'); return; }
+  if (isNaN(d.getTime())) { jptToast('วันที่ไม่ถูกต้อง'); return; }
   setStartDate(d);
   closeRoadmapSettings();
   // Re-render with new dates
@@ -3232,7 +3381,7 @@ function saveRoadmapSettings() {
   if (cur && cur >= 1 && cur <= 3) {
     switchCycle(cur);
   }
-  jptToast('✅ บันทึกวันเริ่มต้นเรียบร้อย');
+  jptToast('บันทึกวันเริ่มต้นเรียบร้อย');
 }
 
 
@@ -3387,6 +3536,7 @@ function refreshDayCell(day) {
     else if (st === 'missed') el.classList.add('missed');
     const s = el.querySelector('.cal-status');
     if (s) s.innerHTML = statusIconSvg(st);
+    if (el.classList.contains('dg-cell')) el.setAttribute('aria-label', m2DayLabel(day, st));   // A364
   });
 }
 
@@ -3593,6 +3743,107 @@ document.addEventListener('keydown', (e) => {
     const dm = document.getElementById('dayModal');
     if (dm && dm.classList.contains('open')) closeDayModal();
   }
+});
+</script>
+
+<script id="mood2-js">
+// ===== A364 · Roadmap mood เลือดหมู — แผ่นความคืบหน้า + การ์ดบทเรียนวันนี้ =====
+// อ่านค่าจากฟังก์ชันเดิมทั้งหมด (getCurrentCycle · doneDaysInCycle · dayForToday · MODULES) ไม่เก็บสถานะของตัวเอง
+// เรียกจากท้าย updateCycleProgress() (วาดใหม่ · ติ๊ก · บันทึก · ข้ามวัน) และหลังโหลดเนื้อหา 90 วันเสร็จ
+var m2LessonAct = 'today';   // today | settings | last
+
+function m2Sync() {
+  var total = ROADMAP_CONFIG.cycleDays;
+  var cycle = getCurrentCycle();
+  var done = doneDaysInCycle(cycle);
+  var pct = Math.round(done / total * 100);
+  var C = 2 * Math.PI * 46;
+  var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+
+  var arc = document.getElementById('m2Arc');
+  if (arc) arc.setAttribute('stroke-dasharray', (C * done / total).toFixed(2) + ' ' + C.toFixed(2));
+  set('m2Pct', pct + '%');
+  set('m2Done', done);
+  set('m2Cycle', 'CYCLE ' + cycle);
+  set('m2CycleTitle', (CYCLE_META[cycle] || {}).title || '');
+  var ring = document.getElementById('m2Ring');
+  if (ring) ring.setAttribute('aria-label', 'Cycle ' + cycle + ' เรียนแล้ว ' + done + ' จาก ' + total + ' วัน');
+
+  var t = dayForToday();
+  var today = startOfDay(new Date());
+  var start = getStartDate();
+  var phase = document.getElementById('m2LPhase');
+  var showPhase = function (txt) { if (!phase) return; if (txt) { phase.textContent = txt; phase.hidden = false; } else { phase.hidden = true; } };
+
+  if (t == null && today < start) {            // ยังไม่ถึงวันเริ่ม
+    var diff = Math.round((start - today) / 86400000);
+    set('m2Today', 'เริ่ม ' + formatThaiDate(start));
+    set('m2LMeta', 'ยังไม่เริ่ม');
+    showPhase('');
+    set('m2LTitle', 'Roadmap เริ่มในอีก ' + diff + ' วัน');
+    set('m2LSub', 'Day 1 = ' + formatThaiDate(start) + ' · เปลี่ยนวันเริ่มต้นได้');
+    set('m2LBtnTx', 'ตั้งค่าวันเริ่มต้น');
+    m2LessonAct = 'settings';
+    return;
+  }
+  if (t == null) {                              // ครบ 90 วันแล้ว
+    set('m2Today', 'ครบ 90 วันแล้ว');
+    set('m2LMeta', 'ครบ 90 วันแล้ว');
+    showPhase('');
+    set('m2LTitle', 'ทบทวนบทเรียนที่ผ่านมา');
+    set('m2LSub', 'เปิดดูบทเรียนเดิมได้ทุกวันจากวงกลมด้านล่าง');
+    set('m2LBtnTx', 'เปิดบทเรียน Day ' + ROADMAP_CONFIG.totalDays);
+    m2LessonAct = 'last';
+    return;
+  }
+
+  set('m2Today', 'วันนี้ Day ' + t + ' จาก ' + ROADMAP_CONFIG.totalDays);
+  set('m2LMeta', 'บทเรียนวันนี้ · Day ' + t);
+  set('m2LBtnTx', isDayDone(t) ? 'ทบทวนบทเรียน' : 'เริ่มบทเรียน');
+  m2LessonAct = 'today';
+  var mod = MODULES ? MODULES[String(t)] : null;
+  if (mod) {
+    showPhase(PHASE_TAG[mod.phase] || mod.phaseTitle || '');
+    set('m2LTitle', mod.title || ('Day ' + t));
+    set('m2LSub', 'ชุดที่ ' + mod.block + ' · ' + mod.topic + ' · ' + (mod.minutes || 20) + ' นาที');
+  } else {
+    showPhase('');
+    set('m2LTitle', MODULES ? ('Day ' + t) : 'กำลังโหลดบทเรียน');
+    set('m2LSub', MODULES ? 'ยังไม่มีเนื้อหาสำหรับวันนี้' : ' ');
+  }
+}
+
+function m2LessonGo() {
+  if (m2LessonAct === 'settings') { openRoadmapSettings(); return; }
+  if (m2LessonAct === 'last') { openDayModal(ROADMAP_CONFIG.totalDays); return; }
+  onTodayClick();
+}
+
+// เนื้อหา 90 วันโหลดเสร็จทีหลังการวาดครั้งแรกได้ → เติมชื่อบทเรียนเมื่อมาถึง (โหลดไม่สำเร็จ = บอกบนการ์ด ปุ่มยังกดลองใหม่ได้)
+document.addEventListener('DOMContentLoaded', function () {
+  loadModules().then(function (m) {
+    try {
+      m2Sync();
+      if (!m && dayForToday() != null) {
+        document.getElementById('m2LTitle').textContent = 'Day ' + dayForToday();
+        document.getElementById('m2LSub').textContent = 'โหลดเนื้อหาไม่สำเร็จ แตะปุ่มเพื่อลองใหม่';
+      }
+    } catch (e) { console.warn('[roadmap] m2Sync', e); }
+  });
+});
+
+// แถบแท็บ Cycle: โปร่งเมื่ออยู่ที่เดิม · มีพื้นเข้มเฉพาะตอนเลื่อนแล้วติดขอบบน (ตัวจับตำแหน่งสูง 1px วางไว้เหนือแถบ)
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('.cycles-nav');
+  if (!nav || !('IntersectionObserver' in window)) { if (nav) nav.classList.add('m2-stuck'); return; }
+  var s = document.createElement('div');
+  s.setAttribute('aria-hidden', 'true');
+  s.style.cssText = 'height:1px;margin-bottom:-1px;pointer-events:none';
+  nav.parentNode.insertBefore(s, nav);
+  new IntersectionObserver(function (es) {
+    var e = es[0];
+    nav.classList.toggle('m2-stuck', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }, { threshold: 0 }).observe(s);
 });
 </script>
 

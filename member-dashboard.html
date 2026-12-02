@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="mood2">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="pwa-icons/icon-192x192.png">
     <link rel="apple-touch-icon" sizes="152x152" href="pwa-icons/icon-152x152.png">
     <link rel="apple-touch-icon" sizes="384x384" href="pwa-icons/icon-384x384.png">
-    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@200;300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@200;300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -1070,8 +1070,250 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
 .scan-menu button svg{width:15px;height:15px;stroke:var(--gold-dark);opacity:0;flex-shrink:0}
 .scan-menu button.on svg{opacity:1}
 </style>
+<style id="mood2-css">
+/* ===== A364 · mood เลือดหมูแบบเว็บทั้งแอป (จูน 2 ธ.ค. 2026 12:14 "ลงมือทำทั้งหมดเลยครับ แล้วอย่าลืม back up อันเก่าด้วย")
+   แบบที่จูนรับ: Home เรียบหรู + การ์ดเดิมโทน B · Lab บล็อกไอคอนทอง · News Insight สไลด์อัตโนมัติ · More 3 หมวด + เมนูลัดปรับแต่งได้
+   ทุกกติกาอยู่ใต้ body.mood2 — ย้อนทั้งชุด = เอา class="mood2" ออกจาก <html> และ <body> (หรือ cp member-dashboard-backup-v320.html)
+   ของเดิมที่ไม่ใช้บนหน้าแล้วซ่อนด้วย .m2-hide (markup + JS เดิมยังอยู่ครบ) ===== */
+html.mood2{background:#1a0a0e}
+body.mood2{background:transparent}
+body.mood2::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(90% 30% at 80% 6%,rgba(212,175,55,.10) 0%,rgba(212,175,55,0) 60%),linear-gradient(160deg,#1a0a0e 0%,#2d1018 28%,#3a1520 48%,#2d1018 70%,#1a0a0e 100%)}
+body.mood2 .m2-hide{display:none!important}
+body.mood2 .topbar,body.mood2 #screen-home,body.mood2 #screen-lab,body.mood2 #screen-news,body.mood2 #screen-more{font-family:'IBM Plex Sans Thai','Sarabun','Anuphan',sans-serif}
+
+/* ---------- แถบบน ---------- */
+body.mood2 .topbar{background:linear-gradient(180deg,rgba(26,10,14,.95) 0%,rgba(26,10,14,.88) 72%,rgba(26,10,14,.62) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none}
+body.mood2 .avatar{background:#3A1520;border:1px solid rgba(232,199,102,.7);box-shadow:none;font-weight:600;font-size:15px;letter-spacing:1px}
+body.mood2 .greeting{color:rgba(255,255,255,.7);font-weight:300;font-size:12.5px}
+body.mood2 .user-name{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#FFFFFF;color:#FFFFFF;font-weight:300;font-size:18px;letter-spacing:0;text-shadow:none}
+body.mood2 .refresh-btn{color:#E8C766;opacity:1}
+body.mood2 .icon-btn{background:rgba(255,255,255,.07);border-color:rgba(212,175,55,.38)}
+body.mood2 .icon-btn svg{color:#FFFFFF}
+body.mood2 .notif-dot{background:#E8C766;border-color:#2D1018}
+
+/* ---------- หัวข้อบนพื้นเข้ม (ใช้ร่วมทุกหน้า) ---------- */
+body.mood2 .section-title{color:#FFFFFF;font-weight:300;font-size:20px}
+body.mood2 .section-link{color:#E8C766}
+body.mood2 .m2-rule{display:block;width:40px;height:2px;margin-top:10px;background:linear-gradient(90deg,#B8892A,#E8C766,#B8892A)}
+body.mood2 .m2-eyebrow{font-family:'Cinzel',serif;font-weight:500;font-size:11.5px;letter-spacing:3.5px;color:#EBC872}
+body.mood2 .m2-title{margin:6px 0 0;font-weight:300;font-size:28px;line-height:1.3;color:#FFFFFF}
+body.mood2 .m2-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 2px 14px}
+body.mood2 .m2-h h2{margin:0;font-weight:300;font-size:26px;line-height:1.3;color:#FFFFFF}
+body.mood2 .m2-h-meta{font-size:12px;font-weight:300;line-height:1.5;text-align:right;color:rgba(255,255,255,.72);white-space:nowrap}
+body.mood2 .m2-note{display:block;width:100%;margin:18px 0 0;padding:6px 0;border:0;background:transparent;font-family:inherit;text-align:center;font-size:11.5px;font-weight:400;line-height:1.5;color:rgba(255,255,255,.62)}
+body.mood2 button.m2-note{cursor:pointer}
+body.mood2 .logout-btn{background:#F3EBDC;border-color:rgba(198,40,40,.35)}
+
+/* ---------- เมนูล่าง ---------- */
+body.mood2 .bottom-nav{background:linear-gradient(180deg,#22090f 0%,#14070c 100%);border-color:rgba(212,175,55,.4);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+
+/* ================= HOME ================= */
+body.mood2 #screen-home::before{height:520px;opacity:.62;background:linear-gradient(180deg,rgba(26,10,14,.5) 0%,rgba(45,16,24,.32) 45%,rgba(45,16,24,0) 100%),url('home-hero-blur.jpg?v=20261202') center 30%/cover no-repeat}
+body.mood2 #screen-news::before,body.mood2 #screen-lab::before{display:none}
+body.mood2 .reward-card{border:1px solid rgba(212,175,55,.45);border-radius:18px!important;box-shadow:0 30px 70px rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.35)}
+/* การ์ด MY POINTS โทน B (นุ่มลง) — ภาพเดิมไม่แก้ · ปรับด้วยสีทับ · เปลี่ยนโทน: แก้ 2 บรรทัดนี้ (A = เอาออกทั้งคู่) */
+body.mood2 .reward-card>img{filter:saturate(.82) brightness(.9)}
+body.mood2 .reward-card::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(120,60,70,.55) 100%);mix-blend-mode:multiply}
+body.mood2 .rc-guide-link{display:none}
+body.mood2 .home-content{padding:18px 16px 24px}
+body.mood2 #screen-lab .screen-content,body.mood2 #screen-news .screen-content,body.mood2 #screen-more .screen-content{padding-left:16px;padding-right:16px}
+body.mood2 .install-banner-home,body.mood2 .expiry-banner{background:#F3EBDC}
+body.mood2 .expiry-banner.expired{background:#F8E3DE}
+body.mood2 .expiry-banner.pending{background:#E6EEF5}
+body.mood2 .quick-actions{margin-bottom:6px}
+body.mood2 .quick-actions .quick-action{font-family:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.26);box-shadow:none;border-radius:16px;padding:14px 4px 12px;min-width:0}
+body.mood2 .quick-actions .quick-action:active{box-shadow:none;background:rgba(255,255,255,.12)}
+body.mood2 .quick-actions .qa-icon{width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid rgba(232,199,102,.6);box-shadow:none;display:flex;align-items:center;justify-content:center}
+body.mood2 .quick-actions .qa-icon svg{width:21px;height:21px;color:#EBC872;stroke:#EBC872;stroke-width:1.4}
+body.mood2 .quick-actions .qa-label{display:block;color:#FFFFFF;font-weight:400;font-size:11.5px;line-height:1.3}
+body.mood2 .quick-actions .m2-qa-empty{background:transparent;border-style:dashed;border-color:rgba(232,199,102,.5)}
+body.mood2 .quick-actions .m2-qa-empty .qa-icon{border-style:dashed}
+body.mood2 .quick-actions .m2-qa-empty .qa-label{color:rgba(255,255,255,.75)}
+body.mood2 .m2-home-links{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px}
+body.mood2 .m2-home-links button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 2px;border:0;background:transparent;font-family:inherit;font-size:12.5px;font-weight:300;color:rgba(255,255,255,.8);cursor:pointer}
+body.mood2 .m2-home-links svg{width:16px;height:16px;stroke:#E8C766;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body.mood2 .m2-home-links i{font-style:normal;color:#E8C766}
+body.mood2 .ticker-tape-wrapper{background:#1E0C11;border-color:rgba(212,175,55,.32);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.3);margin:4px 0 0}
+body.mood2 .ticker-owl-badge{width:30px;background:linear-gradient(270deg,#1E0C11 40%,rgba(30,12,17,.85) 80%,transparent 100%)}
+body.mood2 .ticker-live-text{display:none}
+/* สแกนเนอร์: การ์ดครีมใบเดียว · Bullish/Neutral/Bearish เป็นแถบแท็บ */
+body.mood2 #ptk-scanner{background:#FFFDF8;border:1px solid rgba(212,175,55,.4);border-radius:18px;box-shadow:0 24px 56px rgba(0,0,0,.4);overflow:hidden}
+body.mood2 #ptk-scanner .scan-head,body.mood2 #ptk-scanner .scan-filters{display:none}
+body.mood2 .scan-stats{gap:0;margin:0;border-bottom:1px solid #EADCC8}
+body.mood2 .scan-stat{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:5px;min-height:0;padding:12px 6px 10px;border-radius:0;text-align:center;background:transparent;border:0;border-bottom:2px solid transparent;box-shadow:none}
+body.mood2 .scan-stat.sel{background:#FBF4EA;border:0;border-bottom:2px solid #3A1520;box-shadow:none}
+body.mood2 .scan-stat .sl{flex:0 0 100%;font-size:11.5px;font-weight:500;letter-spacing:0}
+body.mood2 .scan-stat.bull .sl{color:#1E7A46}body.mood2 .scan-stat.neu .sl{color:#7A5A0C}body.mood2 .scan-stat.bear .sl{color:#A8322E}
+body.mood2 .scan-stat .sv{font-family:inherit;font-weight:300;font-size:19px;line-height:1.3;margin-top:2px;color:#1E0C11!important}
+body.mood2 .scan-stat .sp{font-size:11.5px;font-weight:400;margin:0;color:#6E4C55!important}
+body.mood2 .scan-stat .spark{display:none}
+body.mood2 .scan-tbl{table-layout:fixed}
+body.mood2 .scan-tbl th:nth-child(1){width:38px}body.mood2 .scan-tbl th:nth-child(3){width:98px}body.mood2 .scan-tbl th:nth-child(4){width:84px}
+body.mood2 .scan-tbl thead th{padding:9px 4px 7px;font-size:11px;font-weight:500;color:#6E4C55;border-bottom:1px solid #F0E6D6}
+body.mood2 .scan-tbl th:first-child,body.mood2 .scan-tbl td:first-child{padding-left:16px}
+body.mood2 .scan-tbl th:last-child,body.mood2 .scan-tbl td:last-child{padding-right:16px}
+body.mood2 .scan-tbl tbody td{padding:10px 4px;border-bottom:1px solid #F0E6D6}
+body.mood2 .t-rank{font-weight:400;color:#6E4C55}
+body.mood2 .t-badge{width:28px;height:28px;box-shadow:none;border:1px solid #EADCC8}
+body.mood2 .t-sym{min-width:0}
+body.mood2 .t-id{flex:1;min-width:0;display:flex;flex-direction:column}
+body.mood2 .t-tk{font-size:13.5px;font-weight:600;color:#1E0C11}
+body.mood2 .t-co{font-size:11px;color:#6E4C55;max-width:100%}
+body.mood2 .t-trend{font-size:12px;font-weight:500;white-space:nowrap}
+body.mood2 .t-mom{font-size:12.5px;font-weight:500}
+body.mood2 .scan-all{margin:0;border:0;border-top:1px solid #EADCC8;border-radius:0;background:transparent;box-shadow:none;font-family:inherit;font-weight:500;color:#3A1520}
+
+/* ================= LAB ================= */
+body.mood2 #screen-lab .placeholder-hero{margin:14px 16px 0;padding:24px 22px 22px;border-radius:20px;border:1px solid rgba(212,175,55,.4);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);
+  background:linear-gradient(160deg,rgba(40,14,21,.84) 0%,rgba(58,21,32,.74) 50%,rgba(26,10,14,.9) 100%),url('lab-hero-bg.jpg?v=1783496563') center/cover no-repeat}
+body.mood2 #screen-lab .balance-label{font-weight:500;font-size:11.5px;letter-spacing:3.5px;color:#EBC872;margin-bottom:6px}
+body.mood2 #screen-lab .balance-row{gap:10px;margin:0}
+body.mood2 #screen-lab .balance-amount{font-family:inherit;font-weight:200;font-size:60px;color:#FFFFFF}
+body.mood2 #screen-lab .balance-currency{font-weight:300;font-size:18px;color:rgba(255,255,255,.86)}
+body.mood2 #screen-lab .balance-change{display:none}
+body.mood2 .lab-section-head{display:block;margin:26px 2px 14px;pointer-events:none}
+body.mood2 .lab-section-title{font-family:inherit;font-weight:300;font-size:25px;line-height:1.3;color:#FFFFFF}
+body.mood2 .lab-section-title::after{content:'';display:block;width:40px;height:2px;margin-top:10px;background:linear-gradient(90deg,#B8892A,#E8C766,#B8892A)}
+body.mood2 .lab-head-right{display:none}
+body.mood2 .lab-sec-body,body.mood2 .lab-sec-body.collapsed{max-height:none!important;opacity:1!important;overflow:visible!important}
+body.mood2 .lab-chips{gap:4px;padding:4px;margin-bottom:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3)}
+body.mood2 .lab-chip{display:block;padding:9px 4px;border-radius:12px;background:transparent;border:1px solid transparent;box-shadow:none;text-align:center}
+body.mood2 .lab-chip svg{display:none}
+body.mood2 .lab-chip .chip-title{font-size:13.5px;font-weight:500;color:#FFFFFF}
+body.mood2 .lab-chip .chip-sub{margin-top:1px;font-size:11.5px;font-weight:400;color:rgba(255,255,255,.62)}
+body.mood2 .lab-chip.active{background:#F3EBDC;border-color:#B8892A;box-shadow:none}
+body.mood2 .lab-chip.active .chip-title{color:#3A1520}
+body.mood2 .lab-chip.active .chip-sub{color:#6E4C55}
+/* บล็อกครีม 2 คอลัมน์ · ไอคอนเส้นทอง (JS เดิมสั่ง display inline: shelf=flex · lsx=block · strategy-card=grid → จัดผังให้เข้ากับค่านั้น ห้ามใส่ !important ที่ display) */
+body.mood2 #labStrategyList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+body.mood2 .lab-shelf-grid{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:12px;margin:0}
+body.mood2 .lsx-card{flex:1 1 calc(50% - 6px);min-width:0;padding:22px 12px 20px;background:#FFFDF8;border:0;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+body.mood2 .lsx-card.m2-wide{flex-basis:100%}
+body.mood2 .lsx-head{flex-direction:column;align-items:center;text-align:center;gap:10px}
+body.mood2 .strategy-card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px;padding:22px 12px 20px;background:#FFFDF8;border:0;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+body.mood2 .strategy-card.m2-wide{grid-column:1/-1}
+body.mood2 .sc-icon,body.mood2 .lsx-icon,body.mood2 .lc-icon,body.mood2 .cs-plus{width:auto;height:auto;border-radius:0;background:none;border:0;box-shadow:none;color:#A87D1E}
+body.mood2 .sc-icon svg,body.mood2 .lsx-icon svg,body.mood2 .lc-icon svg,body.mood2 .cs-plus svg{width:30px;height:30px;stroke-width:1.5;display:block}
+body.mood2 .sc-meta{align-items:center;gap:4px;overflow:visible}
+body.mood2 .sc-title,body.mood2 .lsx-title,body.mood2 .lc-title,body.mood2 .cs-title,body.mood2 .m2-b-t,body.mood2 .sc-sub,body.mood2 .lsx-sub,body.mood2 .m2-b-s{text-wrap:balance}
+body.mood2 .sc-title,body.mood2 .lsx-title{font-size:15px;font-weight:500;line-height:1.35;color:#1E0C11;white-space:normal;overflow:visible;letter-spacing:0}
+body.mood2 .lsx-title b{display:none}
+body.mood2 .sc-sub,body.mood2 .lsx-sub{margin-top:4px;font-size:12.5px;font-weight:300;line-height:1.45;color:#6E4C55;white-space:normal;overflow:visible}
+body.mood2 .strategy-card .sc-tag,body.mood2 .strategy-card .sc-status,body.mood2 .lsx-card .sc-status,body.mood2 .sc-spark,body.mood2 .sc-arrow,body.mood2 .lsx-chev{display:none}
+body.mood2 .lab-more{margin-top:8px;background:transparent;border:0;color:rgba(255,255,255,.82);font-weight:300;font-size:13px}
+body.mood2 .library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+body.mood2 .library-card{gap:10px;padding:22px 12px 20px;background:#FFFDF8;border:0;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+body.mood2 .lc-title{margin:0;font-size:15px;font-weight:500;line-height:1.35;color:#1E0C11}
+body.mood2 .lc-sub{font-size:12.5px;font-weight:300;line-height:1.45;color:#6E4C55;text-align:center}
+body.mood2 .lc-status{display:none}
+body.mood2 .create-strategy-cta{flex-direction:column;align-items:center;text-align:center;gap:10px;margin:0;padding:22px 12px 20px;background:#FFFDF8;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.28);color:#1E0C11}
+body.mood2 .create-strategy-cta::after{display:none}
+body.mood2 .cs-text{flex:none;width:100%}
+body.mood2 .cs-title-row{flex-direction:column;align-items:center;gap:6px;margin:0 0 4px}
+body.mood2 .cs-title{font-family:inherit;font-size:15px;font-weight:500;line-height:1.35;letter-spacing:0;color:#1E0C11}
+body.mood2 .cs-count-badge,body.mood2 .cs-count-badge.empty{background:transparent;border:1px solid #E2D2BA;color:#6E4C55;font-family:inherit;font-weight:400}
+body.mood2 .cs-desc{font-size:12.5px;font-weight:300;line-height:1.45;color:#6E4C55}
+body.mood2 .cs-arrow{display:none}
+
+/* ================= NEWS ================= */
+body.mood2 .news-search-header{padding:22px 16px 4px}
+body.mood2 .m2-news-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.mood2 .m2-news-top .m2-title{margin:0;font-size:30px;line-height:1.2}
+body.mood2 .m2-news-btns{display:flex;gap:10px}
+body.mood2 .m2-ibtn{flex:none;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);color:#E8C766;display:flex;align-items:center;justify-content:center;cursor:pointer}
+body.mood2 .m2-ibtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.mood2 .m2-ibtn.on{background:#F3EBDC;border-color:#B8892A;color:#3A1520}
+body.mood2 .news-search-box{display:none;margin-top:16px;background:rgba(255,255,255,.07);border-color:rgba(212,175,55,.35);border-radius:999px;padding:11px 16px;box-shadow:none}
+body.mood2 .news-search-box.open{display:flex}
+body.mood2 .news-search-box>svg{color:#E8C766;stroke:#E8C766}
+body.mood2 .news-search-input{font-family:inherit;color:#FFFFFF}
+body.mood2 .news-search-input::placeholder{color:rgba(255,255,255,.5)}
+body.mood2 .news-search-clear{background:rgba(255,255,255,.14);color:#FFFFFF}
+body.mood2 .news-time-filter{display:none;gap:8px;margin-top:14px}
+body.mood2 .news-time-filter.open{display:flex}
+body.mood2 .time-chip{padding:8px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.3);background:transparent;color:rgba(255,255,255,.85);font-family:inherit;font-size:13px;font-weight:400}
+body.mood2 .time-chip.active{background:#F3EBDC;border-color:#B8892A;color:#3A1520;font-weight:500;box-shadow:none}
+body.mood2 #screen-news .screen-content{padding-top:18px}
+body.mood2 #screen-news .news-refresh-btn{display:none}
+body.mood2 #screen-news .news-sect-hd{margin:0 2px}
+body.mood2 #screen-news .news-sect-label{font-family:inherit;font-size:12px;font-weight:300;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.66)}
+body.mood2 #screen-news .m2-newsh .news-sect-label{margin:6px 0 12px;font-size:22px;line-height:1.3;color:#FFFFFF}
+body.mood2 .movers-as-of{margin:2px 2px 0;font-family:inherit;font-size:11px;font-weight:300;letter-spacing:0;color:rgba(255,255,255,.5)}
+body.mood2 #screen-news .news-empty{color:rgba(255,255,255,.72)}
+/* Insight: แผ่นลอยเลือดหมู ทีละประเด็น เลื่อนเอง */
+body.mood2 .ins2{margin:0 0 22px;padding:20px 20px 16px;border-radius:20px;font-family:inherit;
+  background:linear-gradient(160deg,rgba(40,14,21,.92) 0%,rgba(58,21,32,.86) 50%,rgba(26,10,14,.95) 100%);border:1px solid rgba(212,175,55,.4);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+body.mood2 .ins2-h{margin:0;gap:12px;justify-content:space-between;align-items:baseline}
+body.mood2 .ins2-h h3{font-family:'Cinzel','IBM Plex Sans Thai',serif;font-weight:500;font-size:11.5px;letter-spacing:3px;line-height:1.5;color:#EBC872;text-transform:uppercase}
+body.mood2 .ins2-h h3 span{font-family:'IBM Plex Sans Thai',sans-serif;font-size:12.5px;font-weight:400;letter-spacing:.5px}
+body.mood2 .ins2-cnt{margin:0;font-size:12px;font-weight:300;color:rgba(255,255,255,.6)}
+body.mood2 .ins2-rail{gap:0;margin:14px 0 0;padding:0;scroll-padding:0}
+body.mood2 .ins2-rail:focus-visible{outline:2px solid #E8C766;outline-offset:4px;border-radius:8px}
+body.mood2 .ins2-sl{flex:0 0 100%;min-height:54px;padding:0 6px 0 0;border-radius:0;background:none;box-shadow:none}
+body.mood2 .ins2-sl-t{font-size:16px;font-weight:300;line-height:1.65;color:#FFFFFF}
+body.mood2 .ins2-foot{display:flex;align-items:center;margin-top:8px}
+body.mood2 .ins2-dots{justify-content:flex-start;gap:6px;margin:0}
+body.mood2 .ins2-dots button{width:8px;height:5px;background:rgba(255,255,255,.28)}
+body.mood2 .ins2-dots button.on{width:22px;background:#E8C766}
+body.mood2 .ins2-pos{margin-left:auto;font-size:12px;font-weight:300;color:rgba(255,255,255,.55)}
+body.mood2 .ins2-tone{margin-top:10px;padding:12px 0 0;background:none;border-radius:0;box-shadow:none;border-top:1px solid rgba(212,175,55,.3);flex-wrap:nowrap}
+body.mood2 .ins2-tone .lab{font-weight:300;color:rgba(255,255,255,.75)}
+body.mood2 .ins2-tone .lab b{font-weight:500}
+body.mood2 .ins2-tone .lab b.u{color:#86DDA2}body.mood2 .ins2-tone .lab b.d{color:#FF9A8F}body.mood2 .ins2-tone .lab b.x{color:#E8C766}
+body.mood2 .ins2-bar{min-width:60px;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
+body.mood2 .ins2-bar .u{background:#6FCF97}body.mood2 .ins2-bar .n{background:rgba(255,255,255,.35)}body.mood2 .ins2-bar .d{background:#E57373}
+body.mood2 .ins2-tone .cnt{display:none}
+/* หุ้นในข่าว: ชิปบรรทัดเดียว */
+body.mood2 .movers{gap:8px;min-height:0;margin:10px 0 24px;padding:0}
+body.mood2 .mover{width:auto;display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.28);box-shadow:none;cursor:default}
+body.mood2 .mover:hover{transform:none;box-shadow:none}
+body.mood2 .mover-hd{margin:0}
+body.mood2 .mover-logo,body.mood2 .mover-arrow,body.mood2 .mover-pct-sub,body.mood2 .mover-price,body.mood2 .mover-spark{display:none}
+body.mood2 .mover-tk{font-family:inherit;font-size:13px;font-weight:600;letter-spacing:0;color:#FFFFFF}
+body.mood2 .mover-pct{margin:0;font-family:inherit;font-size:13px;letter-spacing:0;color:#86DDA2}
+body.mood2 .mover-pct.dn{color:#FF9A8F}
+/* ข่าวล่าสุด: รายการในการ์ดครีมใบเดียว */
+body.mood2 .m2-newslist{border-radius:18px;background:#FFFDF8;border:1px solid rgba(212,175,55,.4);box-shadow:0 24px 56px rgba(0,0,0,.4);overflow:hidden}
+body.mood2 .m2-newslist .news-dash-card{display:block;padding:15px 16px;background:transparent;border:0;border-top:1px solid #F0E6D6;border-radius:0;box-shadow:none}
+body.mood2 .m2-newslist .news-dash-card:first-child{border-top:0}
+body.mood2 .m2-newslist .news-dash-card:active{transform:none;background:#FBF4EA}
+body.mood2 .m2-newslist .news-dash-title{min-height:0;margin:0;font-family:inherit;font-size:14.5px;font-weight:500;line-height:1.5;letter-spacing:0;color:#1E0C11}
+body.mood2 .m2-news-meta{margin-top:6px;font-size:12px;line-height:1.4;color:#6E4C55}
+body.mood2 .m2-news-meta .up{font-weight:500;color:#1E7A46}body.mood2 .m2-news-meta .down{font-weight:500;color:#A8322E}body.mood2 .m2-news-meta .mix{font-weight:500;color:#8C6100}
+body.mood2 .m2-news-all{display:block;width:100%;padding:13px;border:0;border-top:1px solid #EADCC8;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:#3A1520;cursor:pointer}
+
+/* ================= MORE + เมนูลัด ================= */
+body.mood2 .m2-more-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 2px 22px}
+body.mood2 .m2-editbtn{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid #B8892A;background:transparent;font-family:inherit;font-size:13.5px;font-weight:500;color:#FFFFFF;cursor:pointer}
+body.mood2 .m2-editbtn.on{background:#F3EBDC;color:#3A1520}
+body.mood2 .m2-edit-hint{margin:0 0 22px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.32)}
+body.mood2 .m2-edit-hint[hidden]{display:none}
+body.mood2 .m2-eh-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:300;color:#FFFFFF}
+body.mood2 .m2-eh-row b{font-weight:500;color:#E8C766}
+body.mood2 .m2-eh-sub{margin-top:4px;font-size:12px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.7)}
+body.mood2 .m2-eh-msg{font-size:12.5px;line-height:1.5;color:#FFB4AA}
+body.mood2 .m2-eh-msg:not(:empty){margin-top:8px}
+body.mood2 .m2-grp{margin:0 0 24px}
+body.mood2 .m2-grp h2{margin:0 2px 12px;font-weight:300;font-size:20px;line-height:1.3;color:#FFFFFF}
+body.mood2 .m2-blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.mood2 .m2-block{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-width:0;padding:22px 12px 20px;border-radius:16px;border:2px solid transparent;background:#FFFDF8;box-shadow:0 16px 36px rgba(0,0,0,.28);font-family:inherit;color:#1E0C11;cursor:pointer}
+body.mood2 .m2-block:active{background:#FBF4EA}
+body.mood2 .m2-block.m2-wide{grid-column:1/-1}
+body.mood2 .m2-block.is-pin{border-color:#B8892A}
+body.mood2 .m2-block>svg{width:30px;height:30px;fill:none;stroke:#A87D1E;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body.mood2 .m2-b-t{font-size:15px;font-weight:500;line-height:1.35;color:#1E0C11}
+body.mood2 .m2-b-s{font-size:12.5px;font-weight:300;line-height:1.45;color:#6E4C55}
+body.mood2 .m2-pin{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FFFDF8;border:1px solid rgba(168,125,30,.55)}
+body.mood2 .m2-pin svg{width:14px;height:14px;fill:none;stroke:#A87D1E;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.mood2 .m2-block.is-pin .m2-pin{background:#E8C766;border-color:#E8C766}
+body.mood2 .m2-block.is-pin .m2-pin svg{stroke:#3A1520}
+body.mood2 .m2-block:focus-visible,body.mood2 .m2-editbtn:focus-visible,body.mood2 .m2-ibtn:focus-visible,body.mood2 .quick-action:focus-visible,body.mood2 .m2-home-links button:focus-visible{outline:2px solid #E8C766;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body.mood2 .lab-flask{animation:none}}
+</style>
 </head>
-<body>
+<body class="mood2">
 <!-- ===== Migration Popup — shown on old jptrustlearning.github.io URL only ===== -->
 <div class="mig-overlay" id="migOverlay" role="dialog" aria-modal="true" aria-labelledby="migTitle">
     <div class="mig-card">
@@ -1212,11 +1454,16 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="install-banner-text"><div class="install-banner-title" style="color:var(--text-dark-sub)">ติดตั้งแอป JP Trust</div><div class="install-banner-desc" style="color:var(--text-dark-muted)">เพิ่มไอคอนลงหน้าจอมือถือ</div></div>
                 <button class="install-banner-btn">ติดตั้ง</button>
             </div>
-            <div class="quick-actions fade-up fade-up-2">
+            <div class="quick-actions fade-up fade-up-2" id="homeShortcuts"><!-- A364: JS (jptScRender) วาดใหม่ตามเมนูลัดที่สมาชิกเลือก · 4 ปุ่มด้านล่าง = ค่าตั้งต้น / สำรองกรณี JS ไม่ทำงาน -->
                 <div class="quick-action" onclick="openIframe('วางแผนพอร์ตการลงทุน','./portfolio-planner.html?v=1783496563')"><div class="qa-icon bg-burgundy"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3 v9 l9 0"/></svg></span></div><div class="qa-label">Portfolio<br>Planner</div></div>
                 <div class="quick-action" onclick="location.href='/jptrust-toolkit'"><!-- A154.8 · แทน Weekly Momentum (เปิดหน้าต่างเดียวกัน ไม่มีปุ่ม × · Tool&Kit มีปุ่ม ← กลับ) --><div class="qa-icon bg-gold"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4Z"/><path d="M14.7 6.3 18 3l3 3-3.3 3.3"/><circle cx="6.5" cy="6.5" r="3.5"/></svg></span></div><div class="qa-label">Tool&amp;Kit<br>Dashboard</div></div>
                 <div class="quick-action" onclick="window.open('https://app.jptrustlearning.com/port-recorder','_blank','noopener')"><!-- 2 ต.ค. 2569 · แทน 6M Momentum (backup v308) · เปิดแท็บใหม่เหมือนการ์ดใน Tools เพราะ Google Drive login ใช้ใน iframe ไม่ได้ --><div class="qa-icon bg-blue"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3h6v3H9z"/><line x1="8" y1="12" x2="8" y2="17"/><line x1="12" y1="10" x2="12" y2="17"/><line x1="16" y1="14" x2="16" y2="17"/></svg></span></div><div class="qa-label">Portfolio<br>Recorder</div></div>
                 <div class="quick-action" onclick="openIframe('Gold Momentum Dashboard','./gold-momentum-app.html?v=1788330496')"><div class="qa-icon bg-gold"><span class="jpt-icon"><!-- 17 ต.ค. 2569 · ไอคอนแท่งทอง แทนนาฬิกา (แบบ B3) --><svg viewBox="1 3 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h8l-1.6-5H4.6z"/><path d="M13 20h8l-1.6-5h-4.8z"/><path d="M8 13.5h8l-1.6-5H9.6z"/></svg></span></div><div class="qa-label">Gold<br>Dashboard</div></div>
+            </div>
+            <!-- A364: คู่มือการใช้งานย้ายจากบนการ์ด (.rc-guide-link ซ่อนด้วย CSS) มาเป็นลิงก์ใต้ปุ่มลัด + ทางเข้าแก้ไขเมนูลัด -->
+            <div class="m2-home-links fade-up fade-up-2">
+                <button type="button" onclick="openIframe('คู่มือการใช้งาน','./user-guide.html?v=1783496563')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>คู่มือการใช้งาน</button>
+                <button type="button" onclick="jptScEditFromHome()">แก้ไขเมนูลัด <i aria-hidden="true">›</i></button>
             </div>
             <!-- TradingView Ticker Tape Widget -->
             <div class="ticker-tape-wrapper fade-up fade-up-2">
@@ -1225,7 +1472,7 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
               </div>
               <div class="ticker-owl-badge" onclick="event.stopPropagation();return false"><span class="ticker-live-dot"></span><span class="ticker-live-text">LIVE</span></div>
             </div>
-            <div class="about-strip fade-up fade-up-3" onclick="openAboutModal()" role="button" tabindex="0">
+            <div class="about-strip m2-hide fade-up fade-up-3" onclick="openAboutModal()" role="button" tabindex="0">
                 <div class="about-strip-mark"><img src="jpt-owl-logo.png" alt="JP Trust Learning" onerror="this.style.display='none'"></div>
                 <div class="about-strip-text">
                     <div class="about-strip-title">JP Trust Learning</div>
@@ -1233,8 +1480,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 </div>
                 <div class="about-strip-arrow">›</div>
             </div>
-            <div class="section-header fade-up fade-up-3"><div class="section-title">Planning Toolkit</div></div>
-            <div class="ptk-tabs fade-up fade-up-3">
+            <div class="section-header m2-hide fade-up fade-up-3"><div class="section-title">Planning Toolkit</div></div>
+            <!-- A364: หัวข้อเดียว "S&P 500 Scanner" แทนหัวข้อ Planning Toolkit + แท็บ + หัวการ์ด (ชื่อซ้ำ 3 ชั้น) · แท็บ Planning Tools ซ่อน (วางแผนพอร์ต/วางแผนการเงิน อยู่ในหน้า More) -->
+            <div class="m2-h fade-up fade-up-3"><div><h2>S&amp;P 500 Scanner</h2><span class="m2-rule" aria-hidden="true"></span></div><div class="m2-h-meta"><span id="scanTotal2">—</span> หุ้น<br>อัปเดต <span id="scanAsOf2">—</span></div></div>
+            <div class="ptk-tabs m2-hide fade-up fade-up-3">
                 <button class="ptk-tab active" data-ptk="scanner">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>S&amp;P 500 Scanner</button>
                 <button class="ptk-tab" data-ptk="planning">
@@ -1261,11 +1510,12 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                     <div class="scan-fbtn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg></div>
                 </div>
                 <table class="scan-tbl">
-                    <thead><tr><th>#</th><th>Symbol</th><th>Company</th><th>Trend</th><th class="r">Momentum</th></tr></thead>
-                    <tbody id="scanRows"><tr><td colspan="5"><div class="scan-msg">กำลังโหลดข้อมูล…</div></td></tr></tbody>
+                    <thead><tr><th>#</th><th>หุ้น</th><th>Trend</th><th class="r">Momentum</th></tr></thead>
+                    <tbody id="scanRows"><tr><td colspan="4"><div class="scan-msg">กำลังโหลดข้อมูล…</div></td></tr></tbody>
                 </table>
                 <button class="scan-all" onclick="openIframe('S&amp;P 500 Scanner','./Free_scannerSP500%20(6).html?v=1783496563')">ดูทั้งหมด ›</button>
             </div>
+            <button type="button" class="m2-note" onclick="openAboutModal()">ไม่ใช่คำแนะนำในการลงทุน · ผลในอดีตไม่ใช่การการันตีผลในอนาคต</button>
             <div class="ptk-panel" id="ptk-planning">
 
             <div class="planning-stack fade-up fade-up-3">
@@ -1301,68 +1551,35 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
     </div>
 
     <div class="screen" id="screen-more"><div class="screen-content" style="padding-top:16px;">
-        <!-- Popular Section -->
-        <div class="section-header"><div class="section-title">Popular</div></div>
-        <div style="background:var(--cream-card);border:1px solid rgba(212,175,55,0.15);border-radius:20px;padding:20px;margin-bottom:24px;box-shadow:0 2px 8px rgba(114,47,55,0.04);position:relative;overflow:hidden;">
-            <div style="position:absolute;bottom:0;left:0;right:0;height:60px;overflow:hidden;opacity:0.15;">
-                <svg viewBox="0 0 400 60" preserveAspectRatio="none" style="width:100%;height:100%;"><path d="M0,40 C50,35 100,20 150,25 C200,30 250,15 300,20 C350,25 400,18 400,22 L400,60 L0,60 Z" fill="#D4AF37"/></svg>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;">
-                <div style="text-align:center;flex:1;"><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-dark);">Gold</div><div style="font-size:11px;color:var(--text-dark-muted);">XAU/USD</div></div>
-                <div style="width:1px;height:30px;background:rgba(212,175,55,0.2);"></div>
-                <div style="text-align:center;flex:1;"><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-dark);">S&P500</div><div style="font-size:11px;color:var(--text-dark-muted);">Scanner</div></div>
-                <div style="width:1px;height:30px;background:rgba(212,175,55,0.2);"></div>
-                <div style="text-align:center;flex:1;"><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-dark);">BTC</div><div style="font-size:11px;color:var(--text-dark-muted);">Bitcoin</div></div>
-            </div>
+        <!-- A364 (จูน 2 ธ.ค. 2026 "อันไหนที่เราใช้น้อยสุด มาจัดหมวดใหม่ได้เลย" + "เมนูลัดให้ปรับแต่งได้ กดเพิ่ม ลบ จาก more"):
+             เครื่องมือทุกตัว 3 หมวด วาดโดย jptMoreRender() จาก JPT_TOOLS · ปุ่มแก้ไขเมนูลัด = แตะบล็อกเพื่อเพิ่ม/เอาออกจากปุ่มลัดหน้า Home (สูงสุด 4)
+             ของเดิมที่ถอดออก (อยู่ครบใน member-dashboard-backup-v320.html): Popular + Courses (ไม่มีปุ่มกดได้) · Bitcoin (เร็วๆ นี้) -->
+        <div class="m2-more-top">
+          <div><div class="m2-eyebrow">ALL TOOLS</div><h1 class="m2-title">เครื่องมือทั้งหมด</h1><span class="m2-rule" aria-hidden="true"></span></div>
+          <button type="button" class="m2-editbtn" id="moreEditBtn" aria-pressed="false" onclick="jptScToggleEdit()">แก้ไขเมนูลัด</button>
         </div>
-
-        <!-- Categories Grid -->
-        <div class="section-header"><div class="section-title">Categories</div></div>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;">
-            <div class="quick-action" onclick="openIframe('Gold Momentum Dashboard','./gold-momentum-app.html?v=1788330496')"><div class="qa-icon" style="background:linear-gradient(135deg,#722F37,#8B2252,#D4AF37);color:#FFF0D4"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span></div><div class="qa-label">Gold</div></div>
-            <div class="quick-action" onclick="openIframe('SP500 Weekly Momentum','./sp500-combined-strategy.html?v=1783496563')"><div class="qa-icon" style="background:linear-gradient(135deg,#722F37,#8B2252,#D4AF37);color:#FFF0D4"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span></div><div class="qa-label">Momentum</div></div>
-            <div class="quick-action coming-soon-item" onclick="btcComingSoon(event)"><div class="qa-icon" style="background:linear-gradient(135deg,#722F37,#8B2252,#D4AF37);color:#FFF0D4"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 8h4a3 3 0 0 1 0 4H9V8z M9 12h4.5a3 3 0 0 1 0 4H9v-4z"/></svg></span></div><div class="qa-label">Bitcoin</div></div>
-            <div class="quick-action" onclick="openIframe('S&P 500 Scanner','./Free_scannerSP500%20(6).html?v=1783496563')"><div class="qa-icon" style="background:linear-gradient(135deg,#722F37,#8B2252,#D4AF37);color:#FFF0D4"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg></span></div><div class="qa-label">Scanner</div></div>
+        <div class="m2-edit-hint" id="moreEditHint" hidden>
+          <div class="m2-eh-row"><span>เมนูลัดหน้า Home</span><b id="moreEditCount">4 / 4</b></div>
+          <div class="m2-eh-sub">แตะเครื่องมือเพื่อเพิ่มหรือเอาออก · เลือกได้สูงสุด 4 อย่าง</div>
+          <div class="m2-eh-msg" id="moreEditMsg" role="status"></div>
         </div>
-
-        <!-- Courses Section -->
-        <div class="section-header"><div class="section-title">Courses</div><div class="section-link">ดูทั้งหมด ›</div></div>
-        <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:16px;margin-bottom:24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;">
-            <div style="min-width:120px;text-align:center;flex-shrink:0;">
-                <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));margin:0 auto 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(212,175,55,0.25);"><span style="color:#fff;font-family:'Cinzel',serif;font-size:11px;font-weight:600;">BASIC</span></div>
-                <div style="font-size:12px;font-weight:500;color:var(--text-dark);">เริ่มต้น</div>
-                <div style="font-size:11px;color:var(--text-dark-muted);">ฟรี</div>
-            </div>
-            <div style="min-width:120px;text-align:center;flex-shrink:0;">
-                <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--burgundy),var(--burgundy-dark));margin:0 auto 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(114,47,55,0.25);"><span style="color:var(--gold-light);font-family:'Cinzel',serif;font-size:11px;font-weight:600;">PRO</span></div>
-                <div style="font-size:12px;font-weight:500;color:var(--text-dark);">Pro Course</div>
-                <div style="font-size:11px;color:var(--text-dark-muted);">Premium</div>
-            </div>
-            <div style="min-width:120px;text-align:center;flex-shrink:0;">
-                <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#3D3228,#1a0a0e);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.2);"><span style="color:var(--gold);font-family:'Cinzel',serif;font-size:10px;font-weight:600;">ELITE</span></div>
-                <div style="font-size:12px;font-weight:500;color:var(--text-dark);">Elite Course</div>
-                <div style="font-size:11px;color:var(--text-dark-muted);">VIP</div>
-            </div>
-        </div>
-
-        <!-- Tools Section -->
-        <div class="section-header"><div class="section-title">Tools</div></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;">
-            <a class="dash-card" href="https://app.jptrustlearning.com/port-recorder" target="_blank" rel="noopener" style="text-decoration:none;"><div class="dash-card-icon"><span class="jpt-icon" style="width:28px;height:28px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3h6v3H9z"/><line x1="8" y1="12" x2="8" y2="17"/><line x1="12" y1="10" x2="12" y2="17"/><line x1="16" y1="14" x2="16" y2="17"/></svg></span></div><div class="dash-card-title">New Portfolio Recorder</div><div class="dash-card-desc" style="font-weight:300;">เชื่อม Google Drive</div></a>
-            <div class="dash-card" onclick="openIframe('วางแผนการเงินส่วนบุคคล','./finance-planner.html?v=1783496563')"><div class="dash-card-icon"><span class="jpt-icon" style="width:28px;height:28px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span></div><div class="dash-card-title">Financial Plan</div><div class="dash-card-desc">วางแผนการเงิน</div></div>
-            <a class="dash-card" href="/jptrust-toolkit" style="text-decoration:none;"><!-- A154.7 · เปิดในหน้าต่างแอปเดียวกัน (target=_blank = หน้าต่างเบราว์เซอร์ที่มีปุ่ม ×) · Tool&Kit มีปุ่ม ← กลับมาที่นี่ --><div class="dash-card-icon"><span class="jpt-icon" style="width:28px;height:28px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4Z"/><path d="M14.7 6.3 18 3l3 3-3.3 3.3"/><circle cx="6.5" cy="6.5" r="3.5"/></svg></span></div><div class="dash-card-title">JPTrust Tool&amp;Kit</div><div class="dash-card-desc" style="font-weight:300;">เครื่องมือทองคำ &amp; การลงทุน</div></a>
-        </div>
-
-        <!-- Settings section moved to dedicated screen-settings (gear icon top-right) -->
+        <div id="moreTools"></div>
     </div></div>
 
     <div class="screen" id="screen-news">
       <div class="news-search-header">
-        <div class="news-eyebrow">
-          <svg class="spark-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7L12 2zm6 12l.8 2.5L21 17l-2.2.5L18 20l-.8-2.5L15 17l2.2-.5L18 14zM6 14l.6 1.9L8.5 16.5l-1.9.6L6 19l-.6-1.9L3.5 16.5l1.9-.6L6 14z"/></svg>
+        <!-- A364: หัว "News" + ไอคอนค้นหา / ช่วงเวลา (เปิดแผงเดิมด้านล่าง) · หัว News Intelligence เดิมซ่อน -->
+        <div class="m2-news-top">
+          <div><h1 class="m2-title">News</h1><span class="m2-rule" aria-hidden="true"></span></div>
+          <div class="m2-news-btns">
+            <button type="button" class="m2-ibtn" id="newsBtnSearch" aria-label="ค้นหาข่าว" aria-expanded="false" onclick="jptNewsPanel('search')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+            <button type="button" class="m2-ibtn" id="newsBtnTime" aria-label="เลือกช่วงเวลา" aria-expanded="false" onclick="jptNewsPanel('time')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></button>
+          </div>
+        </div>
+        <div class="news-eyebrow m2-hide">
           <div class="news-search-title">News Intelligence</div>
         </div>
-        <div class="news-sub">ข่าวสารที่ขับเคลื่อนตลาด</div>
+        <div class="news-sub m2-hide">ข่าวสารที่ขับเคลื่อนตลาด</div>
         <div class="news-search-box">
           <svg class="news-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" class="news-search-input" id="newsSearchInput" placeholder="ค้นหาข่าว / ticker เช่น NVDA" oninput="filterNewsFeed()">
@@ -1379,8 +1596,9 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
         </div>
       </div>
       <div class="screen-content">
+        <div id="insight"></div>
         <div class="news-sect-hd">
-          <div class="news-sect-label">Market Movers · จากข่าว</div>
+          <div class="news-sect-label">หุ้นในข่าว · เปลี่ยนแปลง 1 สัปดาห์</div>
           <button class="news-refresh-btn" onclick="loadMovers()" title="รีเฟรช">
             <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
           </button>
@@ -1390,10 +1608,9 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
           <div class="news-empty">กำลังโหลดราคา...</div>
         </div>
 
-        <div id="insight"></div>
 
-        <div class="news-sect-hd">
-          <div class="news-sect-label">Latest Dispatches</div>
+        <div class="news-sect-hd m2-newsh">
+          <div class="news-sect-label">ข่าวล่าสุด</div>
           <button class="news-refresh-btn" onclick="loadNewsFeed()" title="รีเฟรช">
             <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
           </button>
@@ -1438,7 +1655,7 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
               <div class="lab-shelf-grid filter-momentum">
                 <a class="lsx-card" onclick="openIframe('กลยุทธ์ Momentum · กระทิงแถวหน้า','./lab-momentum-frontbull.html?v=1786540000','lab')">
                   <div class="lsx-head">
-                    <span class="lsx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 3.5 3.5L21 6"/><polyline points="15 6 21 6 21 12"/></svg></span>
+                    <span class="lsx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
                     <div class="lsx-text">
                       <div class="lsx-title"><b>Momentum</b> กระทิงแถวหน้า</div>
                       <div class="lsx-sub">คัดหุ้นแรงที่สุดของตลาด</div>
@@ -1449,7 +1666,7 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 </a>
                 <a class="lsx-card" onclick="openIframe('กลยุทธ์ Momentum · ผู้ชนะสิบทิศ','./lab-momentum-tenwinds.html?v=1786560000','lab')">
                   <div class="lsx-head">
-                    <span class="lsx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+                    <span class="lsx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
                     <div class="lsx-text">
                       <div class="lsx-title"><b>Momentum</b> ผู้ชนะสิบทิศ</div>
                       <div class="lsx-sub">กระจายหุ้นเด่นให้ครบทุกกลุ่ม</div>
@@ -1460,7 +1677,7 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 </a>
                 <a class="lsx-card" onclick="openIframe('กลยุทธ์ Momentum · ผู้นำอุตสาหกรรมใหญ่','./lab-momentum-sectorlead.html?v=1786560000','lab')">
                   <div class="lsx-head">
-                    <span class="lsx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7l4.4 4L12 4.5l3.6 6.5L20 7v11.5z"/></svg></span>
+                    <span class="lsx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M4 16L3 7l5 4 4-6 4 6 5-4-1 9z"/></svg></span>
                     <div class="lsx-text">
                       <div class="lsx-title"><b>Momentum</b> ผู้นำอุตสาหกรรมใหญ่</div>
                       <div class="lsx-sub">คัดผู้นำของแต่ละอุตสาหกรรมหลัก</div>
@@ -1472,10 +1689,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
               </div>
               <!-- Gold (hidden by default) -->
               <a class="strategy-card filter-gold" style="display:none" onclick="openIframe('ซื้อครั้งเดียว vs ออมทองรายเดือน — Gold','./gold-buyhold-dca.html?v=1786775561','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v5c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6"/><path d="M5 11v5c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-5"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a7 2.5 0 1 0 14 0a7 2.5 0 1 0-14 0M5 7v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V7M5 12v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-5"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">ซื้อครั้งเดียว vs ออมทอง</div>
-                  <div class="sc-sub">Lump Sum vs DCA · Buy &amp; Hold</div>
+                  <div class="sc-sub">Lump Sum vs DCA</div>
                   <span class="sc-tag tag-gold">Gold</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1483,10 +1700,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-gold" style="display:none" onclick="openIframe('Zone Trading · Backtest — Gold','./gold-zone-backtest.html?v=1786598458','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18"/><path d="M3 12h18"/><path d="M3 16h18"/><path d="M7 5v14"/><path d="M17 5v14"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Zone Trading · Backtest</div>
-                  <div class="sc-sub">21 ระดับ · Confluence · Momentum</div>
+                  <div class="sc-sub">21 ระดับ · Confluence</div>
                   <span class="sc-tag tag-gold">Gold</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1494,10 +1711,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-gold" style="display:none" onclick="openIframe('โมเมนตัม 6 เดือน — Gold','./gold-momentum-6m.html?v=1786368937','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-5 4 3 9-9"/><polyline points="15 7 21 7 21 13"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 14h6M9 17h3"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">โมเมนตัม 6 เดือน</div>
-                  <div class="sc-sub">Momentum 6M · Backtest ทองคำ</div>
+                  <div class="sc-sub">Backtest ทองคำ</div>
                   <span class="sc-tag tag-gold">Gold</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1505,7 +1722,7 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-gold" style="display:none" onclick="openIframe('Zone Trading — Multi-TF Pivot &amp; Confluence','./gold-zone-strategy.html?v=1788330496','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18"/><path d="M3 12h18"/><path d="M3 16h18"/><circle cx="14" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M7 4v4M14 10v4M10 16v4"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Zone Trading</div>
                   <div class="sc-sub">Multi-TF Pivot &amp; Confluence</div>
@@ -1516,10 +1733,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-gold" style="display:none" onclick="openIframe('Gold H1 Swing — Sensitivity Analysis','./gold-swing-h1-sensitivity.html?v=1786250873')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-6 4 4 5-7"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0c.9-2 2.4-3 4-3"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Gold H1 Swing</div>
-                  <div class="sc-sub">Sensitivity Analysis (N × TP)</div>
+                  <div class="sc-sub">Sensitivity Analysis</div>
                   <span class="sc-tag tag-gold">Gold</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1527,10 +1744,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-gold" style="display:none" onclick="openIframe('Golden Cross — Gold','./gold-golden-cross.html?v=1786193877','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 7l6 6 4-4 8 8"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18C8 18 10 6 21 6M3 7c6 0 9 11 18 11"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Golden Cross</div>
-                  <div class="sc-sub">SMA 50/200 · Backtest ทองคำ</div>
+                  <div class="sc-sub">SMA 50/200</div>
                   <span class="sc-tag tag-gold">Gold</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1538,10 +1755,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-gold" style="display:none" onclick="openIframe('SMC Patient Hunter — Gold Strategy','./smc-patient-hunter-report.html')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><path d="M8 16l2-2 2 2 3-3"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">SMC Patient Hunter</div>
-                  <div class="sc-sub">Gold H1 Strategy Report</div>
+                  <div class="sc-sub">H1 Strategy Report</div>
                   <span class="sc-tag tag-gold">Gold</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1550,10 +1767,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
               </a>
               <!-- Experiment -->
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('Washout Sniper — S&amp;P 500','./sp500-sniper-washout.html?v=1786898222','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Washout Sniper</div>
-                  <div class="sc-sub">ซุ่มยิงหลังตลาดล้าง · Breadth Trigger + LB6</div>
+                  <div class="sc-sub">ซุ่มยิงหลังตลาดล้าง</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1561,10 +1778,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('Pullback Harvester — S&amp;P 500','./sp500-pullback-harvester.html?v=1787143340','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 6-7 3 3"/><path d="M4 21h16"/><circle cx="8" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Pullback Harvester</div>
-                  <div class="sc-sub">เก็บย่อสองประตู · Clean Dip + Fear Peak · Top10</div>
+                  <div class="sc-sub">เก็บย่อสองประตู</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1572,10 +1789,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('Buy the Dip Compound — S&amp;P 500','./sp500-buy-the-dip-compound.html?v=1787424844','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4M12 8v8M8 12h8"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Buy the Dip Compound</div>
-                  <div class="sc-sub">ซื้อตอนย่อสองประตู · เงินหมุนทบต้นในช่อง FIFO</div>
+                  <div class="sc-sub">เงินหมุนทบต้นในช่อง FIFO</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1583,10 +1800,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('Buy the Dip × ประธานอุตสาหกรรม — S&amp;P 500','./sp500-buy-the-dip-sectorlead.html?v=1787460177','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M2 12c2-3 4-3 6 0"/><path d="M16 12c2-3 4-3 6 0"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11L3 5l4.5 3L12 3l4.5 5L21 5l-1 6zM12 14v7M9 18l3 3 3-3"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Buy the Dip × ประธานอุตสาหกรรม</div>
-                  <div class="sc-sub">จังหวะเข้า–ออกเดิม · หยิบหุ้นเบอร์ 1 ของแต่ละอุตสาหกรรม</div>
+                  <div class="sc-sub">หุ้นเบอร์ 1 ของแต่ละอุตสาหกรรม</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1594,10 +1811,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('Washout Sniper × ประธานอุตสาหกรรม — S&amp;P 500','./sp500-sniper-washout-sectorlead.html?v=1787462118','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M9 21h6"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7L6 3l3 2 3-3 3 3 3-2 1 4zM12 9a6 6 0 1 0 0 12a6 6 0 1 0 0-12M12 12v6M9 15h6"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Washout Sniper × ประธานอุตสาหกรรม</div>
-                  <div class="sc-sub">สัญญาณซุ่มยิงเดิม · หยิบหุ้นเบอร์ 1 ของแต่ละอุตสาหกรรม</div>
+                  <div class="sc-sub">หุ้นเบอร์ 1 ของแต่ละอุตสาหกรรม</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1605,10 +1822,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('Washout Sniper × หุ้นเทค — S&amp;P 500','./sp500-sniper-washout-tech.html?v=1794029565','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Washout Sniper × หุ้นเทค</div>
-                  <div class="sc-sub">ซุ่มยิงเฉพาะหุ้นเทค · เกณฑ์ 22.2% · เทียบ QQQ</div>
+                  <div class="sc-sub">เกณฑ์ 22.2% · เทียบ QQQ</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1616,10 +1833,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('Nasdaq-100 ≤ $50 · แบ่ง 6 ไม้ ยืดตอนหมี','./ndx100-rolling-lb6-hold6_le50_uat.html?v=1790144135','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.6"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7 7.5h.01"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">Nasdaq-100 ราคาไม่เกิน $50</div>
-                  <div class="sc-sub">แบ่ง 6 ไม้ ยืดตอนหมี · เลือกช่วงอันดับได้</div>
+                  <div class="sc-sub">แบ่ง 6 ไม้ ยืดตอนหมี</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1627,10 +1844,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('แบ่ง 6 ไม้ B+ · ขายสเตจ 4 ซื้อ 3 ตัวใหม่','./sp500-rolling-lb6-hold6_bplus_stage4.html?start=2015&amp;v=1794326316','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 9 12 13 8 21 16"/><polyline points="15 16 21 16 21 10"/><line x1="3" y1="20" x2="21" y2="20"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">กระทิง B+ · ขายสเตจ 4</div>
-                  <div class="sc-sub">ขายรายตัวรายสัปดาห์ · ซื้อ 3 ตัวใหม่ · ถือเงินสดเฉพาะ SPY หมี</div>
+                  <div class="sc-sub">ขายรายตัวรายสัปดาห์</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1638,10 +1855,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('ไม้เดียว B+ · ขายสเตจ 4 · เลือกเดือนเริ่ม','./sp500-bplus-stage4-onelot.html?start=2015&amp;v=1794326316','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><polyline points="7 17 10 14 13 16 17 12"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">กระทิง B+ · สเตจ 4 · ไม้เดียว</div>
-                  <div class="sc-sub">เลือกเดือนเริ่ม · ลงทั้งก้อน · ครบรอบรีบาลานซ์ด้วยเงินก้อนเดิม</div>
+                  <div class="sc-sub">ลงทั้งก้อน · เลือกเดือนเริ่ม</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1649,10 +1866,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('ไม้เดียว B+ · ขายสเตจ 4 · เพดานอุตสาหกรรม 45%','./sp500-bplus-stage4-onelot-cap45.html?start=2015&amp;v=1794496443','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/><line x1="12" y1="12" x2="3" y2="12"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9zM15 3.6A9 9 0 0 1 20.4 9H15z"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">ไม้เดียว · เพดานอุต 45%</div>
-                  <div class="sc-sub">B+ · สเตจ 4 · กลุ่มเดียวไม่เกิน 45% ของไม้</div>
+                  <div class="sc-sub">B+ · สเตจ 4</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1660,10 +1877,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
                 <div class="sc-arrow">›</div>
               </a>
               <a class="strategy-card filter-experiment" style="display:none" onclick="openIframe('แบ่ง 6 ไม้ B+ · ขายสเตจ 4 · เพดานอุตสาหกรรม 45%','./sp500-rolling-lb6-hold6_bplus_stage4_cap45.html?start=2015&amp;v=1794505269','lab')">
-                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><rect x="4" y="10" width="3.2" height="10" rx="0.6"/><rect x="10.4" y="13" width="3.2" height="7" rx="0.6"/><rect x="16.8" y="9" width="3.2" height="11" rx="0.6"/></svg></div>
+                <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h4.5v5H3zM9.75 5h4.5v5h-4.5zM16.5 5H21v5h-4.5zM3 14h4.5v5H3zM9.75 14h4.5v5h-4.5zM16.5 14H21v5h-4.5z"/></svg></div>
                 <div class="sc-meta">
                   <div class="sc-title">แบ่ง 6 ไม้ · เพดานอุต 45%</div>
-                  <div class="sc-sub">B+ · สเตจ 4 · กลุ่มเดียวไม่เกิน 45% ของพอร์ต</div>
+                  <div class="sc-sub">B+ · สเตจ 4</div>
                   <span class="sc-tag tag-experiment">Experiment</span>
                   <div class="sc-status active"><span class="dot"></span>Active</div>
                 </div>
@@ -1686,39 +1903,27 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
             </button>
             <div class="lab-sec-body" id="labLibraryBody">
             <div class="library-grid fade-up fade-up-3">
-              <a class="library-card" onclick="jptToast('🚧 Momentum Research · กำลังพัฒนา · เร็วๆ นี้')">
-                <div class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><polyline points="8 16 11 13 13 15 16 11"/></svg></div>
+              <a class="library-card" onclick="jptToast('Momentum Research · กำลังพัฒนา · เร็วๆ นี้')">
+                <div class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></div>
                 <div class="lc-title">Momentum Research</div>
-                <div class="lc-sub">งานวิจัย Momentum</div>
+                <div class="lc-sub">งานวิจัย Momentum<br>เร็วๆ นี้</div>
                 <div class="lc-status pending"><span class="dot"></span>กำลังพัฒนา</div>
               </a>
-              <a class="library-card" onclick="openIframe('S&amp;P 500 Scanner','./Free_scannerSP500%20(6).html?v=1783496563','lab')">
+              <a class="library-card m2-hide" onclick="openIframe('S&amp;P 500 Scanner','./Free_scannerSP500%20(6).html?v=1783496563','lab')">
                 <div class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 <div class="lc-title">S&amp;P 500 Scanner</div>
                 <div class="lc-sub">สแกนตลาดหุ้น</div>
                 <div class="lc-status active"><span class="dot"></span>Active</div>
               </a>
-              <a class="library-card" onclick="openIframe('Gold Momentum Dashboard','./gold-momentum-app.html?v=1788330496','lab')">
+              <a class="library-card m2-hide" onclick="openIframe('Gold Momentum Dashboard','./gold-momentum-app.html?v=1788330496','lab')">
                 <div class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
                 <div class="lc-title">Gold Dashboard</div>
                 <div class="lc-sub">วิเคราะห์ทอง COMEX (GC1)</div>
                 <div class="lc-status active"><span class="dot"></span>Active</div>
               </a>
-            </div>
-            </div><!-- /labLibraryBody -->
-
             <!-- ===== Compare Strategies CTA (reads jpt_compare_list_v1 from localStorage) ===== -->
             <a class="create-strategy-cta fade-up fade-up-4" id="labCompareCTA" onclick="openLabCompare()">
-              <div class="cs-plus">
-                <!-- Comparison icon: two grouped bars (short + tall) — semantic for "compare" -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="6" y1="20" x2="6" y2="14"/>
-                  <line x1="10" y1="20" x2="10" y2="9"/>
-                  <line x1="15" y1="20" x2="15" y2="11"/>
-                  <line x1="19" y1="20" x2="19" y2="6"/>
-                  <line x1="3" y1="20" x2="21" y2="20"/>
-                </svg>
-              </div>
+              <div class="cs-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7M3 20h18"/></svg></div>
               <div class="cs-text">
                 <div class="cs-title-row">
                   <div class="cs-title">เปรียบเทียบกลยุทธ์</div>
@@ -1728,6 +1933,10 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
               </div>
               <div class="cs-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
             </a>
+            </div>
+            </div><!-- /labLibraryBody -->
+            <p class="m2-note">ผลทดสอบย้อนหลัง ไม่ใช่คำแนะนำในการลงทุน · ผลในอดีตไม่ใช่การการันตีผลในอนาคต</p>
+
         </div>
     </div>
 
@@ -1764,7 +1973,7 @@ html,body{font-family:'Sarabun','Anuphan',sans-serif;background:var(--cream);col
     <div class="screen iframe-screen" id="screen-iframe"><div class="iframe-topbar" id="iframeTopbar"><div class="iframe-back" onclick="closeIframe()">←</div><div class="iframe-title" id="iframeTitle">Loading...</div></div><div class="iframe-loading" id="iframeLoading"><div class="spinner"></div><span>กำลังโหลด...</span></div><div class="iframe-container" id="iframeContainer" style="display:none"><iframe id="iframeContent" src="about:blank" allow="fullscreen"></iframe></div></div>
 
     <nav class="bottom-nav">
-        <button class="nav-item" data-screen="roadmap" onclick="openIframe('JPT Roadmap — 90 วัน', './roadmap.html?v=1790488834', 'roadmap')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg><span class="nav-label">Roadmap</span></button>
+        <button class="nav-item" data-screen="roadmap" onclick="openIframe('JPT Roadmap — 90 วัน', './roadmap.html?v=1796190353', 'roadmap')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg><span class="nav-label">Roadmap</span></button>
         <button class="nav-item" data-screen="news" onclick="navigateTo('news')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14H10"/><path d="M15 18H10"/><path d="M18 10H10"/></svg><span class="nav-label">News</span></button>
         <button class="nav-item nav-home active" data-screen="home" onclick="navigateTo('home')"><img class="nav-owl-img" src="jpt-owl-line.png" alt="Home"><img class="nav-owl-gold" src="jpt-owl-line-gold.png?v=1789200000" alt="" aria-hidden="true" onerror="this.remove();document.querySelector('.nav-home .nav-owl-img').style.display='block'"></button>
         <button class="nav-item" data-screen="lab" onclick="navigateTo('lab')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7 14 10 10 13 13 17 9"/><circle cx="17" cy="9" r="1.5" fill="currentColor" opacity="0.6"/></svg><span class="nav-label">Lab</span></button>
@@ -2685,7 +2894,7 @@ function loadSignalCards(){
     'https://raw.githubusercontent.com/jptrustlearning/btc/main/output_momentum_btc_net.csv');
   */
 }
-function applySettings(){const n=userSettings.name||'Member';var el;el=document.getElementById('displayName');if(el)el.textContent=n;el=document.getElementById('settingsName');if(el)el.textContent=n;el=document.getElementById('settingsEmail');if(el)el.textContent=userSettings.email;el=document.getElementById('settingNameVal');if(el)el.textContent=n;const r={low:'ต่ำ (Low)',medium:'ปานกลาง (Medium)',high:'สูง (High)'};el=document.getElementById('settingRisk');if(el)el.textContent=r[userSettings.risk]||'ปานกลาง';el=document.getElementById('settingCapital');if(el)el.textContent='฿'+Number(userSettings.capital||0).toLocaleString();el=document.getElementById('settingBroker');if(el)el.textContent=userSettings.broker||'ยังไม่ระบุ';const i=n.slice(0,2).toUpperCase();document.querySelectorAll('.avatar,.profile-avatar').forEach(el=>el.textContent=i);el=document.getElementById('cardName');if(el)el.textContent=n;renderRoadmapPoints()}
+function applySettings(){const n=userSettings.name||'Member';var el;el=document.getElementById('displayName');if(el)el.textContent=n;el=document.getElementById('settingsName');if(el)el.textContent=n;el=document.getElementById('settingsEmail');if(el)el.textContent=userSettings.email;el=document.getElementById('settingNameVal');if(el)el.textContent=n;const r={low:'ต่ำ (Low)',medium:'ปานกลาง (Medium)',high:'สูง (High)'};el=document.getElementById('settingRisk');if(el)el.textContent=r[userSettings.risk]||'ปานกลาง';el=document.getElementById('settingCapital');if(el)el.textContent='฿'+Number(userSettings.capital||0).toLocaleString();el=document.getElementById('settingBroker');if(el)el.textContent=userSettings.broker||'ยังไม่ระบุ';const i=n.slice(0,2).toUpperCase();document.querySelectorAll('.avatar,.profile-avatar').forEach(el=>el.textContent=i);el=document.getElementById('cardName');if(el)el.textContent=n;renderRoadmapPoints();if(typeof jptScSync==='function')jptScSync()}
 // ===== A169 · Points = Roadmap 90 วัน (ทำครบ 1 วัน = 1 point · สูงสุด 90) + กิจกรรม (สำรอง 10 · ยังไม่มี) =====
 // อ่านข้อมูลชุดเดียวกับ roadmap.html: progress (`roadmap` ใน user_settings / localStorage mirror) + วันเริ่ม
 // นับเฉพาะวันที่ติ๊ก done และปลดล็อกแล้ว (Day N เปิดวันที่ start+N−1 · ตรงกับ isDayLocked ของ A167)
@@ -2797,7 +3006,7 @@ function renderTickerTape(){
       {"description":"20Y Bonds","proName":"NASDAQ:TLT"}
     ],
     "showSymbolLogo":true,
-    "isTransparent":false,
+    "isTransparent":true,
     "displayMode":"adaptive",
     "colorTheme":"dark",
     "locale":"en"
@@ -2981,7 +3190,10 @@ function renderNewsFeed(){
     groups[key].push(h);
   });
   groupOrder.sort((a,b)=>b.sortKey-a.sortKey);
-  listEl.innerHTML=groupOrder.map(g=>renderDateGroup(g.key,groups[g.key])).join('');
+  /* A364: รวมเป็นรายการในการ์ดใบเดียว (วันที่อยู่ในบรรทัดเล็กของแต่ละข่าว) · renderDateGroup() เดิมยังอยู่ ไม่ได้เรียก */
+  listEl.innerHTML='<div class="m2-newslist">'+groupOrder.map(g=>groups[g.key].map(h=>renderHeadlineCard(h)).join('')).join('')
+    +((newsTimeRange==='latest'&&!newsSearchQuery)?'<button type="button" class="m2-news-all" onclick="jptNewsAll()">ข่าวทั้งหมด ›</button>':'')+'</div>';
+  if(typeof jptNewsBtnState==='function')jptNewsBtnState();
 }
 function parsePublishedDate(s){
   if(!s)return 0;
@@ -3010,16 +3222,18 @@ function renderHeadlineCard(h){
   const time=timeAgo(h._batchDate);
   const tagsHtml=tickers.slice(0,4).map(t=>'<span class="story-tag '+(t.sentiment||'neutral')+'">'+escapeText(t.symbol)+'</span>').join('');
   return '<article class="news-dash-card" onclick="openNewsDetail(\''+safeFile+'\','+(h._origIndex||0)+')">'
-    +'<div class="story-body">'
-      +'<div class="news-dash-title">'+escapeText(h.title)+'</div>'
-      +'<div class="story-tags">'+tagsHtml+'</div>'
-    +'</div>'
-    +'<div class="story-meta">'
-      +'<div class="news-trend '+ns.dir+'">'+ns.dirText+'</div>'   /* 17 ต.ค. 2569 · ถอดลูกศร/ขีด trendGlyph() ออกตามจูน (ฟังก์ชันยังอยู่) */
-      +strengthBar(ns.dir,ns.bars)
-      +(time?'<div class="story-meta-time">'+escapeText(time)+'</div>':'')
-    +'</div>'
+    /* A364: แถวข่าวเรียบ — หัวข่าว + บรรทัดเล็ก "วันที่ · กี่ชม.ที่แล้ว · ทิศทาง" (ป้ายหุ้น + แท่งความแรงดูในหน้าข่าวเต็ม · tagsHtml / strengthBar() ยังอยู่ ไม่ได้ใช้) */
+    +'<div class="news-dash-title">'+escapeText(h.title)+'</div>'
+    +'<div class="m2-news-meta">'+escapeText(String(h.published||'').replace(/\s+\d{4}$/,''))+(jptAgoTh(h._batchDate)?' · '+jptAgoTh(h._batchDate):'')+' · <span class="'+ns.dir+'">'+ns.dirText+'</span></div>'
   +'</article>';
+}
+function jptAgoTh(iso){
+  const d=parseBatchDate(iso); if(!d)return '';
+  const m=(Date.now()-d.getTime())/60000; if(m<0)return '';
+  if(m<60)return Math.max(1,Math.floor(m))+' นาทีที่แล้ว';
+  if(m<1440)return Math.floor(m/60)+' ชม.ที่แล้ว';
+  if(m<10080)return Math.floor(m/1440)+' วันที่แล้ว';
+  return '';
 }
 function normalizeTickers(tickers){
   if(!tickers)return[];
@@ -3133,43 +3347,53 @@ function renderInsight(latestBatch){
         +'<span class="cnt">บวก '+pos+' · กลาง '+neu+' · ลบ '+neg+' · จาก '+total+' สินทรัพย์ที่ข่าวพูดถึง</span>'
       +'</div>'
     : '';
+  /* A364 (จูน 2 ธ.ค. 2026 "Insignt ทำเป็น สไลค์ข้าง ออโต้ได้มั่ย"): แผ่นเดียว ทีละประเด็น เลื่อนเอง · ตัดเลข 01 / ป้าย "ประเด็นที่ n" / เวลาซ้ำทุกใบ → บอกเวลาครั้งเดียวที่หัว */
   root.innerHTML='<section class="ins2" aria-labelledby="ins2Title">'
-    +'<div class="ins2-h"><span class="ins2-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>'
-      +'<h3 id="ins2Title">'+title+'</h3>'
-      +(n>1?'<span class="ins2-cnt">'+n+' ประเด็น</span>':'')
-    +'</div>'
+    +'<div class="ins2-h"><h3 id="ins2Title">'+title.replace('Insight ','Insight <span>')+'</span></h3><span class="ins2-cnt">'+(agoTh(bd)||escapeText(latestBatch.date_display||''))+'</span></div>'
     +'<div class="ins2-rail'+(n===1?' one':'')+'" id="ins2Rail" tabindex="0" aria-label="Insight — ปัดซ้ายขวาเพื่อดูทีละประเด็น">'
-      +seg.map((x,i)=>{ const c=AC[i%AC.length];
-        return '<article class="ins2-sl" style="--ac:'+c[0]+';--ac-rgb:'+c[1]+(c[2]?';--ac-tx:'+c[2]:'')+'">'
-          +(n>1?'<span class="ins2-no" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>':'')
-          +'<div class="ins2-sl-h"><b>ประเด็นที่ '+(i+1)+'</b></div>'
-          +'<p class="ins2-sl-t">'+escapeText(x)+'</p>'
-          +'<div class="ins2-sl-f">'+meta+'</div>'
-        +'</article>'; }).join('')
+      +seg.map(x=>'<article class="ins2-sl"><p class="ins2-sl-t">'+escapeText(x)+'</p></article>').join('')
     +'</div>'
-    +(n>1?'<div class="ins2-dots">'+seg.map((x,i)=>'<button type="button" aria-label="ไปประเด็นที่ '+(i+1)+'"></button>').join('')+'</div>':'')
+    +(n>1?'<div class="ins2-foot"><div class="ins2-dots">'+seg.map((x,i)=>'<button type="button" aria-label="ไปประเด็นที่ '+(i+1)+'"></button>').join('')+'</div><span class="ins2-pos" id="ins2Pos">1 / '+n+'</span></div>':'')
     +tone
   +'</section>';
   insRail2();
 }
 /* จุดใต้สไลด์ Insight (ตรรกะเดียวกับ insRail() ใน Tool&Kit) · แท็บซ่อนอยู่ตอน render (กว้าง 0) = จุดแรก */
 function insRail2(){
+  if(window._ins2Auto){clearInterval(window._ins2Auto);window._ins2Auto=0}
   const rail=document.getElementById('ins2Rail');
   const dots=[].slice.call(document.querySelectorAll('#insight .ins2-dots button'));
   if(!rail||!dots.length) return;
   const sl=[].slice.call(rail.querySelectorAll('.ins2-sl'));
+  const posEl=document.getElementById('ins2Pos');
   const pad=()=>parseFloat(getComputedStyle(rail).scrollPaddingLeft)||0;
-  let raf=0;
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0,cur=0,hold=0;
   const sync=()=>{ raf=0; const x=rail.scrollLeft, p=pad(); let k=0;
     if(rail.clientWidth>0){
       if(x>=rail.scrollWidth-rail.clientWidth-2) k=sl.length-1;
       else sl.forEach((el,i)=>{ if(el.offsetLeft-p-x<=el.offsetWidth/2) k=i; });
     }
+    cur=k; if(posEl)posEl.textContent=(k+1)+' / '+sl.length;
     dots.forEach((bt,i)=>{ bt.classList.toggle('on',i===k); bt.setAttribute('aria-current',i===k?'true':'false'); }); };
+  const go=i=>rail.scrollTo({left:sl[i].offsetLeft-pad(),behavior:reduce()?'auto':'smooth'});
+  const touched=()=>{ hold=Date.now()+8000; };
   rail.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(sync); },{passive:true});
-  dots.forEach((bt,i)=>bt.addEventListener('click',()=>rail.scrollTo({left:sl[i].offsetLeft-pad(),
-    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));
+  rail.addEventListener('touchstart',touched,{passive:true});
+  rail.addEventListener('pointerdown',touched);
+  rail.addEventListener('focusin',touched);
+  dots.forEach((bt,i)=>bt.addEventListener('click',()=>{ touched(); go(i); }));
   sync();
+  /* A364: เลื่อนเองทุก 4.5 วิ วนกลับประเด็นแรก — เฉพาะตอนหน้า News เปิดอยู่และแอปอยู่หน้าจอ · ผู้ใช้แตะ/ปัดแล้วหยุด 8 วิ
+     เครื่องที่ตั้ง "ลดการเคลื่อนไหว" ไม่เลื่อนเอง (ยังปัด/แตะจุดได้) · render ใหม่ทุกครั้ง = ล้างตัวจับเวลาเก่าที่บรรทัดแรก */
+  if(sl.length>1&&!reduce()){
+    window._ins2Auto=setInterval(()=>{
+      if(!rail.isConnected){ clearInterval(window._ins2Auto); window._ins2Auto=0; return; }
+      const scr=document.getElementById('screen-news');
+      if(document.hidden||Date.now()<hold||!scr||!scr.classList.contains('active')||rail.clientWidth===0) return;
+      go((cur+1)%sl.length);
+    },4500);
+  }
 }
 
 /* ===== MARKET MOVERS (SP500 daily CSV via Papa Parse) ===== */
@@ -3499,6 +3723,10 @@ function jptLabRenderList(){
     total++;
     el.style.display=(jptLabExpanded||total<=JPT_LAB_MAX)?'grid':'none'
   });
+  /* A364: บล็อก 2 คอลัมน์ — จำนวนที่แสดงเป็นเลขคี่ ให้บล็อกแรก (ใหม่สุด) กว้างเต็มแถว กันแถวสุดท้ายเหลือบล็อกเดียว */
+  list.querySelectorAll('.m2-wide').forEach(function(c){c.classList.remove('m2-wide')});
+  var m2vis=[].slice.call(list.querySelectorAll('.lsx-card,.strategy-card')).filter(function(c){return c.style.display!=='none'&&c.parentElement.style.display!=='none'});
+  if(m2vis.length%2===1)m2vis[0].classList.add('m2-wide');
   var badge=document.getElementById('labStrategyCount');
   if(badge)badge.textContent=(!jptLabExpanded&&total>JPT_LAB_MAX)?(JPT_LAB_MAX+'/'+total):String(total);
   var more=document.getElementById('labMoreBtn');
@@ -3793,11 +4021,10 @@ window.addEventListener('appinstalled',()=>{hideIB();showInstallSuccessModal()})
   function renderRows(){
     var tb=document.getElementById('scanRows'); if(!tb||!CUR)return;
     var src=CUR['rows_'+SENT]||CUR.rows||[];
-    if(!src.length){tb.innerHTML='<tr><td colspan="5"><div class="scan-msg">ไม่มีข้อมูลในกลุ่มนี้</div></td></tr>';return;}
+    if(!src.length){tb.innerHTML='<tr><td colspan="4"><div class="scan-msg">ไม่มีข้อมูลในกลุ่มนี้</div></td></tr>';return;}
     tb.innerHTML=sortRows(src).slice(0,5).map(function(r,idx){
       return '<tr><td class="t-rank">'+(idx+1)+'</td>'+
-        '<td><div class="t-sym"><div class="t-badge" style="background:'+badge(r.ticker)+'">'+esc(r.ticker.slice(0,2))+'<img class="t-logo" src="logos/'+encodeURIComponent(r.ticker)+'.png" alt="" loading="lazy" onerror="this.remove()"></div><span class="t-tk">'+esc(r.ticker)+'</span></div></td>'+
-        '<td><div class="t-co">'+esc(r.company)+'</div></td>'+
+        '<td><div class="t-sym"><div class="t-badge" style="background:'+badge(r.ticker)+'">'+esc(r.ticker.slice(0,2))+'<img class="t-logo" src="logos/'+encodeURIComponent(r.ticker)+'.png" alt="" loading="lazy" onerror="this.remove()"></div><div class="t-id"><span class="t-tk">'+esc(r.ticker)+'</span><span class="t-co">'+esc(r.company)+'</span></div></div></td>'+
         '<td><div class="t-trend '+trendCls(r.trend)+'"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+trendIcon(r.trend)+'</svg>'+esc(r.trend)+'</div></td>'+
         '<td class="t-mom '+momCls(r.momentum)+'">'+esc(r.momentum)+'</td></tr>';
     }).join('');
@@ -3814,10 +4041,12 @@ window.addEventListener('appinstalled',()=>{hideIB();showInstallSuccessModal()})
   function render(d){
     CUR=d;
     var as=document.getElementById('scanAsOf'); if(as)as.textContent=thDate(d.as_of);
+    var as2=document.getElementById('scanAsOf2'); if(as2)as2.textContent=thDate(d.as_of);   /* A364 หัวข้อใหม่นอกการ์ด */
+    var tt2=document.getElementById('scanTotal2'); if(tt2)tt2.textContent=(d.total!=null?d.total:'—');
     renderStats();
     renderRows();
   }
-  function fail(){var tb=document.getElementById('scanRows');if(tb)tb.innerHTML='<tr><td colspan="5"><div class="scan-msg">โหลดข้อมูลไม่สำเร็จ · ลองรีเฟรช</div></td></tr>';}
+  function fail(){var tb=document.getElementById('scanRows');if(tb)tb.innerHTML='<tr><td colspan="4"><div class="scan-msg">โหลดข้อมูลไม่สำเร็จ · ลองรีเฟรช</div></td></tr>';}
 
   var loaded=false;
   function load(){
@@ -3856,11 +4085,162 @@ window.addEventListener('appinstalled',()=>{hideIB();showInstallSuccessModal()})
       var s=box.getAttribute('data-sent'); if(!s||s===SENT)return;
       SENT=s; renderStats(); renderRows();
     });}
-    var rf=document.getElementById('scanRefresh'); if(rf)rf.addEventListener('click',function(){loaded=false;var tb=document.getElementById('scanRows');if(tb)tb.innerHTML='<tr><td colspan="5"><div class="scan-msg">กำลังโหลดข้อมูล…</div></td></tr>';load();});
+    var rf=document.getElementById('scanRefresh'); if(rf)rf.addEventListener('click',function(){loaded=false;var tb=document.getElementById('scanRows');if(tb)tb.innerHTML='<tr><td colspan="4"><div class="scan-msg">กำลังโหลดข้อมูล…</div></td></tr>';load();});
     load();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTabs);else initTabs();
 })();
 </script>
 
+<script id="mood2-js">
+/* ===== A364 · เมนูลัดปรับแต่งได้ + หน้า More จัดหมวดใหม่ + แผงค้นหา/ช่วงเวลาหน้า News =====
+   จูน 2 ธ.ค. 2026 12:05 "ทำ เมนูลัดให้ปรับแต่งได้ กดเพิ่ม ลบ จาก more ได้เลย" · 12:14 "ลงมือทำทั้งหมดเลย"
+   - เครื่องมือทุกตัวอยู่ใน JPT_TOOLS ชุดเดียว → ใช้ทั้งปุ่มลัดหน้า Home และบล็อกหน้า More (เพิ่มเครื่องมือใหม่ = เพิ่มที่นี่ + ใส่ในหมวดของ JPT_TOOL_GROUPS)
+   - เมนูลัดที่สมาชิกเลือก (สูงสุด 4) เก็บ 2 ที่: ในเครื่อง localStorage 'jpt_shortcuts_v1' (ขึ้นทันทีตอนเปิดแอป) + ในบัญชี user_settings.data.shortcuts (ตามไปทุกเครื่อง)
+     ใช้ saveSettingsToCloud() เดิมซึ่ง merge กับข้อมูลเดิมในบัญชี → ไม่ต้องแก้ตาราง ไม่ต้องรัน SQL · ไม่มีค่า = 4 ปุ่มเดิมของแอป
+   - ใช้ var + function declaration ทั้งหมด (กัน TDZ แบบ A169) */
+var JPT_SC_KEY='jpt_shortcuts_v1', JPT_SC_MAX=4, JPT_SC_DEFAULT=['planner','toolkit','recorder','gold'];
+var JPT_TOOLS={
+  scanner:{name:'S&amp;P 500 Scanner',tile:'S&amp;P 500<br>Scanner',sub:'จัดอันดับหุ้นทั้งดัชนีรายวัน',
+    d:'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.4 15.4L21 21M7.5 12.5v-1.5M10.5 12.5V8M13.5 12.5v-3',
+    go:function(){openIframe('S&P 500 Scanner','./Free_scannerSP500%20(6).html?v=1783496563')}},
+  weekly:{name:'Weekly Momentum',tile:'Weekly<br>Momentum',sub:'โมเมนตัมรายสัปดาห์',
+    d:'M3 17l6-6 4 4 8-8M15 7h6v6',
+    go:function(){openIframe('SP500 Weekly Momentum','./sp500-combined-strategy.html?v=1783496563')}},
+  gold:{name:'Gold Dashboard',tile:'Gold<br>Dashboard',sub:'วิเคราะห์ทอง COMEX (GC1)',vb:'1 3 22 22',
+    d:'M3 20h8l-1.6-5H4.6zM13 20h8l-1.6-5h-4.8zM8 13.5h8l-1.6-5H9.6z',
+    go:function(){openIframe('Gold Momentum Dashboard','./gold-momentum-app.html?v=1788330496')}},
+  toolkit:{name:'Tool&amp;Kit',tile:'Tool&amp;Kit<br>Dashboard',sub:'เครื่องมือทองคำ &amp; การลงทุน',
+    d:'M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4zM14.7 6.3L18 3l3 3-3.3 3.3M6.5 3a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7',
+    go:function(){location.href='/jptrust-toolkit'}},
+  recorder:{name:'Portfolio Recorder',tile:'Portfolio<br>Recorder',sub:'บันทึกพอร์ต · เชื่อม Google Drive',
+    d:'M4 3h16v18H4zM9 3h6v3H9zM8 12v5M12 10v7M16 14v3',
+    go:function(){window.open('https://app.jptrustlearning.com/port-recorder','_blank','noopener')}},
+  planner:{name:'Portfolio Planner',tile:'Portfolio<br>Planner',sub:'วางแผนพอร์ตการลงทุน',
+    d:'M12 3a9 9 0 1 0 9 9h-9zM15 2.6A9 9 0 0 1 21.4 9H15z',
+    go:function(){openIframe('วางแผนพอร์ตการลงทุน','./portfolio-planner.html?v=1783496563')}},
+  finance:{name:'Financial Plan',tile:'Financial<br>Plan',sub:'วางแผนการเงินส่วนบุคคล',
+    d:'M3 7h15a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 7l12-4v4M16 14h2',
+    go:function(){openIframe('วางแผนการเงินส่วนบุคคล','./finance-planner.html?v=1783496563')}}
+};
+var JPT_TOOL_GROUPS=[['หุ้นสหรัฐฯ',['scanner','weekly']],['ทองคำ &amp; ตลาด',['gold','toolkit']],['พอร์ต &amp; วางแผน',['recorder','planner','finance']]];
+var jptScEditing=false, jptScMsgTimer=0;
+
+function jptScClean(a){
+  if(!Array.isArray(a))return null;
+  var out=[];
+  a.forEach(function(id){if(typeof id==='string'&&JPT_TOOLS.hasOwnProperty(id)&&out.indexOf(id)<0&&out.length<JPT_SC_MAX)out.push(id)});
+  return out;
+}
+function jptScGet(){
+  var v=null;
+  try{v=jptScClean(JSON.parse(localStorage.getItem(JPT_SC_KEY)))}catch(e){}
+  return v||JPT_SC_DEFAULT.slice();
+}
+function jptScSet(a){
+  a=jptScClean(a)||[];
+  try{localStorage.setItem(JPT_SC_KEY,JSON.stringify(a))}catch(e){}
+  try{userSettings.shortcuts=a.slice();saveSettingsToCloud()}catch(e){}
+  jptScRender();
+}
+/* เรียกจาก applySettings(): ถ้าในบัญชีมีค่าเมนูลัด ให้ใช้ค่านั้น (เปลี่ยนเครื่องแล้วยังเหมือนเดิม) */
+function jptScSync(){
+  try{
+    var c=jptScClean(userSettings.shortcuts);
+    if(c&&JSON.stringify(c)!==JSON.stringify(jptScGet()))localStorage.setItem(JPT_SC_KEY,JSON.stringify(c));
+  }catch(e){}
+  jptScRender();
+}
+function jptToolSvg(id){
+  var t=JPT_TOOLS[id];
+  return '<svg viewBox="'+(t.vb||'0 0 24 24')+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+t.d+'"/></svg>';
+}
+function jptToolGo(id){var t=JPT_TOOLS[id];if(t&&typeof t.go==='function')t.go()}
+function jptScRender(){
+  var box=document.getElementById('homeShortcuts');
+  if(box){
+    var pins=jptScGet(), h='';
+    pins.forEach(function(id){
+      h+='<button type="button" class="quick-action" onclick="jptToolGo(\''+id+'\')"><span class="qa-icon"><span class="jpt-icon">'+jptToolSvg(id)+'</span></span><span class="qa-label">'+JPT_TOOLS[id].tile+'</span></button>';
+    });
+    for(var i=pins.length;i<JPT_SC_MAX;i++){
+      h+='<button type="button" class="quick-action m2-qa-empty" onclick="jptScEditFromHome()" aria-label="เพิ่มเมนูลัด"><span class="qa-icon"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="qa-label">เพิ่ม</span></button>';
+    }
+    box.innerHTML=h;
+  }
+  jptMoreRender();
+}
+function jptMoreRender(){
+  var root=document.getElementById('moreTools'); if(!root)return;
+  var pins=jptScGet(), h='';
+  var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>';
+  var PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  JPT_TOOL_GROUPS.forEach(function(g){
+    h+='<section class="m2-grp"><h2>'+g[0]+'</h2><div class="m2-blocks">';
+    g[1].forEach(function(id,i){
+      var t=JPT_TOOLS[id], on=pins.indexOf(id)>=0, wide=(g[1].length%2===1&&i===0);
+      h+='<button type="button" class="m2-block'+(wide?' m2-wide':'')+(jptScEditing&&on?' is-pin':'')+'" onclick="jptMoreTap(\''+id+'\')"'
+        +(jptScEditing?' aria-pressed="'+(on?'true':'false')+'" aria-label="'+(on?'เอา ':'เพิ่ม ')+t.name+(on?' ออกจากเมนูลัด':' ในเมนูลัด')+'"':'')+'>'
+        +(jptScEditing?'<span class="m2-pin" aria-hidden="true">'+(on?CHECK:PLUS)+'</span>':'')
+        +jptToolSvg(id)+'<span class="m2-b-t">'+t.name+'</span><span class="m2-b-s">'+t.sub+'</span></button>';
+    });
+    h+='</div></section>';
+  });
+  root.innerHTML=h;
+  var btn=document.getElementById('moreEditBtn');
+  if(btn){btn.textContent=jptScEditing?'เสร็จ':'แก้ไขเมนูลัด';btn.classList.toggle('on',jptScEditing);btn.setAttribute('aria-pressed',jptScEditing?'true':'false')}
+  var hint=document.getElementById('moreEditHint'); if(hint)hint.hidden=!jptScEditing;
+  var cnt=document.getElementById('moreEditCount'); if(cnt)cnt.textContent=pins.length+' / '+JPT_SC_MAX;
+}
+function jptScMsg(text){
+  var el=document.getElementById('moreEditMsg'); if(!el)return;
+  clearTimeout(jptScMsgTimer); el.textContent=text||'';
+  if(text)jptScMsgTimer=setTimeout(function(){el.textContent=''},2800);
+}
+function jptMoreTap(id){
+  if(!jptScEditing){jptToolGo(id);return}
+  var p=jptScGet(), i=p.indexOf(id);
+  if(i>=0)p.splice(i,1);
+  else{
+    if(p.length>=JPT_SC_MAX){jptScMsg('เมนูลัดเต็ม '+JPT_SC_MAX+' ช่องแล้ว · แตะอันที่มีเครื่องหมายถูกเพื่อเอาออกก่อน');return}
+    p.push(id);
+  }
+  jptScMsg(''); jptScSet(p);
+}
+function jptScToggleEdit(force){jptScEditing=(typeof force==='boolean')?force:!jptScEditing;jptScMsg('');jptMoreRender()}
+function jptScEditFromHome(){jptScEditing=true;navigateTo('more');jptScMsg('');jptMoreRender()}
+/* ออกจากหน้า More = ออกจากโหมดแก้ไขเมนูลัด */
+(function(){
+  if(typeof navigateTo!=='function')return;
+  var orig=navigateTo;
+  navigateTo=function(screen){
+    if(screen!=='more'&&jptScEditing){jptScEditing=false;try{jptScMsg('');jptMoreRender()}catch(e){}}
+    return orig.apply(this,arguments);
+  };
+})();
+
+/* ---------- หน้า News: ไอคอนค้นหา / ช่วงเวลา เปิด-ปิดแผงเดิม ---------- */
+function jptNewsBtnState(){
+  var sb=document.querySelector('#screen-news .news-search-box'), tf=document.querySelector('#screen-news .news-time-filter');
+  var b1=document.getElementById('newsBtnSearch'), b2=document.getElementById('newsBtnTime'), q='', r='latest';
+  try{q=newsSearchQuery||''}catch(e){} try{r=newsTimeRange||'latest'}catch(e){}
+  var o1=!!(sb&&sb.classList.contains('open')), o2=!!(tf&&tf.classList.contains('open'));
+  if(b1){b1.classList.toggle('on',o1||!!q);b1.setAttribute('aria-expanded',o1?'true':'false')}
+  if(b2){b2.classList.toggle('on',o2||r!=='latest');b2.setAttribute('aria-expanded',o2?'true':'false')}
+}
+function jptNewsPanel(which){
+  var sb=document.querySelector('#screen-news .news-search-box'), tf=document.querySelector('#screen-news .news-time-filter');
+  if(which==='search'&&sb){
+    var open=!sb.classList.contains('open'); sb.classList.toggle('open',open);
+    if(open){var inp=document.getElementById('newsSearchInput'); if(inp)setTimeout(function(){try{inp.focus()}catch(e){}},60)}
+  }
+  if(which==='time'&&tf)tf.classList.toggle('open');
+  jptNewsBtnState();
+}
+function jptNewsAll(){
+  var tf=document.querySelector('#screen-news .news-time-filter'); if(tf)tf.classList.add('open');
+  setNewsTimeRange('week'); jptNewsBtnState();
+}
+try{jptScRender()}catch(e){console.warn('[shortcuts]',e)}
+</script>
 </body></html>
