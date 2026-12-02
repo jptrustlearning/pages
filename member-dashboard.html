@@ -1311,6 +1311,42 @@ body.mood2 .m2-block.is-pin .m2-pin{background:#E8C766;border-color:#E8C766}
 body.mood2 .m2-block.is-pin .m2-pin svg{stroke:#3A1520}
 body.mood2 .m2-block:focus-visible,body.mood2 .m2-editbtn:focus-visible,body.mood2 .m2-ibtn:focus-visible,body.mood2 .quick-action:focus-visible,body.mood2 .m2-home-links button:focus-visible{outline:2px solid #E8C766;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body.mood2 .lab-flask{animation:none}}
+
+/* ===== A364.1 · LOGIN + SPLASH — ฉากหลังห้องเบลอ + ฟิล์มเลือดหมู + แผ่นลอยขอบทอง (แบบ hero หน้าแรกเว็บ A362.10)
+   จูน 2 ธ.ค. 2026 13:05 ส่งภาพหน้าใส่ PIN "เราทำเป็นแบบ back drop หรูๆได้มั่ย" · ย้อน = cp member-dashboard-backup-v321.html ===== */
+body.mood2 .login-screen,body.mood2 .splash-screen{background:#14070c url('home-hero-blur.jpg?v=20261202') 14% 38%/cover no-repeat}
+body.mood2 .login-screen::before,body.mood2 .splash-screen::before{background:
+  radial-gradient(75% 36% at 20% 26%,rgba(238,192,112,.15) 0%,rgba(238,192,112,0) 72%),
+  radial-gradient(95% 64% at 50% 44%,rgba(20,7,11,.04) 0%,rgba(20,7,11,.56) 100%),
+  linear-gradient(180deg,rgba(64,20,33,.56) 0%,rgba(64,20,33,.34) 34%,rgba(30,10,15,.64) 78%,#1a0a0e 100%)}
+body.mood2 .login-screen{justify-content:flex-start;overflow-y:auto;padding:24px 16px;font-family:'IBM Plex Sans Thai','Sarabun',sans-serif}
+body.mood2 .m2-login-panel{position:relative;z-index:1;width:100%;max-width:392px;margin:auto;padding:36px 22px 24px;display:flex;flex-direction:column;align-items:center;border-radius:22px;
+  background:linear-gradient(160deg,rgba(40,14,21,.78) 0%,rgba(58,21,32,.68) 50%,rgba(26,10,14,.84) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
+  border:1px solid rgba(212,175,55,.38);
+  box-shadow:0 44px 110px rgba(0,0,0,.62),0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)}
+body.mood2 .login-logo{width:72px;height:72px;margin-bottom:18px;background:radial-gradient(circle at 32% 26%,#4d1c29 0%,#2d1018 58%,#1a0a0e 100%);border:1px solid rgba(232,199,102,.8);color:#E8C766;font-weight:500;
+  box-shadow:0 0 0 6px rgba(232,199,102,.07),0 0 34px rgba(232,199,102,.16),0 16px 30px rgba(0,0,0,.5)}
+body.mood2 .m2-login-eyebrow{font-size:10.5px;letter-spacing:3.2px;margin-bottom:10px}
+body.mood2 .login-title{font-family:inherit;font-size:23px;font-weight:300;line-height:1.35;letter-spacing:0;text-transform:none;color:#FFFFFF;margin-bottom:0;text-align:center}
+body.mood2 .login-title::after{content:'';display:block;width:40px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,#B8892A,#E8C766,#B8892A)}
+body.mood2 .login-subtitle{margin:14px 0 22px;font-size:13.5px;font-weight:300;color:rgba(255,255,255,.74);text-align:center}
+body.mood2 .login-form{max-width:none}
+body.mood2 .pin-dot{width:12px;height:12px;border:1px solid rgba(232,199,102,.62)}
+body.mood2 .pin-dot.filled{background:#E8C766;border-color:#E8C766;box-shadow:0 0 10px rgba(232,199,102,.55)}
+body.mood2 .login-input{background:rgba(20,7,11,.5);border:1px solid rgba(212,175,55,.34);border-radius:14px;color:#F3EBDC;font-family:inherit;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.mood2 .login-input::placeholder{color:rgba(255,255,255,.4)}
+body.mood2 .login-input:focus{border-color:#E8C766;box-shadow:0 0 0 3px rgba(232,199,102,.14)}
+body.mood2 .login-otp-input{font-family:'DM Serif Display','IBM Plex Sans Thai',serif}
+body.mood2 .login-btn{height:54px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#F2DFA6 0%,#DDBE63 46%,#B8892A 100%);color:#1a0a0e;font-family:inherit;font-size:15.5px;font-weight:500;box-shadow:0 14px 34px rgba(212,175,55,.2),inset 0 1px 0 rgba(255,255,255,.45)}
+body.mood2 .login-btn:focus-visible,body.mood2 .login-notfound-signup:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+body.mood2 .login-link{margin-top:6px;font-size:13px;font-weight:300;color:rgba(255,255,255,.7)}
+body.mood2 .login-link span{color:#E8C766;font-weight:400}
+body.mood2 .login-notfound{background:rgba(20,7,11,.5);border:1px solid rgba(240,168,158,.5);border-radius:14px}
+body.mood2 .login-notfound-desc{color:rgba(255,255,255,.72)}
+body.mood2 .login-notfound-signup{border-radius:999px;background:linear-gradient(135deg,#F2DFA6 0%,#DDBE63 46%,#B8892A 100%);font-family:inherit;font-weight:500}
+body.mood2 .splash-text{color:#EBC872}
+@media (max-height:620px){body.mood2 .m2-login-panel{padding:24px 20px 18px}body.mood2 .login-logo{width:56px;height:56px;margin-bottom:12px}body.mood2 .login-subtitle{margin:10px 0 16px}}
 </style>
 </head>
 <body class="mood2">
@@ -1350,7 +1386,9 @@ body.mood2 .m2-block:focus-visible,body.mood2 .m2-editbtn:focus-visible,body.moo
 </div>
 
 <div class="login-screen" id="loginScreen">
+  <div class="m2-login-panel">
     <div class="login-logo" style="font-size:18px;letter-spacing:2px">JPT</div>
+    <div class="m2-eyebrow m2-login-eyebrow">JP TRUST LEARNING</div>
     <div class="login-title" id="loginTitle">Member Access</div>
     <div class="login-subtitle" id="loginSubtitle">กรุณาใส่ PIN 6 หลัก</div>
     <!-- install banner removed from login screen — install now offered after signup success + in-app (home/settings) -->
@@ -1401,6 +1439,7 @@ body.mood2 .m2-block:focus-visible,body.mood2 .m2-editbtn:focus-visible,body.moo
             <div class="login-link" id="pinMismatch" style="color:#EA4335;display:none;">PIN ไม่ตรงกัน กรุณาลองใหม่</div>
         </div>
     </div>
+  </div>
 </div>
 
 <div class="app" id="mainApp">
