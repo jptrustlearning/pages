@@ -22,13 +22,14 @@ import json, sys, os
 
 INDEX = os.path.join('news', 'news-index.json')
 OUT = os.path.join('news', 'news-latest.json')
+TONE_DAYS = 14   # A364.5 — โทนรายวันย้อนหลังกี่วัน (เฉพาะวันที่มีข่าว) สำหรับกราฟเส้นหน้า Insight News
 
 
-def build(index):
-    b = index['batches'][0]                      # newest-first ตาม NEWS-INSTRUCTION §4
+def tally(b):
+    """นับ sentiment ของ ticker ทุกตัวในทุก headline ของ batch (ตรรกะเดียวกับ renderInsight() ในแอป)"""
     pos = neg = neu = 0
-    for h in b.get('headlines', []):
-        for t in h.get('tickers', []):
+    for h in b.get('headlines') or []:
+        for t in h.get('tickers') or []:
             s = t.get('sentiment')
             if s == 'positive':
                 pos += 1
@@ -36,6 +37,29 @@ def build(index):
                 neg += 1
             else:
                 neu += 1
+    return pos, neg, neu
+
+
+def tone_days(index, n=TONE_DAYS):
+    """A364.5 (2 ธ.ค. 2026) — รวมโทนทั้งวันของ n วันล่าสุดที่มีข่าว เรียงเก่า→ใหม่
+    วัน = 10 ตัวแรกของ batch.date (เลขในไฟล์เป็นเวลาไทยอยู่แล้ว แม้ลงท้าย Z — แอปอ่านแบบเดียวกัน
+    ใน parseBatchDate) · batch ที่วันที่อ่านไม่ได้ข้ามไป ไม่ล้ม · ใช้วาดกราฟเส้นในแอปหน้า News
+    (แอปนับเองจาก index) และหน้า insight-news.html (อ่านจากไฟล์นี้)"""
+    by = {}
+    for b in index.get('batches') or []:
+        d = str(b.get('date') or '')[:10]
+        if len(d) != 10 or d[4] != '-' or d[7] != '-':
+            continue
+        c = by.setdefault(d, [0, 0, 0])
+        p, g, u = tally(b)
+        c[0] += p; c[1] += g; c[2] += u
+    days = sorted(k for k, c in by.items() if sum(c) > 0)[-n:]
+    return [{'day': k, 'positive': by[k][0], 'negative': by[k][1], 'neutral': by[k][2]} for k in days]
+
+
+def build(index):
+    b = index['batches'][0]                      # newest-first ตาม NEWS-INSTRUCTION §4
+    pos, neg, neu = tally(b)
     tilt = 'positive' if pos > neg else 'negative' if neg > pos else 'mixed'
     return {
         'source': 'news-index.json (batch บนสุด) — สร้างโดย tools/gen_news_latest.py ห้ามแก้มือ',
@@ -48,6 +72,7 @@ def build(index):
             'headlines': len(b.get('headlines', [])),
             'tone': {'positive': pos, 'negative': neg, 'neutral': neu, 'total': pos + neg + neu, 'tilt': tilt},
         },
+        'days': tone_days(index),                # A364.5 · ฟิลด์ใหม่ ต่อท้าย — ของเดิมไม่เปลี่ยน
     }
 
 
@@ -70,9 +95,9 @@ def main():
         json.dump(want, f, ensure_ascii=False, indent=2)
         f.write('\n')
     t = want['batch']['tone']
-    print('✓ เขียน %s ← %s · %d headlines · โทน +%d / −%d / =%d (%s) · %d bytes'
+    print('✓ เขียน %s ← %s · %d headlines · โทน +%d / −%d / =%d (%s) · %d วัน · %d bytes'
           % (OUT, want['batch']['file'], want['batch']['headlines'], t['positive'], t['negative'], t['neutral'], t['tilt'],
-             os.path.getsize(OUT)))
+             len(want['days']), os.path.getsize(OUT)))
 
 
 if __name__ == '__main__':
