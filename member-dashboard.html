@@ -1347,6 +1347,17 @@ body.mood2 .login-notfound-desc{color:rgba(255,255,255,.72)}
 body.mood2 .login-notfound-signup{border-radius:999px;background:linear-gradient(135deg,#F2DFA6 0%,#DDBE63 46%,#B8892A 100%);font-family:inherit;font-weight:500}
 body.mood2 .splash-text{color:#EBC872}
 @media (max-height:620px){body.mood2 .m2-login-panel{padding:24px 20px 18px}body.mood2 .login-logo{width:56px;height:56px;margin-bottom:12px}body.mood2 .login-subtitle{margin:10px 0 16px}}
+
+/* ===== A364.3 · โทนตลาดรายวัน กราฟเส้น 14 วัน (การ์ด Insight หน้า News) · SVG วาดใน jptToneChart() (mood2.js) ===== */
+body.mood2 .ins2-tc{margin-top:10px;padding-top:12px;border-top:1px solid rgba(212,175,55,.3)}
+body.mood2 .ins2-tc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+body.mood2 .ins2-tc-h span{font-size:13px;font-weight:300;color:rgba(255,255,255,.75)}
+body.mood2 .ins2-tc-h b{font-size:12.5px;font-weight:500;white-space:nowrap}
+body.mood2 .ins2-tc-h b.u{color:#86DDA2}body.mood2 .ins2-tc-h b.d{color:#FF9A8F}body.mood2 .ins2-tc-h b.x{color:#E8C766}
+body.mood2 .ins2-tc svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible;font-family:inherit}
+body.mood2 .ins2-tc-note{margin-top:6px;font-size:11.5px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.5)}
+body.mood2 .ins2-tc-note span{display:block}
+body.mood2 .ins2-tc-note span:first-child{color:rgba(255,255,255,.72)}
 </style>
 </head>
 <body class="mood2">
@@ -3393,7 +3404,7 @@ function renderInsight(latestBatch){
       +seg.map(x=>'<article class="ins2-sl"><p class="ins2-sl-t">'+escapeText(x)+'</p></article>').join('')
     +'</div>'
     +(n>1?'<div class="ins2-foot"><div class="ins2-dots">'+seg.map((x,i)=>'<button type="button" aria-label="ไปประเด็นที่ '+(i+1)+'"></button>').join('')+'</div><span class="ins2-pos" id="ins2Pos">1 / '+n+'</span></div>':'')
-    +tone
+    +(jptToneChart()||tone)   /* A364.3 กราฟเส้นโทนตลาด 14 วัน · ข้อมูลไม่ถึง 2 วัน = แถบเดิม */
   +'</section>';
   insRail2();
 }
@@ -4281,5 +4292,53 @@ function jptNewsAll(){
   setNewsTimeRange('week'); jptNewsBtnState();
 }
 try{jptScRender()}catch(e){console.warn('[shortcuts]',e)}
+
+/* ===== A364.3 · โทนตลาดรายวัน = กราฟเส้น 14 วัน ในการ์ด Insight (แทนแถบ 3 สี)
+   จูน 2 ธ.ค. 2026 13:40 "เป็นกราฟได้มั้ย" → 13:42 "เป็นกราฟเส้นดีมั่ย" → 13:44 "ทำเลย"
+   นับแบบเดียวกับแถบเดิม (sentiment ของทุก ticker ในทุก headline) แต่รวมทั้งวัน (เวลาไทย) แทนรอบล่าสุดรอบเดียว
+   คะแนนวัน = (บวก − ลบ) ÷ ทั้งหมด → −1..1 · ข้อมูลไม่ถึง 2 วัน = คืน '' แล้ว renderInsight ใช้แถบเดิม ===== */
+function jptToneDays(batches,nDays){
+  const key=d=>new Date(d.getTime()+7*3600e3).toISOString().slice(0,10);
+  const by={};
+  (batches||[]).forEach(b=>{
+    const d=parseBatchDate(b&&b.date); if(!d) return;
+    const k=key(d), c=by[k]||(by[k]={pos:0,neg:0,neu:0});
+    (b.headlines||[]).forEach(h=>(h.tickers||[]).forEach(t=>{
+      if(t.sentiment==='positive')c.pos++; else if(t.sentiment==='negative')c.neg++; else c.neu++;
+    }));
+  });
+  return Object.keys(by).sort().filter(k=>by[k].pos+by[k].neg+by[k].neu>0).slice(-nDays)
+    .map(k=>({day:k,pos:by[k].pos,neg:by[k].neg,neu:by[k].neu}));
+}
+function jptToneChart(){
+  const days=jptToneDays(newsFeedCache&&newsFeedCache.batches,14);
+  const n=days.length; if(n<2) return '';
+  const W=330,H=104,MID=52,AMP=44,PAD=10;
+  const todayK=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+  const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const dm=k=>(+k.slice(8))+' '+MON[+k.slice(5,7)-1];
+  const pts=days.map((d,i)=>{const s=(d.pos-d.neg)/(d.pos+d.neg+d.neu);return [PAD+i*(W-2*PAD)/(n-1),MID-s*AMP]});
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const L=days[n-1], isToday=L.day===todayK;
+  const tilt=L.pos>L.neg?'เชิงบวก':L.neg>L.pos?'เชิงลบ':'ผสม', cls=L.pos>L.neg?'u':L.neg>L.pos?'d':'x';
+  const when=isToday?'วันนี้':'ล่าสุด '+dm(L.day);
+  let g='<defs><linearGradient id="jptToneFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C766" stop-opacity=".28"/><stop offset="1" stop-color="#E8C766" stop-opacity="0"/></linearGradient></defs>'
+    +'<line x1="0" y1="'+MID+'" x2="'+W+'" y2="'+MID+'" stroke="rgba(255,255,255,.28)" stroke-width="1"/>'
+    +'<text x="0" y="9" font-size="11" fill="rgba(111,207,151,.85)">บวก</text>'
+    +'<text x="0" y="'+(H-1)+'" font-size="11" fill="rgba(229,115,115,.9)">ลบ</text>'
+    +'<path d="'+line+' L'+pts[n-1][0].toFixed(1)+' '+MID+' L'+pts[0][0].toFixed(1)+' '+MID+' Z" fill="url(#jptToneFill)"/>'
+    +'<path d="'+line+'" fill="none" stroke="#E8C766" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach((p,i)=>{
+    const last=i===n-1;
+    g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(last?5:2.5)+'" fill="'+(last?'#E8C766':'#2d1018')+'" stroke="#E8C766" stroke-width="'+(last?2:1.4)+'"/>';
+    if((n-1-i)%2===0) g+='<text x="'+(last?W:p[0]).toFixed(1)+'" y="'+(H+12)+'" font-size="11" text-anchor="'+(last?'end':'middle')+'" fill="'+(last?'#E8C766':'rgba(255,255,255,.5)')+'">'+(last&&isToday?'วันนี้':String(+days[i].day.slice(8)))+'</text>';
+  });
+  const cnt=when+' บวก '+L.pos+' · ลบ '+L.neg+' · กลาง '+L.neu;
+  return '<div class="ins2-tc" role="img" aria-label="โทนตลาดรายวัน '+n+' วัน · '+when+' '+tilt+' · บวก '+L.pos+' ลบ '+L.neg+' กลาง '+L.neu+'">'
+    +'<div class="ins2-tc-h"><span>โทนตลาดรายวัน · '+n+' วัน</span><b class="'+cls+'">'+when+' '+tilt+'</b></div>'
+    +'<svg viewBox="0 -2 '+W+' '+(H+18)+'" aria-hidden="true">'+g+'</svg>'
+    +'<div class="ins2-tc-note"><span>'+cnt+'</span><span>เหนือเส้นกลาง = ข่าวบวกมากกว่าลบ · ใต้เส้น = ลบมากกว่าบวก</span></div>'
+  +'</div>';
+}
 </script>
 </body></html>
