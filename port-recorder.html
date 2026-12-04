@@ -6,7 +6,7 @@
 <title>Port Recorder · JP Trust Learning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--font-thai:'Anuphan',sans-serif;--font-label:'Cinzel',serif;--font-number:'DM Serif Display',serif;--gold:#D4AF37;--gold-dark:#B8860B;--gold-light:#F4E4BA;--maroon:#722F37;--maroon-mid:#2d1018;--cream:#FAF6ED;--cream-warm:#F5EFE0;--cream-deep:#EDE4D0;--cream-card:#FFFEF8;--text-dark:#3D3228;--text-heading:#5A3D20;--text-muted:#7A6F62;--green:#2E9F5F;--green-dark:#226F44;--red:#C0392B;--red-dark:#922B21;--border-gold:rgba(212,175,55,0.18);--border-gold-strong:rgba(212,175,55,0.4)}
@@ -365,8 +365,141 @@ body{font-family:var(--font-thai);color:var(--text-dark);background:var(--cream)
 </style>
 <!-- auth gate: member-only (redirect to member-dashboard if no Supabase session) -->
 <script src="./jp-gate.js?v=1786850718"></script>
+<style id="pr2-css">
+/* PR2 · A367.2 (4 ธ.ค. 2026) — Port Recorder mood เดียวกับแอปสมาชิก (mood2)
+   ทุกกฎอยู่ใต้ body.pr2 · ถอด class pr2 ออกจาก <body> = กลับหน้าตาเดิมทั้งหมด */
+html{background:#1a0a0e}
+body.pr2{--font-thai:'IBM Plex Sans Thai','Anuphan',sans-serif;background:transparent}
+body.pr2::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 40% at 85% 0%,rgba(212,175,55,.12) 0%,rgba(212,175,55,0) 62%),linear-gradient(160deg,#1a0a0e 0%,#2d1018 28%,#3a1520 48%,#2d1018 70%,#1a0a0e 100%)}
+.pr2 ::-webkit-scrollbar-track{background:#1a0a0e}
+
+/* แถบบน */
+.pr2 .topbar{background:rgba(26,10,14,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(232,199,102,.16)}
+.pr2 .topbar-title{color:#EBC872;letter-spacing:2px}
+.pr2 .topbar-sub{color:#FAF6ED;font-weight:500}
+.pr2 .topbar-sub:not(.owner-set){color:rgba(250,246,237,.72)}
+.pr2 .owner-edit{color:#C9A85A}
+.pr2 .topbar-back{border:1px solid rgba(232,199,102,.45);box-shadow:none}
+.pr2 .drive-pill{background:rgba(26,10,14,.55);border-color:rgba(232,199,102,.4);color:#F3EBDC;font-weight:500}
+.pr2 .drive-pill.on{color:#9FE0B6;border-color:rgba(134,217,166,.4)}
+.pr2 .drive-pill.warn{background:rgba(232,169,58,.12);color:#F2C46B;border-color:rgba(232,169,58,.5)}
+
+/* ชิปพอร์ต = แถวเดียว เลื่อนข้าง (เฉพาะแถบบนสุดของหน้าพอร์ต/ปรับสมดุล) */
+.pr2 .tab-page>.port-bar{background:none;border:0;padding:0;margin:0 -18px 16px}
+.pr2 .tab-page>.port-bar .port-chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 18px;scrollbar-width:none}
+.pr2 .tab-page>.port-bar .port-chips::-webkit-scrollbar{display:none}
+@media(max-width:500px){.pr2 .tab-page>.port-bar{margin:0 -14px 16px}.pr2 .tab-page>.port-bar .port-chips{padding:2px 14px}}
+.pr2 .tab-page>.port-bar .port-chip{flex:0 0 auto;white-space:nowrap;background:rgba(26,10,14,.45);border-color:rgba(232,199,102,.28);color:#F3EBDC;font-weight:500;padding:8px 14px}
+.pr2 .tab-page>.port-bar .port-chip.active{background:linear-gradient(135deg,#F1D88A,#C9A23E);color:#2A0F16;border-color:#E8C766;font-weight:600;box-shadow:none}
+.pr2 .tab-page>.port-bar .port-chip.add{border-style:dashed;color:#E8C766;border-color:rgba(232,199,102,.5)}
+.pr2 .tab-page>.port-bar .port-chip.mng{color:rgba(250,246,237,.72)}
+
+/* การ์ดมูลค่า = แผ่นลอยขอบทอง */
+.pr2 .hero{background:linear-gradient(155deg,rgba(64,23,35,.96) 0%,rgba(36,13,20,.97) 60%,rgba(26,10,14,.98) 100%);border:1px solid rgba(232,199,102,.38);border-radius:22px;padding:22px 20px 8px;box-shadow:0 26px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.06)}
+.pr2 .hero::before{display:none}
+.pr2 .hero-label{color:#EBC872;opacity:1}
+.pr2 .hero-title{font-size:.82rem;font-weight:400;color:rgba(250,246,237,.72);margin:6px 0 2px}
+.pr2 .hero-value{font-family:'IBM Plex Sans Thai',sans-serif;font-weight:200;font-size:2.85rem;letter-spacing:-.01em;color:#FFFDF8}
+.pr2 .pr2-dec{font-size:.52em;color:rgba(255,253,248,.8)}
+.pr2 .hero-value-cur{color:rgba(235,200,114,.85)}
+.pr2 .hero-value-row+div{display:inline-block;margin:12px 8px 0 0;vertical-align:middle}
+.pr2 .hero-total-pct{font-family:inherit;font-size:.8rem;font-weight:500;line-height:1.3;padding:4px 11px;margin:0;border-radius:999px;border:1px solid rgba(232,199,102,.25);background:rgba(255,255,255,.04)}
+.pr2 .hero-total-pct::before{content:"ทั้งพอร์ต ";font-weight:400;opacity:.8}
+.pr2 .hero-total-pct.pnl-pos{color:#86D9A6;border-color:rgba(134,217,166,.35);background:rgba(134,217,166,.12)}
+.pr2 .hero-total-pct.pnl-neg{color:#F4A097;border-color:rgba(244,160,151,.35);background:rgba(244,160,151,.10)}
+.pr2 .hero-day-row{display:inline-flex;margin:12px 0 0;vertical-align:middle}
+.pr2 .hero .hero-day{background:rgba(255,255,255,.04);border-color:rgba(232,199,102,.25);padding:4px 11px 4px 6px}
+.pr2 .hero-day-val{font-family:inherit;font-size:.8rem;font-weight:500}
+.pr2 .hero .pnl-pos{color:#86D9A6}
+.pr2 .hero .pnl-neg{color:#F4A097}
+.pr2 #heroSub,.pr2 #heroDayNote,.pr2 #heroRealizedSub,.pr2 #heroUnrealSub{display:none}
+.pr2 .hero-pnl-row{border-top:0;position:relative;margin-top:16px;padding-top:14px}
+.pr2 .hero-pnl-row::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(232,199,102,0),rgba(232,199,102,.4),rgba(232,199,102,0))}
+.pr2 .pnl-cell-label{font-family:inherit;letter-spacing:0;font-size:.72rem;color:rgba(250,246,237,.64);opacity:1}
+.pr2 .pnl-cell-value{font-family:inherit;font-weight:300;font-size:1.3rem}
+.pr2 .pr2-upct{font-size:.62em}
+.pr2-detail{margin-top:14px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(232,199,102,.14);padding:2px 12px}
+.pr2-detail[hidden]{display:none}
+.pr2-drow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(232,199,102,.12);font-size:.8rem}
+.pr2-drow:last-child{border-bottom:0}
+.pr2-drow span:first-child{color:rgba(250,246,237,.64);flex:0 0 auto}
+.pr2-drow span:last-child{text-align:right}
+.pr2-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:4px;background:none;border:0;color:#EBC872;font-family:inherit;font-size:.76rem;cursor:pointer}
+.pr2-more svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .2s}
+.pr2-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+/* ปุ่ม */
+.pr2 .btn-primary{background:linear-gradient(135deg,#F1D88A 0%,#D9B24E 55%,#B8892A 100%);color:#2A0F16;border-radius:999px;box-shadow:0 10px 22px rgba(184,137,42,.22)}
+.pr2 .action-row .btn-primary{min-height:50px}
+.pr2 .action-row .btn-secondary,.pr2 #page-record>.btn-secondary,.pr2 #rbPrintRow .btn-secondary{background:rgba(26,10,14,.45);border:1px solid rgba(232,199,102,.45);color:#F3EBDC;border-radius:999px}
+
+/* กราฟวงกลมสัดส่วน */
+.pr2-card{background:#FFFDF8;border:1px solid rgba(184,137,42,.25);border-radius:20px;padding:18px 16px 16px;color:#1E0C11;margin-bottom:16px}
+.pr2-eyebrow{font-family:var(--font-label);font-size:.6rem;letter-spacing:2.6px;color:#8A6516;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr2-h{font-size:1rem;font-weight:500;margin-top:2px}
+.pr2-pie-row{display:flex;align-items:center;gap:14px;margin-top:14px}
+#pr2Pie{width:138px;height:138px;flex:0 0 auto;display:block;overflow:visible}
+#pr2Pie path,#pr2Pie circle{stroke:#FFFDF8;stroke-width:2;stroke-linejoin:round;cursor:pointer;transition:transform .25s}
+.pr2-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pr2-lg{display:flex;align-items:center;gap:7px;min-height:26px;width:calc(100% + 12px);padding:0 6px;margin:0 -6px;border-radius:7px;background:none;border:0;font-family:inherit;color:#1E0C11;cursor:pointer;text-align:left}
+.pr2-lg.on{background:#F6EEDF}
+.pr2-lg i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.pr2-lg span{flex:1;min-width:0;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr2-lg.on span{font-weight:600}
+.pr2-lg b{font-size:.76rem;font-weight:600;color:#3A1520}
+.pr2-sel{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:#F6EEDF}
+.pr2-sel>i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.pr2-sel-m{flex:1;min-width:0}
+.pr2-sel-m b{display:block;font-size:.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr2-sel-m small{display:block;font-size:.72rem;color:#6E4C55}
+.pr2-sel-r{text-align:right}
+.pr2-sel-r small{display:block;font-size:.66rem;color:#6E4C55}
+.pr2-sel-r b{font-size:.88rem;font-weight:600}
+.pr2-sel .pos{color:#1E7A47}.pr2-sel .neg{color:#B42318}
+.pr2-go{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #D8C29A;background:#FFFDF8;color:#5A3A12;font-family:inherit;font-size:.72rem;font-weight:500;cursor:pointer}
+.pr2-card.pr2-none .pr2-pie-row{display:none}
+.pr2-note{font-size:.8rem;color:#6E4C55}
+
+/* ส่วนที่พับไว้ */
+.pr2-acc{border-radius:16px;border:1px solid rgba(232,199,102,.3);background:rgba(26,10,14,.45);margin-bottom:10px;overflow:hidden}
+.pr2-acc-head{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;background:none;border:0;padding:12px 16px;color:#FAF6ED;font-family:inherit;cursor:pointer}
+.pr2-acc-head .ic{width:22px;height:22px;stroke:#E8C766;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.pr2-acc-t{flex:1;min-width:0}
+.pr2-acc-t b{display:block;font-size:.9rem;font-weight:500}
+.pr2-acc-t small{display:block;font-size:.72rem;color:rgba(250,246,237,.62)}
+.pr2-acc-head .chev{width:16px;height:16px;stroke:#E8C766;fill:none;stroke-width:1.6;flex:0 0 auto;transition:transform .2s}
+.pr2-acc.open .chev{transform:rotate(180deg)}
+.pr2-acc-body{display:none;background:#F7F0E2;padding:12px 8px 4px;color:var(--text-dark)}
+.pr2-acc.open .pr2-acc-body{display:block}
+.pr2-acc-body .eq-card,.pr2-acc-body .stats-card{margin-bottom:12px}
+.pr2-acc-body>.lots-list{margin-bottom:10px}
+
+/* แถบเมนูล่าง */
+.pr2 .bottom-nav{background:rgba(18,7,9,.94);border-color:rgba(232,199,102,.28);border-radius:26px;padding:6px}
+.pr2 .bn-btn{border:1px solid transparent;border-radius:20px;color:rgba(250,246,237,.68);font-weight:500}
+.pr2 .bn-btn.active{background:linear-gradient(160deg,#5A2232,#3A1520);border-color:rgba(232,199,102,.4);color:#F1D88A}
+.pr2 .bn-btn svg{stroke-width:1.5}
+
+/* หน้าบันทึก */
+.pr2 .drop-zone{background:linear-gradient(155deg,rgba(64,23,35,.96),rgba(26,10,14,.98));border:1px dashed rgba(232,199,102,.55);border-radius:22px}
+.pr2 .drop-zone .dz-icon{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;border:1px solid rgba(232,199,102,.5);background:rgba(232,199,102,.06);display:flex;align-items:center;justify-content:center;opacity:1}
+.pr2 .drop-zone .dz-icon svg{width:28px;height:28px;stroke:#E8C766;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.pr2 .drop-zone .dz-title{color:#FAF6ED}
+.pr2 .drop-zone .dz-sub{color:rgba(250,246,237,.68)}
+.pr2 .ocr-status{background:#FFFDF8}
+.pr2 .section-label{color:#EBC872}
+.pr2 .empty-icon{display:none}
+.pr2 .tab-page>.lots-list>.empty,.pr2 .tab-page>.lots-list>.empty .empty-sub{color:rgba(250,246,237,.7)}
+.pr2 .tab-page>.lots-list>.empty .empty-text{color:#FAF6ED}
+
+/* หน้าปรับสมดุล + ตั้งค่า */
+.pr2 .rb-summary{background:linear-gradient(155deg,rgba(64,23,35,.96),rgba(26,10,14,.98));border:1px solid rgba(232,199,102,.38)}
+.pr2 .tol-row{background:#FFFDF8;border:1px solid rgba(184,137,42,.25);border-radius:16px;padding:12px 14px}
+.pr2 .set-card{border-radius:18px}
+.pr2 #page-set>div:last-child{color:rgba(250,246,237,.55)!important}
+</style>
 </head>
-<body>
+<body class="pr2">
 <div class="page-wrap">
 
   <!-- TOP BAR -->
@@ -386,7 +519,7 @@ body{font-family:var(--font-thai);color:var(--text-dark);background:var(--cream)
   <!-- ============ TAB: PORTFOLIO ============ -->
   <div class="tab-page active" id="page-port">
     <div class="set-card" id="driveGate" style="display:none;border:1.5px solid rgba(212,175,55,0.55);background:linear-gradient(135deg,#FFF8E7,#FFFEF8)">
-      <div class="set-title">⚠️ เชื่อม Google Drive ก่อนเริ่มบันทึก</div>
+      <div class="set-title">เชื่อม Google Drive ก่อนเริ่มบันทึก</div>
       <div class="set-desc">แอปเก็บข้อมูลพอร์ต ราคา และสลิปไว้ใน <b>Google Drive ของคุณเอง</b> — ล้างแคชหรือเปลี่ยนเครื่องข้อมูลก็ไม่หาย · แอปเห็นเฉพาะไฟล์ที่แอปสร้าง ไม่เห็นไฟล์อื่นใน Drive</div>
       <button class="btn-primary" style="width:100%" data-gis-btn data-gis-label="เชื่อมต่อ Google Drive เพื่อเริ่มใช้งาน" onclick="PR.driveConnect()">เชื่อมต่อ Google Drive เพื่อเริ่มใช้งาน</button>
     </div>
@@ -403,27 +536,49 @@ body{font-family:var(--font-thai);color:var(--text-dark);background:var(--cream)
       <div class="hero-day-row"><span class="hero-day" title="เปลี่ยนแปลงเทียบราคาปิดวันก่อนหน้า"><span class="day-tag">1D</span><span class="hero-day-val pnl-zero" id="heroDayVal">—</span><span class="hero-day-usd" id="heroDayUsd"></span></span><span class="hero-day-note" id="heroDayNote"></span></div>
       <div class="hero-sub" id="heroSub">ยังไม่มีรายการ</div>
       <div class="hero-pnl-row">
-        <div><div class="pnl-cell-label">REALIZED P&amp;L</div><div class="pnl-cell-value" id="heroRealized">$0.0000</div><div class="pnl-cell-pct" id="heroRealizedSub">ยังไม่มีการขาย</div></div>
-        <div><div class="pnl-cell-label">UNREALIZED P&amp;L</div><div class="pnl-cell-value" id="heroUnreal">$0.0000</div><div class="pnl-cell-pct" id="heroUnrealSub">—</div></div>
+        <div><div class="pnl-cell-label">กำไรที่ขายแล้ว</div><div class="pnl-cell-value" id="heroRealized">$0.0000</div><div class="pnl-cell-pct" id="heroRealizedSub">ยังไม่มีการขาย</div></div>
+        <div><div class="pnl-cell-label">กำไร/ขาดทุนที่ยังถือ</div><div class="pnl-cell-value" id="heroUnreal">$0.0000</div><div class="pnl-cell-pct" id="heroUnrealSub">—</div></div>
       </div>
-    </div>
-
-    <div class="stats-card">
-      <div class="stats-head"><span class="stats-title">Portfolio Stats</span><span class="stats-sub">สถิติผลตอบแทน–ความเสี่ยงของพอร์ต</span></div>
-      <div class="stats-grid">
-        <div class="stat-cell"><div class="stat-label" id="stCagrLabel">Annualized Return</div><div class="stat-value" id="stCagr">—</div><div class="stat-note" id="stCagrNote">ผลตอบแทนต่อปี (CAGR)</div></div>
-        <div class="stat-cell"><div class="stat-label">Sharpe Ratio</div><div class="stat-value" id="stSharpe">—</div><div class="stat-note">ผลตอบแทน ÷ ความเสี่ยง</div></div>
-        <div class="stat-cell"><div class="stat-label">Max Drawdown</div><div class="stat-value neg" id="stMdd">—</div><div class="stat-note">เคยลดจากจุดสูงสุดมากที่สุด</div></div>
-        <div class="stat-cell"><div class="stat-label" id="stVolLabel">Strategy Vol</div><div class="stat-value" id="stVol">—</div><div class="stat-note" id="stVolNote">ความผันผวนต่อปี</div></div>
-      </div>
-      <div class="stats-foot" id="stFoot"></div>
+      <div class="pr2-detail" id="pr2Detail" hidden></div>
+      <button type="button" class="pr2-more" id="pr2MoreBtn" aria-expanded="false" onclick="PR.pr2Toggle('detail')"><span>ดูรายละเอียด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
 
     <div class="action-row">
       <button class="btn-primary" onclick="PR.openManualAdd()">+ บันทึกการซื้อ / ขาย</button>
-      <button class="btn-secondary" style="flex:0 0 auto" onclick="PR.refreshPrices(true)" id="refreshBtn">⟳ ราคา</button>
+      <button class="btn-secondary" style="flex:0 0 auto" onclick="PR.refreshPrices(true)" id="refreshBtn">อัพเดทราคา</button>
     </div>
 
+    <div class="pr2-card" id="pr2Alloc">
+      <div class="pr2-eyebrow" id="pr2AllocEyebrow">Allocation</div>
+      <div class="pr2-h" id="pr2AllocTitle">สัดส่วนตามพอร์ต</div>
+      <div class="pr2-pie-row"><svg id="pr2Pie" viewBox="-8 -8 196 196" role="img" aria-label="กราฟวงกลมสัดส่วนมูลค่า"></svg><div class="pr2-legend" id="pr2Legend"></div></div>
+      <div class="pr2-sel" id="pr2Sel"></div>
+    </div>
+
+    <section class="pr2-acc" id="pr2Acc_holds">
+      <button type="button" class="pr2-acc-head" aria-expanded="false" onclick="PR.pr2Toggle('holds')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg><span class="pr2-acc-t"><b>หุ้นที่ถืออยู่</b><small id="pr2HoldsSub">ดูเป็นไม้ · รวมต่อหุ้น · ตามกลุ่ม · ขายแล้ว</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="pr2-acc-body">
+    <div class="tabs" id="viewTabs">
+      <button class="tab-btn active" data-view="lots" onclick="PR.setView('lots')">ดูเป็นไม้</button>
+      <button class="tab-btn" data-view="ticker" onclick="PR.setView('ticker')">ดูรวมต่อหุ้น</button>
+      <button class="tab-btn" data-view="group" onclick="PR.setView('group')">ดูตามกลุ่ม</button>
+      <button class="tab-btn" data-view="sells" onclick="PR.setView('sells')">รายการขายแล้ว</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-4px 0 10px" id="denseWrap">
+      <select class="sort-sel" id="sortSel" onchange="PR.setSort(this.value)">
+        <option value="recent">เรียง: ล่าสุด</option>
+        <option value="ticker">เรียง: ชื่อหุ้น A→Z</option>
+        <option value="weight">เรียง: สัดส่วน มาก→น้อย</option>
+        <option value="pnl">เรียง: กำไร % มาก→น้อย</option>
+      </select>
+      <button class="dense-btn" id="denseBtn" onclick="PR.toggleDense()">⊟ ย่อทั้งหมด</button>
+    </div>
+    <div class="lots-list" id="lotsList"></div>
+      </div>
+    </section>
+    <section class="pr2-acc" id="pr2Acc_perf">
+      <button type="button" class="pr2-acc-head" aria-expanded="false" onclick="PR.pr2Toggle('perf')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span class="pr2-acc-t"><b>กราฟผลงานพอร์ต</b><small>มูลค่าพอร์ต · กำไรสะสม · เทียบ S&amp;P 500</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="pr2-acc-body">
     <div class="eq-card">
       <div class="eq-head">
         <div class="eq-title" id="eqTitle">Equity Curve</div>
@@ -447,29 +602,29 @@ body{font-family:var(--font-thai);color:var(--text-dark);background:var(--cream)
       </div>
       <div class="vs-foot" id="vsFoot"></div>
     </div>
-
-    <div class="tabs" id="viewTabs">
-      <button class="tab-btn active" data-view="lots" onclick="PR.setView('lots')">ดูเป็นไม้</button>
-      <button class="tab-btn" data-view="ticker" onclick="PR.setView('ticker')">ดูรวมต่อหุ้น</button>
-      <button class="tab-btn" data-view="group" onclick="PR.setView('group')">ดูตามกลุ่ม</button>
-      <button class="tab-btn" data-view="sells" onclick="PR.setView('sells')">รายการขายแล้ว</button>
+      </div>
+    </section>
+    <section class="pr2-acc" id="pr2Acc_stats">
+      <button type="button" class="pr2-acc-head" aria-expanded="false" onclick="PR.pr2Toggle('stats')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="pr2-acc-t"><b>สถิติพอร์ต</b><small>ผลตอบแทนต่อปี · Sharpe · Max DD · ความผันผวน</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="pr2-acc-body">
+    <div class="stats-card">
+      <div class="stats-head"><span class="stats-title">Portfolio Stats</span><span class="stats-sub">สถิติผลตอบแทน–ความเสี่ยงของพอร์ต</span></div>
+      <div class="stats-grid">
+        <div class="stat-cell"><div class="stat-label" id="stCagrLabel">Annualized Return</div><div class="stat-value" id="stCagr">—</div><div class="stat-note" id="stCagrNote">ผลตอบแทนต่อปี (CAGR)</div></div>
+        <div class="stat-cell"><div class="stat-label">Sharpe Ratio</div><div class="stat-value" id="stSharpe">—</div><div class="stat-note">ผลตอบแทน ÷ ความเสี่ยง</div></div>
+        <div class="stat-cell"><div class="stat-label">Max Drawdown</div><div class="stat-value neg" id="stMdd">—</div><div class="stat-note">เคยลดจากจุดสูงสุดมากที่สุด</div></div>
+        <div class="stat-cell"><div class="stat-label" id="stVolLabel">Strategy Vol</div><div class="stat-value" id="stVol">—</div><div class="stat-note" id="stVolNote">ความผันผวนต่อปี</div></div>
+      </div>
+      <div class="stats-foot" id="stFoot"></div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-4px 0 10px" id="denseWrap">
-      <select class="sort-sel" id="sortSel" onchange="PR.setSort(this.value)">
-        <option value="recent">เรียง: ล่าสุด</option>
-        <option value="ticker">เรียง: ชื่อหุ้น A→Z</option>
-        <option value="weight">เรียง: สัดส่วน มาก→น้อย</option>
-        <option value="pnl">เรียง: กำไร % มาก→น้อย</option>
-      </select>
-      <button class="dense-btn" id="denseBtn" onclick="PR.toggleDense()">⊟ ย่อทั้งหมด</button>
-    </div>
-    <div class="lots-list" id="lotsList"></div>
+      </div>
+    </section>
   </div>
 
   <!-- ============ TAB: RECORD (slip + pending) ============ -->
   <div class="tab-page" id="page-record">
     <div class="drop-zone" onclick="document.getElementById('slipInput').click()">
-      <div class="dz-icon">🧾</div>
+      <div class="dz-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
       <div class="dz-title">อัพโหลดสลิปซื้อขาย</div>
       <div class="dz-sub">AI อ่าน ticker · ราคา · จำนวน · วันที่ จากสลิปให้อัตโนมัติ<br>แล้วขึ้นเป็นรายการรอ ให้ตรวจก่อนบันทึกเข้าพอร์ต</div>
     </div>
@@ -487,7 +642,7 @@ body{font-family:var(--font-thai);color:var(--text-dark);background:var(--cream)
   <div class="tab-page" id="page-rb">
     <div class="port-bar"><div class="port-chips" id="rbPortChips"></div></div>
     <div class="set-card" style="margin-bottom:14px">
-      <div class="set-title" style="font-size:.86rem;margin-bottom:10px">🎯 เป้าหมายมูลค่าพอร์ตหลังปรับ</div>
+      <div class="set-title" style="font-size:.86rem;margin-bottom:10px">เป้าหมายมูลค่าพอร์ตหลังปรับ</div>
       <div class="field" style="margin-bottom:10px">
         <label class="field-label">เงินจากพอร์ตปัจจุบัน (USD)</label>
         <div style="display:flex;gap:8px">
@@ -513,7 +668,7 @@ body{font-family:var(--font-thai);color:var(--text-dark);background:var(--cream)
     </div>
     <div id="rbSummary"></div>
     <div id="rbPrintRow" style="display:none;margin:0 0 12px">
-      <button class="btn-secondary" style="width:100%;padding:11px;font-size:.8rem" onclick="PR.printRbPlan()">🖨 พิมพ์ / บันทึกแผนเป็น PDF</button>
+      <button class="btn-secondary" style="width:100%;padding:11px;font-size:.8rem" onclick="PR.printRbPlan()">พิมพ์ / บันทึกแผนเป็น PDF</button>
     </div>
     <div class="lots-list" id="rbList"></div>
   </div>
@@ -521,7 +676,7 @@ body{font-family:var(--font-thai);color:var(--text-dark);background:var(--cream)
   <!-- ============ TAB: SETTINGS ============ -->
   <div class="tab-page" id="page-set">
     <div class="set-card">
-      <div class="set-title">☁️ Google Drive (ส่วนตัว)</div>
+      <div class="set-title">Google Drive (ส่วนตัว)</div>
       <div class="set-desc">ที่เก็บหลักของข้อมูลพอร์ต ราคา และสลิป คือ Google Drive ของคุณเอง — <b>ต้องเชื่อมก่อนเริ่มบันทึก</b> เพื่อไม่ให้ข้อมูลหายเมื่อล้างแคชหรือเปลี่ยนเครื่อง · แอปเห็นเฉพาะไฟล์ที่แอปสร้าง (สิทธิ์ drive.file) ไม่มีใครเข้าถึงข้อมูลคุณได้นอกจากตัวคุณ</div>
       <div class="set-status off" id="driveStatus"><span>●</span> ยังไม่เชื่อมต่อ</div>
       <div class="set-row">
@@ -1133,7 +1288,7 @@ function portStats(pid){
 }
 
 /* ---------- RENDER: DASHBOARD ---------- */
-function renderAll(){ renderOwner(); renderChips(); renderHero(); renderStats(); renderView(); renderEqTf(); renderEqMode(); drawEquity(); renderVsGran(); drawVsChart(); }
+function renderAll(){ renderOwner(); renderChips(); renderHero(); renderStats(); renderView(); renderEqTf(); renderEqMode(); drawEquity(); renderVsGran(); drawVsChart(); pr2Render(); }
 function renderOwner(){
   const sub=$('ownerSub'), nmEl=$('ownerName'); if(!sub||!nmEl) return;
   const nm=(D&&D.owner)||'';
@@ -1256,6 +1411,7 @@ function renderHero(){
   $('heroRealizedSub').textContent = D.sells.length? D.sells.length+' รายการขาย':'ยังไม่มีการขาย';
   const u=$('heroUnreal'); u.textContent=fmtUSDsigned(st.unreal); u.className='pnl-cell-value '+pnlClass(st.unreal);
   $('heroUnrealSub').textContent = st.openCount? st.openCount+' ไม้ · '+fmtPct(st.costOpen>0?st.unreal/st.costOpen*100:0,true) : '—';
+  pr2AfterHero(st);
 }
 function renderLots(){
   const st=portStats(sel); const wrap=$('lotsList');
@@ -1830,7 +1986,7 @@ async function ensureHistory(tk, fromDate, padDays){
 }
 async function refreshPrices(manual){
   if(!workerUrl()){ if(manual){ toast('ยังไม่ได้ตั้งค่าแหล่งราคา — ไปที่ ตั้งค่า'); switchTab('set'); } return; }
-  const btn=$('refreshBtn'); if(btn){ btn.disabled=true; btn.textContent='⟳ …'; }
+  const btn=$('refreshBtn'); if(btn){ btn.disabled=true; btn.textContent='กำลังอัพเดท…'; }
   const tks={};
   D.lots.forEach(l=>{ const f=tks[l.ticker]; tks[l.ticker]= (!f||l.date<f)? l.date : f; });
   // benchmark: โหลด SPY ตั้งแต่ไม้แรกสุดของทุกพอร์ต (ใช้ในกราฟ VS S&P 500)
@@ -1842,7 +1998,7 @@ async function refreshPrices(manual){
   for(const tk of Object.keys(tks)){
     const r=await ensureHistory(tk, tks[tk], tk===BENCH? 10 : 0); r?ok++:fail++;   // SPY ดึงเผื่อวันหยุด 10 วัน
   }
-  if(btn){ btn.disabled=false; btn.textContent='⟳ ราคา'; }
+  if(btn){ btn.disabled=false; btn.textContent='อัพเดทราคา'; }
   renderAll();
   if(manual) toast(fail? ('อัพเดตแล้ว '+ok+' · ไม่สำเร็จ '+fail+' ticker') : 'อัพเดตราคาแล้ว ✓');
   savePrices();
@@ -3283,6 +3439,130 @@ function renderSettings(){
   }
 }
 /* ============================================================
+   PR2 · A367.2 (4 ธ.ค. 2026) — หน้าตาใหม่ mood แอปสมาชิก
+   กราฟวงกลมสัดส่วน + ส่วนที่พับไว้ + ตัวเลขการ์ดมูลค่า 2 ตำแหน่ง
+   อ่านข้อมูลอย่างเดียว: ไม่แก้ D / PRICES / Drive / localStorage ของข้อมูล
+============================================================ */
+const PR2_TK_COLORS=['#7A2E3B','#C9971C','#2E9F5F','#A0285A','#6B4226','#2A7AA8','#D2382E','#6B4E9B'];
+const pr2Open={detail:false,holds:false,perf:false,stats:false};   // เปิดแอปมา = พับไว้ทุกส่วน
+let pr2Idx=0, pr2LastSel=null;
+function usd2(v,signed){
+  const n=Number(v)||0, sg= n<0 ? '-$' : (signed ? '+$' : '$');
+  if(mask) return sg+MASK_STR;
+  return sg+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function pr2AfterHero(st){
+  try{
+    const hv=$('heroValue');
+    if(hv && !mask){
+      const n=Number(st.curVal)||0, s=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}), k=s.lastIndexOf('.');
+      hv.innerHTML=(n<0?'-$':'$')+s.slice(0,k)+'<span class="pr2-dec">'+s.slice(k)+'</span>';
+    }
+    const du=$('heroDayUsd'); if(du && st.dayN>0) du.textContent=' · '+usd2(st.dayUsd,true);
+    const r=$('heroRealized'); if(r) r.textContent=usd2(st.realized,true);
+    const u=$('heroUnreal');
+    if(u){
+      u.textContent=usd2(st.unreal,true);
+      if(st.openCount && st.costOpen>0){ const sp=document.createElement('span'); sp.className='pr2-upct'; sp.textContent=' ('+fmtPct(st.unreal/st.costOpen*100,true)+')'; u.appendChild(sp); }
+    }
+    const ids=new Set(st.lots.map(l=>l.id)), nSell=D.sells.filter(x=>ids.has(x.lotId)).length, rows=[];
+    if(st.lots.length){
+      rows.push(['ไม้ที่ถืออยู่', st.openCount+' จากทั้งหมด '+st.lots.length+' ไม้']);
+      rows.push(['ลงทุนไปแล้ว', usd2(st.invested)]);
+      rows.push(['เงินต้นสุทธิ', usd2(st.netBase)]);
+      rows.push(['รายการขาย', nSell? nSell+' รายการ' : 'ยังไม่มีการขาย']);
+    }
+    const dn=$('heroDayNote'); if(dn && dn.textContent) rows.push(['1D', dn.textContent]);
+    const box=$('pr2Detail');
+    if(box) box.innerHTML= rows.length
+      ? rows.map(x=>'<div class="pr2-drow"><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>').join('')
+      : '<div class="pr2-drow"><span>ยังไม่มีรายการ — เริ่มบันทึกไม้แรกได้เลย</span><span></span></div>';
+  }catch(e){ console.warn('pr2 hero',e); }
+}
+function pr2AllocItems(){
+  if(sel===ALL){
+    const items=[], known=new Set();
+    D.portfolios.forEach(p=>{ known.add(p.id);
+      const s=portStats(p.id);
+      if(s.curVal>1e-9) items.push({name:p.name, color:p.color||'#B9AE9C', val:s.curVal, lots:s.openCount, pct:s.costOpen>0? s.unreal/s.costOpen*100 : null, port:p.id});
+    });
+    let ov=0, oc=0, on=0;
+    D.lots.forEach(l=>{ if(known.has(l.portfolioId)) return; const rem=remShares(l); if(rem>0){ ov+=rem*priceInfo(l).price; oc+=rem*l.price; on++; } });
+    if(ov>1e-9) items.push({name:'ไม่ระบุพอร์ต', color:'#B9AE9C', val:ov, lots:on, pct:oc>0?(ov-oc)/oc*100:null});
+    return {eyebrow:'Allocation', title:'สัดส่วนตามพอร์ต', items:items.sort((a,b)=>b.val-a.val)};
+  }
+  const m={};
+  visibleLots(sel).forEach(l=>{
+    const rem=remShares(l); if(rem<=0) return;
+    const t=m[l.ticker]||(m[l.ticker]={name:l.ticker, val:0, cost:0, lots:0});
+    t.val+=rem*priceInfo(l).price; t.cost+=rem*l.price; t.lots++;
+  });
+  let arr=Object.values(m).filter(t=>t.val>1e-9).sort((a,b)=>b.val-a.val);
+  if(arr.length>8){
+    const rest=arr.slice(7), o={name:'อื่นๆ '+rest.length+' ตัว', val:0, cost:0, lots:0, other:true};
+    rest.forEach(t=>{ o.val+=t.val; o.cost+=t.cost; o.lots+=t.lots; });
+    arr=arr.slice(0,7).concat([o]);
+  }
+  arr.forEach((t,i)=>{ t.color= t.other ? '#B9AE9C' : PR2_TK_COLORS[i%PR2_TK_COLORS.length]; t.pct= t.cost>0 ? (t.val-t.cost)/t.cost*100 : null; });
+  const p=portById(sel);
+  return {eyebrow:p? p.name : 'Allocation', title:'สัดส่วนตามหุ้นในพอร์ตนี้', items:arr};
+}
+function pr2ApplyAcc(){
+  ['holds','perf','stats'].forEach(k=>{
+    const el=$('pr2Acc_'+k); if(!el) return;
+    el.classList.toggle('open', !!pr2Open[k]);
+    const b=el.querySelector('.pr2-acc-head'); if(b) b.setAttribute('aria-expanded', pr2Open[k]?'true':'false');
+  });
+  const d=$('pr2Detail'), mb=$('pr2MoreBtn');
+  if(d) d.hidden=!pr2Open.detail;
+  if(mb){ mb.setAttribute('aria-expanded', pr2Open.detail?'true':'false'); const t=mb.querySelector('span'); if(t) t.textContent= pr2Open.detail? 'ซ่อนรายละเอียด' : 'ดูรายละเอียด'; }
+}
+function pr2Toggle(k){
+  if(!(k in pr2Open)) return;
+  pr2Open[k]=!pr2Open[k]; pr2ApplyAcc();
+  if(k==='perf' && pr2Open.perf){ drawEquity(); drawVsChart(); }   // กราฟวัดความกว้างกล่อง — วาดใหม่ตอนเปิด
+}
+function pr2Pick(i){ pr2Idx=i; pr2Render(); }
+function pr2Render(){
+  try{
+    if(pr2LastSel!==sel){ pr2Idx=0; pr2LastSel=sel; }
+    pr2ApplyAcc();
+    const card=$('pr2Alloc');
+    if(card){
+      const A=pr2AllocItems(), total=A.items.reduce((a,x)=>a+x.val,0);
+      $('pr2AllocEyebrow').textContent=A.eyebrow; $('pr2AllocTitle').textContent=A.title;
+      if(!(total>0)){
+        card.classList.add('pr2-none'); $('pr2Pie').innerHTML=''; $('pr2Legend').innerHTML='';
+        $('pr2Sel').innerHTML='<div class="pr2-note">ยังไม่มีหุ้นที่ถืออยู่</div>';
+      }else{
+        card.classList.remove('pr2-none');
+        if(pr2Idx>=A.items.length) pr2Idx=0;
+        let a0=-Math.PI/2, svg='';
+        A.items.forEach((x,i)=>{
+          x.w=x.val/total*100;
+          const a1=a0+x.val/total*Math.PI*2, mid=(a0+a1)/2, off= i===pr2Idx ? 7 : 0;
+          const tf=' transform="translate('+(off*Math.cos(mid)).toFixed(2)+' '+(off*Math.sin(mid)).toFixed(2)+')"';
+          if(A.items.length===1) svg+='<circle cx="90" cy="90" r="88" fill="'+x.color+'"/>';
+          else{
+            const x0=90+88*Math.cos(a0), y0=90+88*Math.sin(a0), x1=90+88*Math.cos(a1), y1=90+88*Math.sin(a1);
+            svg+='<path d="M90 90L'+x0.toFixed(2)+' '+y0.toFixed(2)+'A88 88 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z" fill="'+x.color+'"'+tf+' onclick="PR.pr2Pick('+i+')"/>';
+          }
+          a0=a1;
+        });
+        $('pr2Pie').innerHTML=svg;
+        $('pr2Legend').innerHTML=A.items.map((x,i)=>'<button type="button" class="pr2-lg'+(i===pr2Idx?' on':'')+'" aria-pressed="'+(i===pr2Idx)+'" onclick="PR.pr2Pick('+i+')"><i style="background:'+x.color+'"></i><span>'+esc(x.name)+'</span><b>'+x.w.toFixed(1)+'%</b></button>').join('');
+        const s=A.items[pr2Idx];
+        const pc= s.pct==null ? '' : '<div class="pr2-sel-r"><small>ยังถือ</small><b class="'+(s.pct>0.0001?'pos':(s.pct<-0.0001?'neg':''))+'">'+fmtPct(s.pct,true)+'</b></div>';
+        const go= (sel===ALL && s.port) ? '<button type="button" class="pr2-go" onclick="PR.selectPort(\''+esc(s.port)+'\')">ดูพอร์ตนี้</button>' : '';
+        $('pr2Sel').innerHTML='<i style="background:'+s.color+'"></i><div class="pr2-sel-m"><b>'+esc(s.name)+'</b><small>'+s.lots+' ไม้ · '+s.w.toFixed(1)+'% · '+usd2(s.val)+'</small></div>'+pc+go;
+      }
+    }
+    const open=visibleLots(sel).filter(l=>remShares(l)>0), nt=new Set(open.map(l=>l.ticker)).size;
+    const hs=$('pr2HoldsSub'); if(hs) hs.textContent= open.length ? ('ถืออยู่ '+open.length+' ไม้ · '+nt+' ตัว · แตะเพื่อดู') : 'ดูเป็นไม้ · รวมต่อหุ้น · ตามกลุ่ม · ขายแล้ว';
+  }catch(e){ console.warn('pr2 render',e); }
+}
+
+/* ============================================================
    INIT
 ============================================================ */
 function init(){
@@ -3319,7 +3599,7 @@ return {openOwner,submitOwner,switchTab,gotoSettings,toggleMask,selectPort,openP
   onGisReady,syncGisButtons,
   selectRbPort,rbUseCurrent,rbApplyNew,printRbPlan,renderRebalance,openTargetsModal,addTgtRow,updateTgtSum,submitTargets,
   setView,toggleDense,setSort,toggleGroup,openGa,gaAssign,gaCreateAssign,openGm,gmAddRow,gmDelRow,gmSubmit,deleteSell,openPm,pmDelete,
-  driveConnect,driveSyncNow,driveForcePull,migrateSlipsNow,driveDisconnect,drivePillTap,backToApp};
+  driveConnect,driveSyncNow,driveForcePull,migrateSlipsNow,driveDisconnect,drivePillTap,backToApp,pr2Toggle,pr2Pick};
 })();
 
 </script>
