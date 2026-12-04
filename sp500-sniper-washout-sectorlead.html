@@ -3321,8 +3321,11 @@ function sniperRun(H, topN, perTrade, startIdx) {
     const legs = [];
     for (const p of picks) {
       const po = openA[ent * m + p.j];
-      const okExit = ex >= n ? true : isFinite(openA[ex * m + p.j]);
-      if (isFinite(po) && po > 0 && okExit) legs.push({ j: p.j, r: p.r, po: po });
+      // A368.1 (จูน 4 ธ.ค. 2026: "ห้ามเปลี่ยน") — ไม่ตัดตัวที่ไม่มีราคาในวันครบกำหนดออกจากไม้อีกแล้ว
+      //   เดิม: พอข้อมูลเดินถึงวันครบกำหนด ตัวที่ไม่มีราคาเปิดวันนั้น (ถูกซื้อกิจการ / ออกจากตลาด) ถูกตัดออก
+      //         → ไม้ที่ออกรายชื่อไปแล้วเปลี่ยนย้อนหลัง (10 ตัวเหลือ 9 · เงินต่อตัวเปลี่ยน)
+      //   ใหม่: ตัวนั้นอยู่ในไม้ต่อ · ตอนขายใช้ราคาปิดล่าสุดที่มีจริง (lg.lp) ตามลำดับ open → close → lp ด้านล่าง
+      if (isFinite(po) && po > 0) legs.push({ j: p.j, r: p.r, po: po });
     }
     if (legs.length === 0) continue;
     const base = perTrade * (1 - FEE);
