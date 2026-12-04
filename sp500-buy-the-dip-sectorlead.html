@@ -3359,7 +3359,7 @@ function sniperRun(holdM, topN, perTrade, startIdx) {
     for (const p of picks) {
       const e = openA[ent * m + p.j];
       if (!(isFinite(e) && e > 0)) continue;
-      legs.push({ j: p.j, r: p.r, po: e, lp: e, sh: 0 });
+      legs.push({ j: p.j, r: p.r, po: e, lp: e, lpi: ent, sh: 0 });
     }
     if (legs.length === 0) continue;
     plan.push({ sig: t, ent: ent, ex: ex, dueIso: dueIso, legs: legs, nSlots: topN,
@@ -3384,7 +3384,7 @@ function sniperRun(holdM, topN, perTrade, startIdx) {
     for (const tr of active) {
       for (const lg of tr.legs) {
         const c = closeA[i * m + lg.j];
-        if (isFinite(c) && c > 0) lg.lp = c;
+        if (isFinite(c) && c > 0) { lg.lp = c; lg.lpi = i; }   // lpi = วันของราคาปิดล่าสุดที่มีจริง
       }
     }
     // ① ครบกำหนดวันนี้: เช็คยืดตอนหมีก่อน (กติกา B8)
@@ -3470,7 +3470,11 @@ function sniperRun(holdM, topN, perTrade, startIdx) {
     extendCount: tr.extends, slotIdx: tr.slotIdx, isReinvest: tr.isReinvest,
     initialCapital: tr.capIn,
     stocks: Object.fromEntries(tr.legs.map(lg => [tickers[lg.j], lg.sh])),
-    legs: tr.legs.map(lg => ({ ticker: tickers[lg.j], lb6: lg.r, entryPrice: lg.po }))
+    // A368 · ราคาปิดล่าสุดที่มีจริงของแต่ละตัว (carry ตัวเดียวกับที่กราฟกำไรสะสมใช้) —
+    //        หุ้นที่ไม่มีราคาวันล่าสุด (ถูกซื้อกิจการ / ออกจากตลาด) ต้องตีมูลค่าด้วยราคานี้ ไม่ใช่ $0
+    lastPrices: Object.fromEntries(tr.legs.map(lg => [tickers[lg.j], lg.lp])),
+    legs: tr.legs.map(lg => ({ ticker: tickers[lg.j], lb6: lg.r, entryPrice: lg.po,
+                               lastPrice: lg.lp, lastPriceDate: dates[lg.lpi] || '' }))
   }));
   // ช่องที่จะถูกใช้กับสัญญาณถัดไป (FIFO) — โชว์ในการ์ดสถานะ
   let nextSlotBal = null;
@@ -3802,7 +3806,7 @@ function calculateStats() {
     let mtm = 0;
     for (const [t, shares] of Object.entries(lot.stocks)) {
       const p = lastDayData[t] ? lastDayData[t].c : 0;
-      mtm += shares * (p || 0);
+      mtm += shares * (p > 0 ? p : ((lot.lastPrices && lot.lastPrices[t]) || 0));   // A368 · ไม่มีราคาวันล่าสุด → ราคาปิดล่าสุดที่มีจริง
     }
     if (lot.initialCapital > 0) roundReturns.push((mtm - lot.initialCapital) / lot.initialCapital);
   });
@@ -4069,7 +4073,7 @@ function renderRoundsChart() {
       let mtm = 0;
       for (const [t, shares] of Object.entries(lot.stocks)) {
         const p = lastDayData[t] ? lastDayData[t].c : 0;
-        mtm += shares * (p || 0);
+        mtm += shares * (p > 0 ? p : ((lot.lastPrices && lot.lastPrices[t]) || 0));   // A368 · ไม่มีราคาวันล่าสุด → ราคาปิดล่าสุดที่มีจริง
       }
       rounds.push({
         entryDate: lot.entryDate,
@@ -4139,7 +4143,7 @@ function renderDistChart() {
       let mtm = 0;
       for (const [t, shares] of Object.entries(lot.stocks)) {
         const p = lastDayData[t] ? lastDayData[t].c : 0;
-        mtm += shares * (p || 0);
+        mtm += shares * (p > 0 ? p : ((lot.lastPrices && lot.lastPrices[t]) || 0));   // A368 · ไม่มีราคาวันล่าสุด → ราคาปิดล่าสุดที่มีจริง
       }
       rets.push(((mtm - lot.initialCapital) / lot.initialCapital) * 100);
     }
@@ -4735,14 +4739,20 @@ function renderTradeLog() {
       const ldd = state.marketData[latestDate] || {};
       exitDate = active.plannedExitDate;
       if (!exitDate) plannedNote = ' (ครบกำหนดหลังวันข้อมูลล่าสุด)';
+      // A368 · ตัวที่ไม่มีราคาในวันล่าสุด (ถูกซื้อกิจการ / ออกจากตลาด) → ใช้ราคาปิดล่าสุดที่มีจริง
+      //        ทั้งป้ายรายตัวและยอดรวม (เดิม: ป้ายใส่ 0% แต่ยอดรวมตีมูลค่า $0 → ยอดรวมติดลบผิด)
       stockRets = (active.legs || []).map(lg => {
-        const latest = ldd[lg.ticker] ? ldd[lg.ticker].c : null;
+        const day = ldd[lg.ticker];
+        const hasDay = !!(day && day.c > 0);
+        const latest = hasDay ? day.c : (lg.lastPrice > 0 ? lg.lastPrice : null);
         return { ticker: lg.ticker, ret: latest ? (latest - lg.entryPrice) / lg.entryPrice : 0,
-                 entryPrice: lg.entryPrice, latestPrice: latest };
+                 entryPrice: lg.entryPrice, latestPrice: latest,
+                 stale: !hasDay, staleDate: hasDay ? '' : (lg.lastPriceDate || '') };
       });
       let mtm = 0;
       for (const [t, shares] of Object.entries(active.stocks)) {
-        mtm += shares * ((ldd[t] && ldd[t].c) || 0);
+        const px = (ldd[t] && ldd[t].c > 0) ? ldd[t].c : ((active.lastPrices && active.lastPrices[t]) || 0);
+        mtm += shares * px;
       }
       pnl = mtm - active.initialCapital;
       pnlPct = active.initialCapital > 0 ? (pnl / active.initialCapital) * 100 : 0;
@@ -4831,7 +4841,13 @@ function renderTradeLog() {
         const pctTxt = ` ${(s.ret*100).toFixed(1)}%`;
         const sec = (typeof sectorOf === 'function') ? (SECTOR_ABBR[sectorOf(s.ticker)] || 'OTH') : '';
         return `<span class="stock-badge${cls}" title="${sectorOf(s.ticker)}">${s.ticker}<span class="sec-tag">${sec}</span>${pctTxt}</span>`;
-      }).join('')}</div>
+      }).join('')}</div>${(() => {
+        // A368 · บอกตรงๆ เมื่อมีตัวที่ไม่มีราคาในวันข้อมูลล่าสุด (ใช้ราคาปิดล่าสุดที่มีแทน)
+        const st = r.isOpen ? r.stockRets.filter(s => s.stale && s.latestPrice) : [];
+        if (st.length === 0) return '';
+        return `<div style="margin-top:8px;font-size:0.72rem;line-height:1.5;color:var(--text-muted);">${st.map(s =>
+          `${s.ticker} ไม่มีราคาในวันข้อมูลล่าสุด · ใช้ราคาปิดล่าสุดที่มี${s.staleDate ? ' (' + _fmtTradeDate(s.staleDate) + ')' : ''}`).join('<br>')}</div>`;
+      })()}
     </div>`;
 
     card.innerHTML = header + section;
