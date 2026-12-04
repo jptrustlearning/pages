@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="th" class="tk-app" data-tab="home">
+<html lang="th" class="tk-app tk-m2" data-tab="home">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#EFE8DE">
+<meta name="theme-color" content="#1C1412">
 <!-- A154 · ติดตั้งเป็นแอปได้ (PWA) — manifest/sw แยกจากแอปสมาชิก · ไอคอนชุดเดียวกับแอปสมาชิก -->
 <link rel="manifest" href="/toolkit-manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tool&amp;Kit">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
 /* A154.5 · หน้านี้มีหน้าตาเดียว = แบบแอป (<html class="tk-app"> อยู่ใน markup แล้ว)
    สคริปต์นี้เหลือหน้าที่เดียว: เปิดจากไอคอนบนหน้าจอโฮม (standalone) → ติด tk-installed
@@ -47,7 +47,7 @@
 <!-- A186 · ต่อ TradingView ไว้ก่อน (widget หุ้นสหรัฐฯ บนสุดของหน้า) -->
 <link rel="preconnect" href="https://s3.tradingview.com">
 <link rel="preconnect" href="https://s.tradingview.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600&family=Cinzel:wght@500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600&family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&family=Cinzel:wght@500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
@@ -1620,6 +1620,375 @@ html.tk-app .mk-head .modeseg{width:100%;min-width:0;margin-left:0}
 }
 @media print{ .rvw,.rvw-scrim,.rvw-toast{display:none!important} }
 </style>
+<style id="m2-css">
+/* ================= A369.1 · Tool&Kit หน้าตาแบบแอปสมาชิก (mood2) โทนเอสเปรสโซ (html.tk-m2) =================
+   จูน 4 ธ.ค. 2026 09:55: "ปรับหน้าตา tool kit ใหม่พร้อมทำ back drop เหมือน app ของเรา แต่เปลี่ยนแค่สี"
+   = ภาษาดีไซน์เดียวกับแอปสมาชิก mood2 (A364) + Port Recorder (A367.2): ฉากหลังเข้มไล่สี + ภาพห้องเบลอด้านบน · แผ่นลอยขอบบาง
+     · การ์ดครีม · หัวข้อตัวบางสีขาว + เส้นสั้นใต้หัวข้อ · ป้าย Cinzel · ไอคอนเส้น · เมนูล่างเข้มขอบบาง ขีดบนปุ่มที่เลือก
+   สีมาจากภาพที่จูนส่ง: เอสเปรสโซ #392B28 · มอคค่า #665249 · เทาอุ่น #91837A · ครีม #F1EAE4 · ขาว (แทนเลือดหมู/ทองของแอป)
+   ทุกกฎอยู่ใต้ html.tk-m2 — ถอด class tk-m2 ออกจาก <html> = กลับหน้าตาเดิม · ไม่แตะ markup / id / สคริปต์ / ข้อมูล
+   สีข้อมูล (เขียวขึ้น แดงลง · heatmap · เข็ม Risk · สถานะ 4 กลุ่มของตัวค้นหาหุ้น) คงเดิม · widget TradingView อยู่ในการ์ดครีมเหมือนเดิม (ธีมสว่าง) */
+html.tk-m2{
+  --x-0:#1C1412; --x-1:#2B201D; --x-2:#3A2C28;               /* เอสเปรสโซ เข้ม → กลาง */
+  --x-moc:#665249; --x-tau:#91837A; --x-crm:#F1EAE4;
+  --x-lat:#D9C7B4;                                           /* ลาเต้ = แทนทองของแอป (เส้น · ป้าย · ไอคอนบนพื้นเข้ม) */
+  --x-lat2:#B89F88;
+  --x-bd:rgba(217,199,180,.38);                              /* ขอบแผ่นลอย */
+  --x-wt:rgba(255,255,255,.72); --x-wt2:rgba(255,255,255,.58);
+  --x-panel:linear-gradient(160deg,rgba(66,50,45,.92) 0%,rgba(80,63,56,.84) 50%,rgba(40,30,27,.95) 100%);
+  --x-psh:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);
+  --a-card:#FBF8F4; --a-fill:#F1EAE4; --a-ink:#2A1F1C; --a-sub:#6E5F57; --a-line:rgba(102,82,73,.14);
+  --a-acc:#665249; --a-up:#1E8A55; --a-dn:#C9463F;
+  --a-sh:0 16px 36px rgba(0,0,0,.28);
+  --maroon:#665249; --maroon2:#3A2C28; --maroon3:#2B201D;
+  --gold:#B89F88; --gold-l:#F1E8DA; --gold-soft:rgba(102,82,73,.06);
+  --f-b:'IBM Plex Sans Thai','Anuphan',sans-serif;
+  background:var(--x-0);
+}
+html.tk-m2 body{background:transparent;color:var(--a-ink)}
+html.tk-m2 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(90% 32% at 82% 4%,rgba(241,234,228,.09) 0%,rgba(241,234,228,0) 60%),
+             linear-gradient(160deg,#1C1412 0%,#2B201D 28%,#3A2C28 48%,#2B201D 70%,#1C1412 100%)}
+/* ภาพห้องเบลอด้านบน (ภาพเดียวกับหน้า Home แอปสมาชิก · ย้อมเป็นโทนน้ำตาล) — หน้าภาพรวมเท่านั้น เหมือนแอป */
+html.tk-m2 .main{position:relative}
+html.tk-m2[data-tab=home] .main::before{content:'';position:absolute;left:0;right:0;top:0;height:560px;z-index:-1;pointer-events:none;opacity:.5;
+  background:linear-gradient(180deg,rgba(28,20,18,.45) 0%,rgba(43,32,29,.3) 45%,rgba(43,32,29,0) 100%),url('home-hero-blur.jpg?v=20261202') center 30%/cover no-repeat;
+  filter:saturate(.18) sepia(.38) brightness(.92);
+  -webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+
+/* ---------- หัวแอป ---------- */
+html.tk-app.tk-m2 .ah-logo{box-shadow:0 8px 18px -6px rgba(0,0,0,.6)}
+html.tk-app.tk-m2 .ah-hi{color:var(--x-wt);font-weight:300;font-size:12.5px}
+html.tk-app.tk-m2 .ah-t b{color:#fff;font-weight:300;font-size:18px}
+html.tk-app.tk-m2:not([data-tab=home]) .ah-hi{font-family:'Cinzel',serif;font-weight:500;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--x-lat)}
+html.tk-app.tk-m2:not([data-tab=home]) .ah-t b{font-size:27px;font-weight:300;letter-spacing:0;line-height:1.25}
+@media(max-width:359px){ html.tk-app.tk-m2:not([data-tab=home]) .ah-t b{font-size:23px} }
+@media(max-width:339px){ html.tk-app.tk-m2:not([data-tab=home]) .ah-t b{font-size:20px} }   /* "ภาพรวมตลาด" ไม่ตกบรรทัดที่ 320px */
+html.tk-app.tk-m2 .ah-btn{background:rgba(255,255,255,.07);border:1px solid var(--x-bd);color:#fff;box-shadow:none}
+
+/* ---------- หัวข้อบนพื้นเข้ม = ตัวบางสีขาว + เส้นสั้นใต้หัวข้อ (แบบ m2-rule ของแอป) ---------- */
+html.tk-m2 .x-rule,
+html.tk-app.tk-m2 #zonesRow .card-h h3::after{content:'';display:block;width:40px;height:2px;margin-top:10px;border-radius:1px;
+  background:linear-gradient(90deg,var(--x-lat2),var(--x-lat),var(--x-lat2))}
+html.tk-app.tk-m2 #zonesRow .card-h h3{font-size:23px;font-weight:300;line-height:1.3;color:#fff}
+html.tk-app.tk-m2 #zonesRow .card-h{margin:2px 2px 14px}
+html.tk-app.tk-m2 #zonesHead .asof{color:var(--x-wt)}
+
+/* ---------- ราคาทองสด = แผ่นลอย (แบบการ์ดมูลค่า Port Recorder) ---------- */
+html.tk-app.tk-m2 .kpis{margin:20px 0 18px;position:static}   /* ไม่ให้เงาแผ่นลอยวาดทับการ์ดถัดไป (กล่อง position จะวาดทีหลังกล่องปกติ) */
+html.tk-app.tk-m2 .kpi{position:static;overflow:hidden;padding:20px 20px 16px;border-radius:22px;color:#fff;
+  background:var(--x-panel)!important;border:1px solid var(--x-bd);box-shadow:var(--x-psh)}
+html.tk-app.tk-m2 .kpi::before{content:'GOLD SPOT';display:block;margin-bottom:6px;font-family:'Cinzel',serif;font-weight:500;font-size:11px;letter-spacing:3.5px;color:var(--x-lat)}
+html.tk-app.tk-m2 .kpi .k-l{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;color:var(--x-wt)}
+html.tk-app.tk-m2 .kpi .k-v{font-size:52px;font-weight:200;letter-spacing:-.5px;line-height:1.05;margin:8px 0 0;color:#FFFDF9}
+html.tk-app.tk-m2 .kpi .k-d{position:relative;margin-top:16px;padding-top:12px;font-size:12px;font-weight:300;color:var(--x-wt2)}
+html.tk-app.tk-m2 .kpi .k-d::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,rgba(217,199,180,0),rgba(217,199,180,.45),rgba(217,199,180,0))}
+html.tk-app.tk-m2 .kpi .k-tag{font-weight:500;border:1px solid transparent}
+html.tk-app.tk-m2 .kpi .k-tag.live{background:rgba(134,217,166,.12);border-color:rgba(134,217,166,.35);color:#9FE0B6}
+html.tk-app.tk-m2 .kpi .k-tag.live .dt{background:#86D9A6}
+html.tk-app.tk-m2 .kpi .k-tag.asof{background:rgba(255,255,255,.06);border-color:var(--x-bd);color:var(--x-wt)}
+html.tk-app.tk-m2 .kpi.empty .k-v{color:rgba(255,255,255,.4)}
+
+/* ---------- การ์ดครีม (ทุกการ์ดเนื้อหา) ---------- */
+html.tk-app.tk-m2 .card,html.tk-app.tk-m2 .scn-box,html.tk-app.tk-m2 .scn-panel,html.tk-app.tk-m2 .pwab{
+  background:var(--a-card);border:1px solid rgba(217,199,180,.5);border-radius:20px;box-shadow:var(--a-sh)}
+html.tk-app.tk-m2 #insCard,html.tk-app.tk-m2 #zonesRow .card{background:none;border:0;box-shadow:none;border-radius:0}   /* 2 ตัวนี้เป็นกรอบโปร่ง ข้างในคือสไลด์ */
+html.tk-app.tk-m2 .card-h h3,html.tk-app.tk-m2 .wl-h h3,html.tk-app.tk-m2 .us-h b{color:var(--a-ink);font-weight:500}
+html.tk-app.tk-m2 .tk-mb{border-radius:0 0 20px 20px}
+html.tk-app.tk-m2 .ins-sl,html.tk-app.tk-m2 .zn-sl{border:1px solid rgba(217,199,180,.5)}
+html.tk-app.tk-m2 .zn-sl{background:var(--a-card);box-shadow:0 12px 22px -12px rgba(0,0,0,.5)}
+
+/* ปุ่ม · ชิป · สวิตช์ ในการ์ดครีม */
+html.tk-app.tk-m2 .btn{background:var(--a-card);color:var(--x-moc);border-radius:999px;font-weight:500;box-shadow:inset 0 0 0 1px rgba(102,82,73,.45)}
+html.tk-app.tk-m2 .btn.gold{background:var(--x-moc);color:#fff;box-shadow:none}
+html.tk-app.tk-m2 .mk-chip{background:var(--a-fill);color:var(--a-ink)}
+html.tk-app.tk-m2 .mk-chip.on{background:var(--x-moc);color:#fff}
+html.tk-app.tk-m2 .modeseg{background:var(--a-fill)}
+html.tk-app.tk-m2 .modeseg button{color:var(--a-sub)}
+html.tk-app.tk-m2 .modeseg button.on{background:#fff;color:var(--a-ink);box-shadow:0 1px 3px rgba(42,31,28,.16)}
+html.tk-app.tk-m2 .scn-cta{background:var(--x-moc)}
+html.tk-app.tk-m2 .scn-inrow:focus-within{border-color:rgba(102,82,73,.34);box-shadow:0 0 0 3px rgba(102,82,73,.09)}
+html.tk-app.tk-m2 .fc-btn{border-color:transparent;box-shadow:inset 0 0 0 1px rgba(102,82,73,.16)}
+html.tk-m2 .zn-piv{color:#6E5546}   /* ป้าย ★ พิวอต (เดิมทอง #9a7d1e อ่านยากบนครีม) */
+html.tk-app.tk-m2 .mk-tree{background:#E6DDD5}
+html.tk-app.tk-m2 .mk-t{border-color:var(--a-card)}
+
+/* ---------- บนพื้นเข้ม: สวิตช์หุ้น/ทองคำ/ค่าเงิน/กราฟ + ชิปช่วงเวลา (แบบแท็บ Lab ของแอป) ---------- */
+html.tk-app.tk-m2 #mkAsset{background:rgba(255,255,255,.06);border:1px solid rgba(217,199,180,.3);border-radius:16px}
+html.tk-app.tk-m2 #mkAsset button{color:rgba(255,255,255,.82);font-weight:400}
+html.tk-app.tk-m2 #mkAsset button.on{background:var(--x-crm);color:var(--a-ink);font-weight:500;box-shadow:none}
+html.tk-app.tk-m2 #mkPer .mk-chip{background:transparent;color:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(217,199,180,.32)}
+html.tk-app.tk-m2 #mkPer .mk-chip.on{background:var(--x-crm);color:var(--a-ink);box-shadow:none}
+html.tk-app.tk-m2 .mk-sum{color:var(--x-wt)}
+html.tk-app.tk-m2 .mk-sum .u{color:#86D9A6} html.tk-app.tk-m2 .mk-sum .d{color:#F4A097}
+
+/* ---------- Insight: หัวข้อบนพื้นเข้ม · ประเด็นละแผ่นลอย (แบบการ์ด Insight หน้า News ของแอป) ---------- */
+html.tk-app.tk-m2 #insCard .ins-ic{background:transparent;border:1px solid var(--x-bd);box-shadow:none;color:var(--x-lat)}
+html.tk-app.tk-m2 #insCard .ins-tt h3{font-size:22px;font-weight:300;color:#fff}
+html.tk-app.tk-m2 .ins-cnt{color:var(--x-wt2)}
+html.tk-m2 #insCard .ins-sl:not(.ins-cta){border:1px solid var(--x-bd);box-shadow:0 12px 22px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);   /* เงาสั้น: รางสไลด์ตัดเงาที่ล้นขอบ */
+  background:linear-gradient(155deg,rgba(var(--ac-rgb),.26) 0%,rgba(var(--ac-rgb),.06) 48%,rgba(0,0,0,0) 80%),var(--x-panel)}
+html.tk-m2 #insCard .ins-sl-h b{background:rgba(255,255,255,.07);border:1px solid rgba(var(--ac-rgb),.55);color:#EADFD3;color:color-mix(in srgb,var(--ac) 30%,#fff)}
+html.tk-m2 #insCard .ins-no{color:rgba(255,255,255,.08)}
+html.tk-m2 #insCard .ins-sl-t{color:#fff;font-weight:300;font-size:15px;line-height:1.68}
+html.tk-m2 #insCard .ins-sl-f{color:var(--x-wt2)}
+html.tk-m2 #insCard .ins-sk{background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12),rgba(255,255,255,.06))}
+/* สีประจำประเด็น (A162) → โทนดินเข้าชุด */
+html.tk-m2 #insCard .ins-sl:nth-child(5n+1){--ac:#A07E6B!important;--ac-rgb:160,126,107!important}
+html.tk-m2 #insCard .ins-sl:nth-child(5n+2){--ac:#B38E52!important;--ac-rgb:179,142,82!important}
+html.tk-m2 #insCard .ins-sl:nth-child(5n+3){--ac:#7D93A3!important;--ac-rgb:125,147,163!important}
+html.tk-m2 #insCard .ins-sl:nth-child(5n+4){--ac:#A3849A!important;--ac-rgb:163,132,154!important}
+html.tk-m2 #insCard .ins-sl:nth-child(5n+5){--ac:#869C82!important;--ac-rgb:134,156,130!important}
+/* การ์ดท้าย "อ่านข่าวเต็มในแอปสมาชิก" = ปุ่มครีมไล่สี (แบบปุ่มหลักของแอป แต่โทนลาเต้) */
+html.tk-m2 a.ins-cta{background:linear-gradient(135deg,#F6EEE6 0%,#E2D3C3 55%,#C9B39C 100%);color:var(--a-ink);border:0;box-shadow:0 12px 22px -12px rgba(0,0,0,.6)}
+html.tk-m2 .ins-cta-ic{background:rgba(42,31,28,.1)}
+html.tk-m2 .ins-cta small{color:rgba(42,31,28,.68)}
+html.tk-m2 .ins-dots button{background:rgba(255,255,255,.26)}
+html.tk-m2 .ins-dots button.on{background:var(--x-lat)}
+html.tk-app.tk-m2 #insCard .ins-tone{background:var(--x-panel);border:1px solid var(--x-bd);box-shadow:var(--x-psh)}
+html.tk-m2 #insCard .ins-tone .lab{color:var(--x-wt);font-weight:300}
+html.tk-m2 #insCard .ins-tone .lab b{font-weight:500}
+html.tk-m2 #insCard .ins-tone .lab b.u{color:#86DDA2} html.tk-m2 #insCard .ins-tone .lab b.d{color:#FF9A8F} html.tk-m2 #insCard .ins-tone .lab b.x{color:var(--x-lat)}
+
+/* ---------- โซนทอง: สไลด์ครีม · ปุ่มดูรายละเอียดเป็นปุ่มขอบบนพื้นเข้ม ---------- */
+html.tk-app.tk-m2 #zonesRow .tk-mb{background:rgba(255,255,255,.06);border:1px solid var(--x-bd);box-shadow:none;border-radius:999px;color:#fff;font-weight:500}
+html.tk-app.tk-m2 #zonesRow .card.tk-more .openbar{background:var(--a-card);border:1px solid rgba(217,199,180,.5)}
+html.tk-m2 .tk-mlink{background:linear-gradient(135deg,#F6EEE6 0%,#E2D3C3 55%,#C9B39C 100%);color:var(--a-ink);border-radius:999px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+
+/* ---------- ข้อความเล็กที่วางบนพื้นเข้มตรงๆ ---------- */
+html.tk-app.tk-m2 .af{color:var(--x-wt2);font-weight:300}
+html.tk-app.tk-m2 #zonesRow .card>.tk-note,html.tk-app.tk-m2 #zonesRow .card>.lad-note,
+html.tk-app.tk-m2 #zonesRow .card>#ladder>.lad-note,html.tk-app.tk-m2 #zonesRow .card>#ladder>.tk-note{color:var(--x-wt2)}
+
+/* ---------- การ์ดของแจกฟรี / สมาชิก ---------- */
+html.tk-m2 .fdl-ic{background:var(--x-crm);color:var(--x-moc)}
+html.tk-m2 .fdl-eb{font-family:'Cinzel',serif;font-weight:600;font-size:10.5px;letter-spacing:3px;color:#7F6A5D}
+html.tk-m2 .mchip,html.tk-m2 .mchip.free{background:#E9DDCB;color:#4E3F38}
+/* การ์ดสมาชิก = แผ่นมอคค่า + ปุ่มขาว (แบบป๊อปอัพในภาพที่จูนส่ง) */
+html.tk-app.tk-m2 .card.aj{background:linear-gradient(150deg,#735D53 0%,#665249 55%,#57463F 100%);border:1px solid var(--x-bd);color:#fff;box-shadow:var(--x-psh)}
+html.tk-m2 .aj-t b{font-weight:500}
+html.tk-m2 .aj-t span{color:rgba(255,255,255,.8);font-weight:300}
+html.tk-m2 .aj-go{background:#fff;color:var(--x-moc);font-weight:600}
+
+/* ---------- เมนูล่าง = แถบเข้มขอบบาง · ปุ่มที่เลือก = ขีดลาเต้ด้านบน (แบบแอป) ---------- */
+html.tk-app.tk-m2 .anav{background:linear-gradient(180deg,#2C211E 0%,#1A1311 100%);border:1px solid rgba(217,199,180,.4);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.tk-m2 .anav button{position:relative;color:rgba(255,255,255,.62)}
+html.tk-m2 .anav button.on,html.tk-m2 .anav button:active{color:var(--x-lat)}
+html.tk-m2 .anav button.on svg,html.tk-m2 .anav button:active svg{stroke:var(--x-lat)}
+html.tk-m2 .anav button.on .i-f{fill:var(--x-lat);stroke:var(--x-lat)}
+html.tk-m2 .anav button.on .i-f .w{fill:#241B18;stroke:#241B18}
+html.tk-m2 .anav button:not(.an-c).on::before{content:'';position:absolute;top:-2px;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:2px;background:var(--x-lat)}
+html.tk-m2 .anav .an-c{background:linear-gradient(135deg,#F6EEE6 0%,#E2D3C3 50%,#BFA790 100%);color:var(--x-1);
+  box-shadow:0 10px 22px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+html.tk-m2 .anav .an-c svg,html.tk-m2 .anav .an-c.on svg,html.tk-m2 .anav .an-c:active svg{stroke:var(--x-1)}
+html.tk-m2 .anav .an-c.on,html.tk-m2 .anav .an-c:active{color:var(--x-1);
+  box-shadow:0 0 0 4px rgba(217,199,180,.28),0 10px 22px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* ---------- ปุ่มติดต่อทีมงาน = วงกลมเข้มขอบบาง ---------- */
+html.tk-m2 .sup{background:rgba(43,32,29,.94);box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 0 1px rgba(217,199,180,.45)}
+html.tk-m2 .sup svg [stroke="#3a1520"]{stroke:#EDE3D8}
+html.tk-m2 .sup svg [fill="#3a1520"]{fill:#EDE3D8}
+html.tk-m2 .sup svg [fill="#D4AF37"]{fill:var(--x-lat2)}
+html.tk-m2 .sup-tip{background:var(--x-crm);color:var(--a-ink)}
+html.tk-m2 .sup-tip span{color:var(--x-moc)}
+
+/* ---------- ป๊อปอัพ (พื้นขาวเดิม · สีเน้นเป็นมอคค่า) ---------- */
+html.tk-app.tk-m2 .pm-bg{background:rgba(20,14,12,.6)}
+html.tk-app.tk-m2 .pm-box{border:1px solid rgba(217,199,180,.5)}
+html.tk-m2 .rvw-scrim{background:rgba(20,14,12,.55)}
+html.tk-m2 .rvw-ok{background:var(--x-moc)}
+html.tk-m2 .rvw-ok svg{stroke:#F1E8DA}
+html.tk-m2 .rvw-toast{background:var(--x-2)}
+
+/* ================= A369.2 · เน้นทองล้วน "เรียบง่าย หรูหรา" (จูน 4 ธ.ค. 2026 10:10–10:13) =================
+   "อันไหนที่ไม่เกี่ยวข้องกับทอง ให้เอาออกเลย เราเน้น เรียบง่าย หรูหรา" · เก็บ: ปฏิทินข่าวแรงสหรัฐฯ · OWLET BOT
+   · "เก็บ risk off risk on ไว้ อันนี้สำคัญ เราทำให้ตัวนี้เป็นจุดขาย"
+   ซ่อนด้วย CSS เท่านั้น (markup / id / สคริปต์เดิมอยู่ครบ · กติกาไม่ลบ) */
+html.tk-m2 :is(#tkUs,#insCard,#appJoin,#ahPort,#heroScanner,#mkChSym){display:none!important}
+html.tk-m2 .anav .an-c{display:none!important}                                  /* ปุ่มค้นหาหุ้นกลางแถบเมนู → เหลือ 4 ปุ่ม */
+html.tk-m2 #mkAsset button:is([data-a=stock],[data-a=fx]){display:none!important} /* ตลาด: เหลือ สถิติทอง | กราฟ (ค่าตั้งต้น = สถิติ · m2-js) */
+/* ลำดับหน้าภาพรวม: ราคาทอง → Risk-on / Risk-off (จุดขาย) → ชวนติดตั้ง → OWLET BOT */
+html.tk-app.tk-m2 #mkRisk{order:-3} html.tk-app.tk-m2 #pwaBar{order:2}
+
+/* ---------- A369.3 · Risk-on / Risk-off = การ์ดเด่น หน้าตาแอปการเงิน (แผ่นลอยเอสเปรสโซทั้งใบ · หน้าปัดเส้นบาง · ตารางเงินไหล) ----------
+   markup ในการ์ดวาดโดย mkrRender() ใหม่ใน m2.js (คลาส mx-*) · หัวการ์ด/ชิปช่วงเวลา/ปุ่มดูรายละเอียด = ของเดิม */
+html.tk-app.tk-m2 #mkRisk{overflow:hidden;padding:20px 20px 0;border:1px solid var(--x-bd);color:#fff;
+  background:radial-gradient(90% 60% at 100% 0%,rgba(241,234,228,.10) 0%,rgba(241,234,228,0) 60%),
+             radial-gradient(70% 50% at 50% 62%,rgba(217,199,180,.07) 0%,rgba(217,199,180,0) 70%),var(--x-panel);
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07)}
+html.tk-app.tk-m2 #mkRisk .card-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 10px;margin:0 0 4px}
+html.tk-app.tk-m2 #mkRisk .card-h h3{font-size:23px;font-weight:300;line-height:1.3;color:#fff}
+html.tk-app.tk-m2 #mkRisk .card-h h3::before{content:'RISK-ON / RISK-OFF';display:block;margin-bottom:6px;font-family:'Cinzel',serif;font-weight:500;font-size:11px;letter-spacing:3.5px;color:var(--x-lat)}
+html.tk-app.tk-m2 #mkRisk .card-h .tools{flex:0 0 auto;width:auto;display:flex;gap:2px;margin:0 0 2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(217,199,180,.22)}
+html.tk-app.tk-m2 #mkrPer .mk-chip{min-width:0;padding:5px 11px;border-radius:999px;background:transparent;color:rgba(255,255,255,.66);font-size:12px;font-weight:500;box-shadow:none}
+html.tk-app.tk-m2 #mkrPer .mk-chip.on{background:var(--x-crm);color:var(--a-ink)}
+html.tk-m2 .mx{padding:4px 0 2px}
+html.tk-m2 .mx-empty{padding:40px 0;text-align:center;font-size:13px;font-weight:300;color:var(--x-wt2)}
+html.tk-m2 .mx-dial{display:block;width:100%;max-width:330px;height:auto;margin:6px auto 0;overflow:visible}
+html.tk-m2 .mx-track{fill:none;stroke:rgba(255,255,255,.05);stroke-width:18;stroke-linecap:round}
+html.tk-m2 .mx-arc{fill:none;stroke-width:3;stroke-linecap:round;opacity:.35}
+html.tk-m2 .mx-run{fill:none;stroke-width:3;stroke-linecap:round}
+html.tk-m2 .mx-tk{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-linecap:round}
+html.tk-m2 .mx-tk.m{stroke:rgba(255,255,255,.34)}
+html.tk-m2 .mx-tk.b{stroke:var(--x-lat);stroke-width:1.4}
+html.tk-m2 .mx-mk{fill:#2B201D;stroke:#F6EEE6;stroke-width:2}
+html.tk-m2 .mx-mk-in{fill:#F6EEE6}
+html.tk-m2 .mx-glow{opacity:.85;fill:#CDBBA7} html.tk-m2 .mx-glow.on{fill:#86B08F} html.tk-m2 .mx-glow.off{fill:#7F9AB0}
+html.tk-m2 .mx-end{font-family:'Cinzel',serif;font-size:9.5px;font-weight:600;letter-spacing:2px;fill:var(--x-wt2)}
+html.tk-m2 .mx-v{font-family:'IBM Plex Sans Thai',sans-serif;font-size:58px;font-weight:200;letter-spacing:-1px;fill:#FFFDF9}
+html.tk-m2 .mx-of{font-family:'IBM Plex Sans Thai',sans-serif;font-size:11px;font-weight:300;letter-spacing:.5px;fill:var(--x-wt2)}
+html.tk-m2 .mx-zone{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px 0 0;font-size:15px;font-weight:400;color:var(--x-lat)}
+html.tk-m2 .mx-zone i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+html.tk-m2 .mx-zone.on{color:#A6D3B2} html.tk-m2 .mx-zone.off{color:#AFC6D8}
+html.tk-m2 .mx-flow{margin-top:18px;padding-top:14px;border-top:1px solid rgba(217,199,180,.18)}
+html.tk-m2 .mx-fh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;font-size:11.5px;font-weight:300;color:var(--x-wt2)}
+html.tk-m2 .mx-fh span:first-child{font-weight:500;color:var(--x-wt);letter-spacing:.2px}
+html.tk-m2 .mx-row{display:grid;grid-template-columns:minmax(0,106px) minmax(0,1fr) 44px;align-items:center;gap:12px;padding:10px 8px;margin:0 -8px;border-radius:12px}
+html.tk-m2 .mx-row.gold{background:rgba(217,199,180,.08);box-shadow:inset 0 0 0 1px rgba(217,199,180,.2)}
+html.tk-m2 .mx-n{display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px;font-weight:400;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tk-m2 .mx-row.gold .mx-n{font-weight:500;color:#F3E6D6}
+html.tk-m2 .mx-n i,html.tk-m2 .mx-note i{flex:none;width:6px;height:6px;border-radius:50%}
+html.tk-m2 .mx-b{position:relative;height:14px}
+html.tk-m2 .mx-b::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.12)}
+html.tk-m2 .mx-0{position:absolute;left:50%;top:1px;bottom:1px;width:1px;background:rgba(217,199,180,.5)}
+html.tk-m2 .mx-f{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:2px}
+html.tk-m2 .mx-z{text-align:right;font-size:14px;font-weight:400;font-variant-numeric:tabular-nums;color:#fff}
+html.tk-m2 .mx-note{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 4px;font-size:11px;font-weight:300;line-height:1.5;color:var(--x-wt2)}
+html.tk-m2 .mx-note span{display:inline-flex;align-items:center;gap:6px}
+html.tk-m2 .mx-note span:last-child{flex-basis:100%}
+/* ย่อ: แถวแรงสุด · อ่อนสุด · ทองคำ · กาง: ครบทุกแถว + คำอธิบาย */
+html.tk-app.tk-m2 #mkRisk:not(.tk-more) :is(.mx-row:not(.key),.mx-note){display:none}
+html.tk-app.tk-m2 #mkRisk .tk-mb{width:calc(100% + 40px);margin:12px -20px 0;border-top:1px solid rgba(217,199,180,.18);border-radius:0;color:var(--x-lat);background:rgba(0,0,0,.12)}
+
+/* ================= A369.4 · โซนแนวรับ–แนวต้าน + กล่องปฏิทินข่าว แบบแอปการเงิน (จูน 10:28 "ลอง โซนแนวรับ แนวต้านบ้าง และกล่องข่าว ครั้งเดียวเลย")
+   ภาษาเดียวกับการ์ด Risk (A369.3): แผ่นลอยเอสเปรสโซ · ป้าย Cinzel · เส้นบาง · ตัวเลขตัวบาง · แถวเด่นมีกรอบลาเต้ ================= */
+/* ---------- โซน: หัวข้อ + ป้าย ---------- */
+html.tk-app.tk-m2 #zonesRow .card-h h3::before{content:'DAILY ZONES · XAU/USD';display:block;margin-bottom:6px;font-family:'Cinzel',serif;font-weight:500;font-size:11px;letter-spacing:3.5px;color:var(--x-lat)}
+/* สไลด์ 3 ใบ = แผ่นลอยเข้ม */
+html.tk-app.tk-m2 .zn-sl{background:radial-gradient(90% 50% at 100% 0%,rgba(241,234,228,.09) 0%,rgba(241,234,228,0) 60%),var(--x-panel);
+  border:1px solid var(--x-bd);color:#fff;padding:18px 16px 14px;box-shadow:0 14px 24px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07)}
+html.tk-app.tk-m2 .zn-sl .ins-sl-h{margin:0 2px 10px}
+html.tk-app.tk-m2 .zn-sl .ins-sl-h b{font-size:15px;font-weight:500;color:#fff}
+html.tk-app.tk-m2 .zn-sl .ins-sl-h span{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--x-wt2)}
+html.tk-app.tk-m2 .zn-sl-nt{color:var(--x-wt2);font-weight:300}
+/* แผนที่ราคา (SVG ใหม่จาก m2.js) */
+html.tk-m2 .zx{display:block;width:100%;height:auto;overflow:visible}
+html.tk-m2 .zx-axis{stroke:rgba(217,199,180,.35);stroke-width:1}
+html.tk-m2 .zx-guide{stroke:rgba(255,255,255,.07);stroke-width:1;stroke-dasharray:2 4}
+html.tk-m2 .zx-bar.r{fill:#C98F7E} html.tk-m2 .zx-bar.s{fill:#8DB596}
+html.tk-m2 .zx-bar.hot{stroke:#F1E2C6;stroke-width:1.2}
+html.tk-m2 .zx-lab{font-family:'Cinzel',serif;font-size:10.5px;font-weight:600;letter-spacing:1px}
+html.tk-m2 .zx-lab.r{fill:#E0AE9F} html.tk-m2 .zx-lab.s{fill:#A9D3B4}
+html.tk-m2 .zx-pct{font-family:'IBM Plex Sans Thai',sans-serif;font-size:10.5px;font-weight:300;fill:rgba(255,255,255,.6)}
+html.tk-m2 .zx-px{font-family:'IBM Plex Sans Thai',sans-serif;font-size:13.5px;font-weight:400;fill:#fff;font-variant-numeric:tabular-nums}
+html.tk-m2 .zx-star{font-family:'IBM Plex Sans Thai',sans-serif;font-size:10px;font-weight:500;fill:#E3CBA4}
+html.tk-m2 .zx-side{font-family:'Cinzel',serif;font-size:9px;font-weight:600;letter-spacing:2.4px;fill:rgba(255,255,255,.32)}
+html.tk-m2 .zx-base{stroke:var(--x-lat);stroke-width:1.2;stroke-dasharray:4 4}
+html.tk-m2 .zx-dot{fill:#F6EEE6;stroke:rgba(217,199,180,.4);stroke-width:5}
+html.tk-m2 .zx-blab{font-family:'IBM Plex Sans Thai',sans-serif;font-size:10.5px;font-weight:400;fill:var(--x-lat)}
+html.tk-m2 .zx-pill{fill:#F1EAE4}
+html.tk-m2 .zx-pilltx{font-family:'IBM Plex Sans Thai',sans-serif;font-size:12.5px;font-weight:600;fill:#2A1F1C;font-variant-numeric:tabular-nums}
+html.tk-app.tk-m2 .zn-sl .zn-cap{color:var(--x-wt2)}
+/* ตาราง (สไลด์ 2–3) บนพื้นเข้ม */
+html.tk-app.tk-m2 .zn-sl table.lad{border-collapse:collapse}
+html.tk-app.tk-m2 .zn-sl table.lad thead th{background:transparent;color:var(--x-lat);font-size:11px;font-weight:500;letter-spacing:.3px;padding:0 7px 9px;border-bottom:1px solid rgba(217,199,180,.22);text-align:left}
+html.tk-app.tk-m2 .zn-sl table.lad td{border-bottom:1px solid rgba(255,255,255,.06);padding:9px 7px;font-weight:400}
+html.tk-app.tk-m2 .zn-sl table.lad tr:last-child td{border-bottom:0}
+html.tk-app.tk-m2 .zn-sl tr.lv-r td{color:#E8B9AC}
+html.tk-app.tk-m2 .zn-sl tr.lv-s td{color:#B2D9BD}
+html.tk-app.tk-m2 .zn-sl table.lad td.num{font-family:'IBM Plex Sans Thai',sans-serif;font-size:15px;font-weight:400;color:#fff;font-variant-numeric:tabular-nums}
+html.tk-app.tk-m2 .zn-sl tr.lv-o td{background:rgba(217,199,180,.10);color:#fff;font-weight:500}
+html.tk-app.tk-m2 .zn-sl tr.lv-o td:first-child{border-radius:10px 0 0 10px} html.tk-app.tk-m2 .zn-sl tr.lv-o td:last-child{border-radius:0 10px 10px 0}
+html.tk-app.tk-m2 .zn-sl .zn-d{color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+html.tk-app.tk-m2 .zn-sl .zn-dp{color:var(--x-wt2)}
+html.tk-app.tk-m2 .zn-sl .zn-piv{background:rgba(227,203,164,.14);color:#E3CBA4;border-radius:6px;padding:1px 6px;margin-left:6px}
+/* แถบเลือกราคาตั้งต้น (เปิดเมื่อกดดูรายละเอียด) = แผ่นลอยเข้ม */
+html.tk-app.tk-m2 #zonesRow .card.tk-more .openbar{background:var(--x-panel);border:1px solid var(--x-bd);box-shadow:none}
+html.tk-app.tk-m2 #openMode{background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(217,199,180,.22)}
+html.tk-app.tk-m2 #openMode button{color:rgba(255,255,255,.72)}
+html.tk-app.tk-m2 #openMode button.on{background:var(--x-crm);color:var(--a-ink);box-shadow:none}
+html.tk-app.tk-m2 .openbar label,html.tk-app.tk-m2 .openhint{color:var(--x-wt)}
+html.tk-app.tk-m2 .openhint a{color:var(--x-lat)}
+html.tk-app.tk-m2 .openbar input[type=number]{background:rgba(0,0,0,.25);border:1px solid var(--x-bd);color:#fff}
+html.tk-app.tk-m2 .openbar .btn.gold{background:linear-gradient(135deg,#F6EEE6 0%,#E2D3C3 55%,#C9B39C 100%);color:var(--a-ink)}
+
+/* ---------- กล่องปฏิทินข่าว = แผ่นลอยเข้มแบบการ์ด Risk ---------- */
+html.tk-app.tk-m2 #mkCal{overflow:hidden;padding:20px 20px 0;border:1px solid var(--x-bd);color:#fff;
+  background:radial-gradient(90% 60% at 100% 0%,rgba(241,234,228,.10) 0%,rgba(241,234,228,0) 60%),var(--x-panel);
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07)}
+html.tk-app.tk-m2 #mkCal .card-h{margin:0 0 16px}
+html.tk-app.tk-m2 #mkCal .card-h h3{font-size:21px;font-weight:300;line-height:1.35;color:#fff}
+html.tk-app.tk-m2 #mkCal .card-h h3::before{content:'ECONOMIC CALENDAR · USD';display:block;margin-bottom:6px;font-family:'Cinzel',serif;font-weight:500;font-size:11px;letter-spacing:3.5px;color:var(--x-lat)}
+html.tk-app.tk-m2 #mkCal .card-h h3::after{content:'';display:block;width:40px;height:2px;margin-top:10px;border-radius:1px;background:linear-gradient(90deg,var(--x-lat2),var(--x-lat),var(--x-lat2))}
+html.tk-m2 #mkCal .fc-nav{gap:12px;margin-bottom:6px;padding:8px;border-radius:16px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px rgba(217,199,180,.16)}
+html.tk-m2 #mkCal .fc-btn{flex:0 0 38px;height:38px;border-radius:50%;border:1px solid var(--x-bd);background:transparent;color:var(--x-lat);box-shadow:none}
+html.tk-m2 #mkCal .fc-btn:disabled{opacity:.25}
+html.tk-m2 #mkCal .fc-day b{font-size:16px;font-weight:500;color:#fff}
+html.tk-m2 #mkCal .fc-day span{font-size:12px;font-weight:300;color:var(--x-wt2)}
+html.tk-m2 #mkCal .fc-day span.now{color:var(--x-lat);font-weight:500}
+html.tk-m2 #mkCal .fc-row{grid-template-columns:58px minmax(0,1fr) auto;gap:12px;padding:15px 4px 15px 12px;border-top:1px solid rgba(255,255,255,.07)}
+html.tk-m2 #mkCal .fc-row:first-child{border-top:0}
+html.tk-m2 #mkCal .fc-row.next{margin:6px -8px;padding:15px 12px 15px 20px;border-top:0;border-radius:16px;background:rgba(217,199,180,.09);box-shadow:inset 0 0 0 1px rgba(217,199,180,.22)}
+html.tk-m2 #mkCal .fc-row.next+.fc-row{border-top:0}
+html.tk-m2 #mkCal .fc-row.next::before{left:8px;top:16px;bottom:16px;width:2px;background:var(--x-lat)}
+html.tk-m2 #mkCal .fc-row.past{opacity:.42}
+html.tk-m2 #mkCal .fc-t{font-size:19px;font-weight:200;letter-spacing:.3px;color:#fff}
+html.tk-m2 #mkCal .fc-ti{font-size:14.5px;font-weight:500;color:#fff}
+html.tk-m2 #mkCal .fc-ti i{background:#E07A6E;box-shadow:0 0 8px rgba(224,122,110,.7)}
+html.tk-m2 #mkCal .fc-en{font-size:11.5px;font-weight:300;color:var(--x-wt2)}
+html.tk-m2 #mkCal .fc-num{gap:3px;font-size:14px;font-weight:400;color:#fff}
+html.tk-m2 #mkCal .fc-num small{font-size:10.5px;font-weight:300;color:var(--x-wt2)}
+html.tk-m2 #mkCal .fc-num .na{color:var(--x-wt2)}
+html.tk-m2 #mkCal .x-next{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0 15px;padding:3px 10px;border-radius:999px;background:rgba(227,203,164,.14);color:#E3CBA4;font-size:11.5px;font-weight:500}
+html.tk-m2 #mkCal .x-next i{width:6px;height:6px;border-radius:50%;background:#E3CBA4;box-shadow:0 0 8px rgba(227,203,164,.8)}
+html.tk-m2 #mkCal .fc-empty{color:var(--x-wt);font-weight:300}
+html.tk-m2 #mkCal .fc-jump{border:1px solid var(--x-bd);background:rgba(255,255,255,.06);color:#fff}
+html.tk-m2 #mkCal .fc-today{background:var(--x-crm);color:var(--a-ink)}
+html.tk-app.tk-m2 #mkCal .mk-cap{color:var(--x-wt2);font-weight:300}
+html.tk-app.tk-m2 #mkCal .mk-cap b{color:var(--x-wt);font-weight:500}
+html.tk-app.tk-m2 #mkCal .tk-mb{width:calc(100% + 40px);margin:14px -20px 0;border-top:1px solid rgba(217,199,180,.18);border-radius:0;color:var(--x-lat);background:rgba(0,0,0,.12)}
+
+/* ================= A369.5 · หน้า "ตลาดทองคำ" เรียบที่สุด (จูน 10:35 "ภาพรวมตลาด ลองออกแบบใหม่ให้หน่อย" · 10:37 "ในหน้านี้ อันไหนไม่จำเป็นเอาออกเลย ให้ดูง่ายที่สุด")
+   เหลือ: แผงสรุป (เดือนนี้ · ตั้งแต่ต้นปี · เดือนนี้ในอดีต) + กราฟแท่งผลตอบแทน · แท็บกราฟราคาธีมเข้ม
+   ซ่อน (CSS): ตาราง heatmap เดือน × ปี · การ์ดทองไหลไปตลาดไหน (ข้อมูลในการ์ดค้างตั้งแต่ ก.ย. 69) ================= */
+html.tk-m2 #mkGold > .card:has(#mkGoldHeat),html.tk-m2 #mkBasis{display:none!important}
+html.tk-app.tk-m2 #mkGold > .card,html.tk-app.tk-m2 #mkChart > .card{margin-top:14px!important;overflow:hidden;color:#fff;border:1px solid var(--x-bd);
+  background:radial-gradient(90% 60% at 100% 0%,rgba(241,234,228,.10) 0%,rgba(241,234,228,0) 60%),var(--x-panel);
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07)}
+html.tk-app.tk-m2 #mkGold > .card:first-child{margin-top:0!important}
+/* แผงสรุป */
+html.tk-m2 .xg{padding:18px 18px 16px}
+html.tk-m2 .xg-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+html.tk-m2 .xg-eb{font-family:'Cinzel',serif;font-weight:500;font-size:11px;letter-spacing:3px;color:var(--x-lat)}
+html.tk-m2 .xg-asof{font-size:11.5px;font-weight:300;color:var(--x-wt2);white-space:nowrap}
+html.tk-m2 .xg-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+html.tk-m2 .xg-t{display:flex;flex-direction:column;gap:3px;min-width:0;padding:0 10px}
+html.tk-m2 .xg-t:first-child{padding-left:0}
+html.tk-m2 .xg-t+.xg-t{border-left:1px solid rgba(217,199,180,.18)}
+html.tk-m2 .xg-l{font-size:12px;font-weight:400;color:var(--x-wt)}
+html.tk-m2 .xg-t b{font-size:24px;font-weight:300;line-height:1.2;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+html.tk-m2 .xg-t b.u{color:#A9D3B4} html.tk-m2 .xg-t b.d{color:#E8B9AC}
+html.tk-m2 .xg-s{font-size:11px;font-weight:300;line-height:1.4;color:var(--x-wt2)}
+@media(max-width:379px){html.tk-m2 .xg-t b{font-size:19px} html.tk-m2 .xg-t{padding:0 7px} html.tk-m2 .xg-l{font-size:11px} html.tk-m2 .xg-eb{letter-spacing:2px;font-size:10px}}
+/* การ์ดกราฟแท่ง + กราฟราคา */
+html.tk-app.tk-m2 #mkGold .card-h,html.tk-app.tk-m2 #mkChart .card-h{flex-wrap:wrap;gap:12px 10px}
+html.tk-app.tk-m2 #mkGold .card-h h3,html.tk-app.tk-m2 #mkChart .card-h h3{font-size:17px;font-weight:300;color:#fff}
+html.tk-app.tk-m2 #mkGold .card-h h3::before{content:'GOLD RETURNS';display:block;margin-bottom:4px;font-family:'Cinzel',serif;font-weight:500;font-size:10.5px;letter-spacing:3px;color:var(--x-lat)}
+html.tk-app.tk-m2 #mkChart .card-h h3::before{content:'XAU / USD';display:block;margin-bottom:4px;font-family:'Cinzel',serif;font-weight:500;font-size:10.5px;letter-spacing:3px;color:var(--x-lat)}
+html.tk-app.tk-m2 #mkGoldMode{flex:0 0 auto;gap:2px;margin-left:auto;padding:3px;border-radius:999px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(217,199,180,.22)}
+html.tk-app.tk-m2 #mkGoldMode .mk-chip{padding:5px 12px;border-radius:999px;background:transparent;color:rgba(255,255,255,.66);font-size:12px;font-weight:500;box-shadow:none}
+html.tk-app.tk-m2 #mkGoldMode .mk-chip.on{background:var(--x-crm);color:var(--a-ink)}
+html.tk-app.tk-m2 .plot.mk-gold{height:270px}
+html.tk-app.tk-m2 #mkGold .empty-slot{border-color:rgba(217,199,180,.25)}
+html.tk-app.tk-m2 #mkGold .empty-slot :is(.e-t,.e-d){color:var(--x-wt2)}
+html.tk-app.tk-m2 #mkChart .mk-live{color:var(--x-wt)}
+html.tk-app.tk-m2 .mk-chbox{border:1px solid rgba(217,199,180,.18);background:#2B201D;border-radius:14px}
+html.tk-app.tk-m2 .mk-chbox::before{color:var(--x-wt2)}
+html.tk-app.tk-m2 #mkChart .tk-mb,html.tk-app.tk-m2 #mkGold .tk-mb{border-top-color:rgba(217,199,180,.18);color:var(--x-lat);background:rgba(0,0,0,.12)}
+html.tk-app.tk-m2 #mkChart .mk-cap{color:var(--x-wt2)}
+</style>
 </head>
 <body>
 
@@ -1887,7 +2256,7 @@ html.tk-app .mk-head .modeseg{width:100%;min-width:0;margin-left:0}
           <h2>ภาพรวมตลาด</h2>
           <div class="modeseg" id="mkAsset">
             <button type="button" data-a="stock" class="on">หุ้น<span class="mk-xs"> S&amp;P 500</span></button>
-            <button type="button" data-a="gold">ทองคำ</button>
+            <button type="button" data-a="gold">สถิติทอง</button>
             <button type="button" data-a="fx">ค่าเงิน</button>
             <button type="button" data-a="chart">กราฟ</button>
           </div>
@@ -3880,7 +4249,7 @@ if(h0){
        ปุ่มในแถบล่าง = หนึ่งหน้าจอ · CSS ซ่อน/แสดงการ์ดตาม html[data-tab] ไม่ย้าย DOM
        ปุ่มย้อนกลับ (Android) = กลับหน้าภาพรวมก่อน แล้วค่อยออกจากแอป — แบบแถบเมนูของแอปทั่วไป */
     var navEl=document.getElementById('appNav'); if(!navEl) return;
-    var TITLES={home:null,gold:'ทองคำ',search:'ค้นหาหุ้น',market:'ภาพรวมตลาด',cal:'ปฏิทิน'};
+    var TITLES={home:null,gold:'ทองคำ',search:'ค้นหาหุ้น',market:'ตลาดทองคำ',cal:'ปฏิทิน'};
     var hiText=hi?hi.textContent:'', ttl=document.querySelector('#appHead .ah-t b');
     var btns=[].slice.call(navEl.querySelectorAll('button[data-tab]'));
     var cur='home';
@@ -4355,6 +4724,216 @@ if(h0){
   var vis = false;
   new IntersectionObserver(function(es){ vis = es[es.length - 1].isIntersecting; set(vis); }, { threshold: 0.15 }).observe(ban);
   document.addEventListener('visibilitychange', function(){ set(vis); });
+})();
+</script>
+<script id="m2-js">
+/* A369.2 · Tool&Kit เน้นทอง — แท็บตลาดเปิดมาที่ "สถิติทอง" (ปุ่มหุ้น/ค่าเงินซ่อนด้วย CSS) · กดปุ่มเดิมให้ตัวจัดการเดิมทำงาน ไม่แตะสคริปต์หลัก */
+(function(){
+  if(!document.documentElement.classList.contains('tk-m2')) return;
+  var g=document.querySelector('#mkAsset button[data-a="gold"]');
+  if(g&&!g.classList.contains('on')){ try{ g.click(); }catch(e){} }
+})();
+
+/* A369.3 · "ตลาดโยกเงินไปไหน" หน้าตาแบบแอปการเงิน (จูน 4 ธ.ค. 2026 10:21 "นายลองดีไซค์ ตลาดโยกเงินไปทางไหน ให้ดูแบบการเงิน หรูหราให้หน่อย")
+   วาดใหม่แทน mkrRender() เดิม — ตัวเลขทุกตัวมาจากฟังก์ชันเดิม (mkrLegs · mkrZone · mkrDest · MKR) สูตรคะแนนบรรทัดเดียวกับของเดิม
+   เปลี่ยนเฉพาะหน้าตา: หน้าปัดเส้นบางมีขีดสเกลแบบนาฬิกา · ตัวเลขใหญ่ตัวบาง · ตารางเงินไหลเข้า–ออกเส้นบาง · แถวทองคำเด่นเสมอ
+   ถอด class tk-m2 = ใช้ mkrRender() เดิม */
+(function(){
+  if(!document.documentElement.classList.contains('tk-m2')) return;
+  if(typeof mkrRender!=='function'||typeof mkrLegs!=='function') return;
+  var MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var esc=function(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+  var thd=function(s){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||''); return m?(+m[3])+' '+MO[+m[2]-1]:''; };
+  var CX=150, CY=142, R=112;
+  var pt=function(v,r){ var a=(180-v*1.8)*Math.PI/180; return [CX+r*Math.cos(a),CY-r*Math.sin(a)]; };
+  var arc=function(v1,v2,r){ var p=pt(v1,r),q=pt(v2,r); return 'M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'A'+r+' '+r+' 0 0 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1); };
+  var SIDE={on:'#8DB596',off:'#9DB5C9'};
+  var PERN={1:'1 วันทำการ',5:'5 วันทำการ',10:'10 วันทำการ'};
+
+  mkrRender=function(){
+    var body=document.getElementById('mkrBody'); if(!body) return;
+    var n=MKR.n, Rg=mkrLegs(n);
+    if(!Rg.legs.length){
+      var bad=MKR.errs.length;
+      body.innerHTML='<div class="mx-empty">'+(bad?'ดึงข้อมูล'+MKR.errs.join(' และ ')+'ไม่สำเร็จ — ลองรีเฟรชอีกครั้ง':'กำลังอ่านราคาปิดล่าสุด…')+'</div>';
+      return;
+    }
+    /* สูตรเดียวกับ mkrRender() เดิม */
+    var tw=Rg.legs.reduce(function(a,x){return a+x.w;},0);
+    var g=Math.max(0,Math.min(100,Math.round(50+Rg.legs.reduce(function(a,x){return a+x.w*x.s;},0)/tw/2)));
+    var z=mkrZone(g), zk=z[2];
+
+    var sv='<svg class="mx-dial" viewBox="0 0 300 176" role="img" aria-label="เข็มวัด Risk-on / Risk-off อยู่ที่ '+g+' จาก 100 — '+esc(z[1])+'">'
+      +'<defs><linearGradient id="mxG" x1="38" y1="0" x2="262" y2="0" gradientUnits="userSpaceOnUse">'
+      +'<stop offset="0" stop-color="#7F9AB0"/><stop offset=".42" stop-color="#CDBBA7"/><stop offset=".58" stop-color="#CDBBA7"/><stop offset="1" stop-color="#86B08F"/></linearGradient>'
+      +'<filter id="mxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>';
+    sv+='<path d="'+arc(0,100,R)+'" class="mx-track"/>';
+    for(var t=0;t<=100;t+=5){                                  /* ขีดสเกลแบบหน้าปัดนาฬิกา ทุก 5 · ขีดยาวที่ 0 · 50 · 100 */
+      var big=(t%50===0), mid=(!big&&t%25===0), r1=R-14, r2=R-(big?24:mid?21:18);
+      var a=pt(t,r1), b=pt(t,r2);
+      sv+='<line class="mx-tk'+(big?' b':mid?' m':'')+'" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>';
+    }
+    sv+='<path d="'+arc(0,100,R)+'" class="mx-arc" stroke="url(#mxG)"/>';
+    if(g>0) sv+='<path d="'+arc(0,g,R)+'" class="mx-run" stroke="url(#mxG)"/>';
+    var m=pt(g,R);
+    sv+='<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="9" class="mx-glow '+zk+'" filter="url(#mxGlow)"/>'
+      +'<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="6.5" class="mx-mk"/>'
+      +'<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="2.6" class="mx-mk-in '+zk+'"/>';
+    var L=pt(0,R), Rt=pt(100,R);
+    sv+='<text class="mx-end" x="'+(L[0]).toFixed(1)+'" y="'+(L[1]+24).toFixed(1)+'" text-anchor="start">RISK-OFF</text>'
+      +'<text class="mx-end" x="'+(Rt[0]).toFixed(1)+'" y="'+(Rt[1]+24).toFixed(1)+'" text-anchor="end">RISK-ON</text>'
+      +'<text class="mx-v" x="'+CX+'" y="'+(CY-14)+'" text-anchor="middle">'+g+'</text>'
+      +'<text class="mx-of" x="'+CX+'" y="'+(CY+8)+'" text-anchor="middle">จาก 100</text></svg>';
+    var head='<div class="mx-zone '+zk+'"><i></i>'+esc(z[1])+'</div>';
+
+    var DS=mkrDest(n,Rg.S,Rg.G), tb='';
+    if(DS){
+      var asof=Rg.S&&Rg.S.asof?thd(Rg.S.asof):'';
+      tb='<div class="mx-flow"><div class="mx-fh"><span>เงินไหลเข้า–ออก · '+PERN[n]+'</span>'+(asof?'<span>ข้อมูลปิด '+asof+'</span>':'')+'</div>';
+      var rows=DS.rows, last=rows.length-1;
+      rows.forEach(function(d,i){
+        var f=Math.min(1,Math.abs(d.z)/MKR_DEST_CAP), w=(f*50).toFixed(1)+'%', pos=d.z>=0;
+        var key=(i===0||i===last||d.name==='ทองคำ')?' key':'';
+        tb+='<div class="mx-row'+key+(d.name==='ทองคำ'?' gold':'')+'">'
+          +'<span class="mx-n"><i style="background:'+SIDE[d.side]+'"></i>'+esc(d.name)+'</span>'
+          +'<span class="mx-b"><i class="mx-0"></i><i class="mx-f" style="'+(pos?'left:50%':'right:50%')+';width:'+w+';background:'+SIDE[d.side]+'"></i></span>'
+          +'<span class="mx-z">'+(pos?'+':'−')+Math.abs(d.z).toFixed(1)+'</span></div>';
+      });
+      tb+='<div class="mx-note"><span><i style="background:'+SIDE.on+'"></i>สินทรัพย์เสี่ยง</span><span><i style="background:'+SIDE.off+'"></i>สินทรัพย์หลบภัย</span>'
+        +'<span>ตัวเลข = แรงกว่าปกติของตัวเองกี่เท่า · ขวา = เงินไหลเข้า ซ้าย = ไหลออก</span></div></div>';
+    }
+    body.innerHTML='<div class="mx">'+sv+head+tb+'</div>';
+  };
+  try{ mkrRender(); }catch(e){}
+})();
+
+/* A369.4 · โซนแนวรับ–แนวต้าน: "แผนที่ราคา" วาดใหม่แบบแอปการเงิน (จูน 4 ธ.ค. 2026 10:28 "ทีนี้ลอง โซนแนวรับ แนวต้านบ้าง และกล่องข่าว ครั้งเดียวเลย")
+   calc() เดิมทำงานครบทุกอย่างเหมือนเดิม (คำนวณ · ตาราง · พิวอต · ZONES) แล้วค่อยวาดแผนที่ในสไลด์ 1 ทับด้วยตัวเลขชุดเดียวกัน
+   ตัวเลข: ระดับ = ZONES.levels (ของ calc) · โอกาสแตะ = HIT เดิม · ★ = พิวอตใกล้กว่า TOL (เงื่อนไขเดียวกับ calc) */
+(function(){
+  if(!document.documentElement.classList.contains('tk-m2')) return;
+  if(typeof calc!=='function') return;
+  var _calc=calc;
+  function drawMap(){
+    var box=document.querySelector('#ladder .zn-sl .zn-map'); if(!box||!ZONES||!ATR) return;
+    var open=ZONES.open, pv=PIV?Object.keys(PIV).map(function(k){return [k,PIV[k]];}):[];
+    var dec=ZONES.levels.map(function(r){ var bn='',bd=Infinity; pv.forEach(function(x){ var d=Math.abs(x[1]-r.px); if(d<bd){bd=d;bn=x[0];} });
+      return {side:r.side,k:r.k,px:r.px,prob:r.prob,hot:bd<=TOL,piv:bn}; });
+    var W=340,H=452,PAD=26,AX=46,BARMAX=150,PMAX=55, span=1.75*ATR;
+    var yOf=function(p){ return PAD+((open+span)-p)/(2*span)*(H-2*PAD); };
+    var yb=yOf(open), s='';
+    s+='<text class="zx-side" x="'+(W-2)+'" y="'+(PAD-6)+'" text-anchor="end">RESISTANCE</text>'
+      +'<text class="zx-side" x="'+(W-2)+'" y="'+(H-PAD+16)+'" text-anchor="end">SUPPORT</text>';
+    s+='<line class="zx-axis" x1="'+AX+'" y1="'+(PAD-4)+'" x2="'+AX+'" y2="'+(H-PAD+4)+'"/>';
+    dec.forEach(function(r){
+      var y=yOf(r.px);
+      if(r.side==='O') return;
+      var rank=KS.indexOf(r.k)+1, len=Math.max(6,r.prob/PMAX*BARMAX), c=r.side==='R'?'r':'s';
+      s+='<line class="zx-guide" x1="'+(AX+len+40)+'" y1="'+y.toFixed(1)+'" x2="'+(W-62)+'" y2="'+y.toFixed(1)+'"/>'
+        +'<text class="zx-lab '+c+'" x="'+(AX-10)+'" y="'+(y+3.6).toFixed(1)+'" text-anchor="end">'+r.side+rank+'</text>'
+        +'<rect class="zx-bar '+c+(r.hot?' hot':'')+'" x="'+AX+'" y="'+(y-3.5).toFixed(1)+'" width="'+len.toFixed(1)+'" height="7" rx="3.5"/>'
+        +'<text class="zx-pct" x="'+(AX+len+8).toFixed(1)+'" y="'+(y+3.6).toFixed(1)+'">'+r.prob.toFixed(1)+'%</text>'
+        +(r.hot?'<text class="zx-star" x="'+(W-58)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">★ '+r.piv+'</text>':'')
+        +'<text class="zx-px" x="'+(W-2)+'" y="'+(y+4.2).toFixed(1)+'" text-anchor="end">$'+f0(r.px)+'</text>';
+    });
+    /* ราคาตั้งต้น = เส้นประ + ป้ายเม็ดยาครีม */
+    s+='<line class="zx-base" x1="'+(AX-30)+'" y1="'+yb.toFixed(1)+'" x2="'+(W-70)+'" y2="'+yb.toFixed(1)+'"/>'
+      +'<circle class="zx-dot" cx="'+AX+'" cy="'+yb.toFixed(1)+'" r="4"/>'
+      +'<text class="zx-blab" x="'+(AX-10)+'" y="'+(yb-8).toFixed(1)+'" text-anchor="end">ตั้งต้น</text>'
+      +'<rect class="zx-pill" x="'+(W-66)+'" y="'+(yb-11).toFixed(1)+'" width="66" height="22" rx="11"/>'
+      +'<text class="zx-pilltx" x="'+(W-33)+'" y="'+(yb+4.3).toFixed(1)+'" text-anchor="middle">$'+f0(open)+'</text>';
+    box.innerHTML='<svg class="zx" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="แผนที่โซนแนวรับแนวต้านของวันนี้ ราคาตั้งต้น $'+f0(open)+'">'+s+'</svg>'
+      +'<div class="zn-cap">ความยาวแท่ง = โอกาสที่ราคาจะแตะระดับนั้นภายในวัน · ตำแหน่งแนวตั้งคือราคาจริง · ★ = ซ้อนแนวพิวอต</div>';
+  }
+  calc=function(){ var r=_calc.apply(this,arguments); try{ drawMap(); }catch(e){} return r; };
+  var b=document.getElementById('btnCalc'); if(b) b.onclick=calc;
+  try{ drawMap(); }catch(e){}
+})();
+
+/* A369.4 · กล่องปฏิทินข่าว: fcRender() เดิมวาดรายการ แล้วเติมป้าย "ถัดไป · อีก … " ที่ข่าวถัดไป + เดินทุกนาที */
+(function(){
+  if(!document.documentElement.classList.contains('tk-m2')) return;
+  if(typeof fcRender!=='function') return;
+  var _fr=fcRender;
+  var left=function(ms){ var m=Math.round(ms/60000); if(m<1) return 'อีกไม่ถึง 1 นาที';
+    var d=Math.floor(m/1440), h=Math.floor(m%1440/60), mm=m%60;
+    return 'อีก '+(d?d+' วัน ':'')+(h?h+' ชม. ':'')+(d?'':mm+' นาที'); };
+  fcRender=function(){
+    var r=_fr.apply(this,arguments);
+    try{
+      var row=document.querySelector('#fcList .fc-row.next'); if(!row||!FC.ok) return r;
+      var now=Date.now(), nx=FC.ev.find(function(e){return e.t>=now;}); if(!nx) return r;
+      var host=row.children[1]; if(!host||host.querySelector('.x-next')) return r;
+      host.insertAdjacentHTML('beforeend','<div class="x-next"><i></i>ถัดไป · '+left(nx.t-now)+'</div>');
+    }catch(e){}
+    return r;
+  };
+  setInterval(function(){ if(FC.ok&&!document.hidden&&document.documentElement.getAttribute('data-tab')==='cal') fcRender(); },60000);
+  try{ if(FC.ok) fcRender(); }catch(e){}
+})();
+
+/* A369.5 · หน้า "ตลาดทองคำ" แบบแอปการเงิน (จูน 4 ธ.ค. 2026 10:35 "ภาพรวมตลาด ลองออกแบบใหม่ให้หน่อย")
+   (1) แผงสรุปบนสุด: เดือนนี้ · ตั้งแต่ต้นปี · เดือนนี้ในอดีต — คิดจาก mkGoldPeriods() ตัวเดียวกับ heatmap (ตัวเลขชุดเดียวกับในตาราง)
+   (2) กราฟแท่ง Chart.js เดิม เปลี่ยนแค่สี/ตัวอักษรให้เข้าพื้นเข้ม (ข้อมูลไม่แตะ)
+   (3) กราฟราคา TradingView ใช้ธีมเข้ม พื้นเอสเปรสโซ (คัดลอก mkChLoad เดิม เปลี่ยน theme + backgroundColor เท่านั้น) */
+(function(){
+  if(!document.documentElement.classList.contains('tk-m2')) return;
+  if(typeof mkGoldRender!=='function'||typeof mkGoldPeriods!=='function') return;
+  var _r=mkGoldRender;
+  var UP='#8DB596', DN='#C98F7E', UPp='rgba(141,181,150,.45)', DNp='rgba(201,143,126,.45)';
+  function sum(){
+    var host=document.getElementById('mkGold'); if(!host||!PX_RAW||PX_RAW.c.length<400) return;
+    var G=mkGoldPeriods(); if(!G.M.length||!G.Y.length) return;
+    var cm=G.M[G.M.length-1], cy=G.Y[G.Y.length-1], mn=+cm.k.slice(5), yy=+cm.k.slice(0,4);
+    var past=G.M.filter(function(o){return !o.p&&+o.k.slice(5)===mn;}).map(function(o){return o.r;});
+    var av=past.reduce(function(s,x){return s+x;},0)/(past.length||1), pos=past.filter(function(x){return x>0;}).length;
+    var cls=function(v){return v>=0?'u':'d';};
+    var mName=MK_TH_M[mn-1];
+    var h='<div class="xg-h"><span class="xg-eb">GOLD PERFORMANCE</span><span class="xg-asof">COMEX · ถึง '+thDate(G.lastD)+'</span></div>'
+      +'<div class="xg-tiles">'
+      +'<div class="xg-t"><span class="xg-l">เดือนนี้</span><b class="'+cls(cm.r)+'">'+mkPct(cm.r,1)+'</b><span class="xg-s">'+mName+' '+String(yy+543).slice(2)+(cm.p?' · ยังไม่จบ':'')+'</span></div>'
+      +'<div class="xg-t"><span class="xg-l">ตั้งแต่ต้นปี</span><b class="'+cls(cy.r)+'">'+mkPct(cy.r,1)+'</b><span class="xg-s">ปี '+(+cy.k+543)+(cy.p?' · ยังไม่จบ':'')+'</span></div>'
+      +'<div class="xg-t"><span class="xg-l">'+mName+' ในอดีต</span><b class="'+cls(av)+'">'+mkPct(av,1)+'</b><span class="xg-s">บวก '+pos+' จาก '+past.length+' ปี</span></div>'
+      +'</div>';
+    var el=document.getElementById('xGoldSum');
+    if(!el){ el=document.createElement('div'); el.className='card xg'; el.id='xGoldSum'; host.insertBefore(el,host.firstChild); }
+    el.innerHTML=h;
+  }
+  function chart(){
+    if(typeof mkGoldChart==='undefined'||!mkGoldChart) return;
+    var ds=mkGoldChart.data.datasets[0];
+    ds.backgroundColor=(ds.backgroundColor||[]).map(function(c){ return c==='#2E9E5B'?UP:c==='#C6472E'?DN:/46,158,91/.test(c)?UPp:/198,71,46/.test(c)?DNp:c; });
+    ds.borderRadius=4; ds.maxBarThickness=22;
+    var o=mkGoldChart.options, F={family:"'IBM Plex Sans Thai','Anuphan',sans-serif"};
+    o.scales.x.ticks.color='rgba(255,255,255,.55)'; o.scales.x.ticks.font=Object.assign({},o.scales.x.ticks.font,F);
+    o.scales.y.ticks.color='rgba(255,255,255,.55)'; o.scales.y.ticks.font=Object.assign({},o.scales.y.ticks.font,F);
+    o.scales.y.border={display:false};
+    o.scales.y.grid.color=function(c){ return c.tick.value===0?'rgba(217,199,180,.45)':'rgba(255,255,255,.06)'; };
+    var t=o.plugins.tooltip; t.backgroundColor='#1C1412'; t.borderColor='rgba(217,199,180,.45)'; t.titleColor='#F1E8DA'; t.bodyColor='#fff';
+    t.titleFont=Object.assign({},t.titleFont,F); t.bodyFont=Object.assign({},t.bodyFont,F);
+    mkGoldChart.update('none');
+  }
+  mkGoldRender=function(){ var r=_r.apply(this,arguments); try{ sum(); }catch(e){} try{ chart(); }catch(e){} return r; };
+  try{ if(mkGoldShown) mkGoldRender(); }catch(e){}
+
+  /* กราฟราคา: ธีมเข้ม — โค้ดเดียวกับ mkChLoad() เดิม ต่างแค่ theme / backgroundColor / gridColor */
+  if(typeof mkChLoad==='function'){
+    mkChLoad=function(sym){
+      var box=document.getElementById('mkChBox'); if(!box) return;
+      if(!sym){ if(mkChCur) return; sym='OANDA:XAUUSD'; }
+      if(sym===mkChCur) return;
+      mkChCur=sym;
+      var narrow=window.matchMedia&&matchMedia('(max-width:640px)').matches;
+      var cfg={autosize:true,symbol:sym,interval:'D',timezone:'Asia/Bangkok',theme:'dark',backgroundColor:'rgba(43, 32, 29, 1)',gridColor:'rgba(255, 255, 255, 0.05)',
+        style:'1',locale:'th_TH',withdateranges:true,hide_side_toolbar:narrow,allow_symbol_change:true,save_image:false,calendar:false,
+        support_host:'https://www.tradingview.com'};
+      box.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
+      var sc=document.createElement('script'); sc.type='text/javascript'; sc.async=true;
+      sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      sc.innerHTML=JSON.stringify(cfg);
+      box.firstChild.appendChild(sc);
+    };
+  }
 })();
 </script>
 </body>
