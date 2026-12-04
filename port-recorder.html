@@ -497,6 +497,15 @@ body.pr2::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:non
 .pr2 .tol-row{background:#FFFDF8;border:1px solid rgba(184,137,42,.25);border-radius:16px;padding:12px 14px}
 .pr2 .set-card{border-radius:18px}
 .pr2 #page-set>div:last-child{color:rgba(250,246,237,.55)!important}
+
+/* A370 (4 ธ.ค. 2026) แท็บในการ์ดสัดส่วน: สัดส่วนตามพอร์ต / สัดส่วนอุตสาหกรรม */
+.pr2-tabs{display:flex;gap:18px;margin-top:4px;border-bottom:1px solid #EFE4CF}
+.pr2-tab{position:relative;background:none;border:0;padding:5px 0 9px;font-family:inherit;font-size:.95rem;font-weight:400;color:#8C7A70;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pr2-tab.on{color:#1E0C11;font-weight:500}
+.pr2-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#B8892A,#E8C766)}
+.pr2-sel-m small.pr2-tks{color:#8A6516;margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr2-card.pr2-none .pr2-sel{justify-content:space-between}
+@media(max-width:370px){.pr2-tabs{gap:14px}.pr2-tab{font-size:.88rem}}
 </style>
 </head>
 <body class="pr2">
@@ -550,7 +559,7 @@ body.pr2::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:non
 
     <div class="pr2-card" id="pr2Alloc">
       <div class="pr2-eyebrow" id="pr2AllocEyebrow">Allocation</div>
-      <div class="pr2-h" id="pr2AllocTitle">สัดส่วนตามพอร์ต</div>
+      <div class="pr2-tabs" role="tablist" aria-label="มุมมองสัดส่วน"><button type="button" role="tab" class="pr2-tab on" id="pr2TabPort" aria-selected="true" onclick="PR.pr2SetMode('port')">สัดส่วนตามพอร์ต</button><button type="button" role="tab" class="pr2-tab" id="pr2TabSec" aria-selected="false" onclick="PR.pr2SetMode('sector')">สัดส่วนอุตสาหกรรม</button></div>
       <div class="pr2-pie-row"><svg id="pr2Pie" viewBox="-8 -8 196 196" role="img" aria-label="กราฟวงกลมสัดส่วนมูลค่า"></svg><div class="pr2-legend" id="pr2Legend"></div></div>
       <div class="pr2-sel" id="pr2Sel"></div>
     </div>
@@ -3507,6 +3516,75 @@ function pr2AllocItems(){
   const p=portById(sel);
   return {eyebrow:p? p.name : 'Allocation', title:'สัดส่วนตามหุ้นในพอร์ตนี้', items:arr};
 }
+/* ============================================================
+   PR2 · A370 (4 ธ.ค. 2026) — แท็บ "สัดส่วนอุตสาหกรรม" ในการ์ดสัดส่วน
+   กลุ่ม = GICS sector จาก /map/master_map.csv (ชุดเดียวกับเพดานอุต 45% ใน Lab)
+   ETF ทอง / กองทุนดัชนี / พักเงิน แยกกลุ่มเอง (master_map ใส่ GLD ไว้ในวัตถุดิบแบบประมาณ)
+   โหลดตารางกลุ่มเฉพาะตอนเปิดแท็บครั้งแรก · เก็บสำเนาในเครื่อง 7 วัน
+   อ่านข้อมูลอย่างเดียว: ไม่แก้ D / PRICES / Drive / localStorage ของข้อมูล
+============================================================ */
+const PR2_SEC_COLORS=['#7A2E3B','#C9971C','#2A7AA8','#A0285A','#2E9F5F','#6B4226','#D2382E','#6B4E9B'];   // ลำดับผ่าน validate_palette (ข้างกันไม่ชนสี)
+const PR2_SEC_TH={'Information Technology':'เทคโนโลยี','Financials':'การเงิน','Health Care':'สุขภาพ','Consumer Discretionary':'สินค้าฟุ่มเฟือย','Consumer Staples':'สินค้าจำเป็น','Communication Services':'สื่อสาร','Industrials':'อุตสาหกรรม','Energy':'พลังงาน','Materials':'วัตถุดิบ','Real Estate':'อสังหาฯ','Utilities':'สาธารณูปโภค','Gold':'ทองคำ','Index':'กองทุนดัชนี','Cash':'พักเงิน · พันธบัตรสั้น'};
+const PR2_SEC_ETF={GLD:'Gold',IAU:'Gold',IAUM:'Gold',GLDM:'Gold',SGOL:'Gold',BAR:'Gold',AAAU:'Gold',
+  SPY:'Index',VOO:'Index',IVV:'Index',SPLG:'Index',RSP:'Index',VTI:'Index',QQQ:'Index',QQQM:'Index',DIA:'Index',
+  SGOV:'Cash',BIL:'Cash',SHV:'Cash',SHY:'Cash',USFR:'Cash',TFLO:'Cash'};
+const PR2_SEC_LS='pr2:secmap';
+const PR2_SEC_URLS=['/map/master_map.csv','https://app.jptrustlearning.com/map/master_map.csv','/data/master_map.csv'];
+let pr2Mode='port', PR2_SEC=null, pr2SecAt=0, pr2SecBusy=false, pr2SecFail=false, pr2SecTried=false;
+function pr2SecParse(text){
+  const lines=String(text||'').trim().split(/\r?\n/), head=(lines[0]||'').replace(/^﻿/,'').split(',').map(x=>x.trim());
+  const iT=head.indexOf('ticker'), iS=head.indexOf('sector'); if(iT<0||iS<0) return null;
+  const m={}; let n=0;
+  for(let i=1;i<lines.length;i++){
+    const c=lines[i].split(','), t=(c[iT]||'').trim().toUpperCase().replace(/\./g,'-'), s=(c[iS]||'').trim();
+    if(t && s){ m[t]=s; n++; }
+  }
+  return n>100 ? m : null;
+}
+function pr2SecLoad(force){
+  if(!PR2_SEC){ try{ const c=JSON.parse(localStorage.getItem(PR2_SEC_LS)||'null'); if(c && c.m && typeof c.t==='number'){ PR2_SEC=c.m; pr2SecAt=c.t; } }catch(e){} }
+  if(pr2SecBusy) return;
+  if(!force && (pr2SecTried || (PR2_SEC && Date.now()-pr2SecAt < 7*864e5))) return;
+  pr2SecFetch();
+}
+async function pr2SecFetch(){
+  pr2SecBusy=true; pr2SecTried=true; pr2SecFail=false;
+  let m=null;
+  for(const u of PR2_SEC_URLS){
+    try{ const r=await fetch(u,{cache:'no-cache'}); if(r.ok) m=pr2SecParse(await r.text()); }catch(e){}
+    if(m) break;
+  }
+  pr2SecBusy=false;
+  if(m){ PR2_SEC=m; pr2SecAt=Date.now(); try{ localStorage.setItem(PR2_SEC_LS, JSON.stringify({t:pr2SecAt, m:m})); }catch(e){} }
+  else if(!PR2_SEC) pr2SecFail=true;
+  pr2Render();
+}
+function pr2SecRetry(){ pr2SecLoad(true); pr2Render(); }
+function pr2SecOf(tk){ const t=String(tk||'').trim().toUpperCase().replace(/\./g,'-'); return PR2_SEC_ETF[t] || (PR2_SEC && PR2_SEC[t]) || ''; }
+function pr2SecName(k){ return k ? (PR2_SEC_TH[k] || k) : 'ไม่ระบุอุตสาหกรรม'; }
+function pr2SectorItems(){
+  const m={};
+  visibleLots(sel).forEach(l=>{
+    const rem=remShares(l); if(rem<=0) return;
+    const k=pr2SecOf(l.ticker), v=rem*priceInfo(l).price;
+    const g=m[k]||(m[k]={key:k, name:pr2SecName(k), val:0, cost:0, lots:0, tk:{}});
+    g.val+=v; g.cost+=rem*l.price; g.lots++; g.tk[l.ticker]=(g.tk[l.ticker]||0)+v;
+  });
+  let arr=Object.values(m).filter(g=>g.val>1e-9).sort((a,b)=>b.val-a.val);
+  if(arr.length>8){
+    const rest=arr.slice(7), o={key:'__other__', name:'อื่นๆ '+rest.length+' กลุ่ม', val:0, cost:0, lots:0, tk:{}, other:true, subs:rest};
+    rest.forEach(g=>{ o.val+=g.val; o.cost+=g.cost; o.lots+=g.lots; Object.keys(g.tk).forEach(t=>{ o.tk[t]=(o.tk[t]||0)+g.tk[t]; }); });
+    arr=arr.slice(0,7).concat([o]);
+  }
+  arr.forEach((g,i)=>{ g.color= (g.other || !g.key) ? '#B9AE9C' : PR2_SEC_COLORS[i]; g.pct= g.cost>0 ? (g.val-g.cost)/g.cost*100 : null; g.ntk=Object.keys(g.tk).length; });
+  const p= sel===ALL ? null : portById(sel);
+  return {eyebrow:p? p.name : 'Allocation', items:arr, sector:true};
+}
+function pr2SetMode(m){
+  m= m==='sector' ? 'sector' : 'port';
+  if(m===pr2Mode) return;
+  pr2Mode=m; pr2Idx=0; pr2Render();
+}
 function pr2ApplyAcc(){
   ['holds','perf','stats'].forEach(k=>{
     const el=$('pr2Acc_'+k); if(!el) return;
@@ -3529,11 +3607,19 @@ function pr2Render(){
     pr2ApplyAcc();
     const card=$('pr2Alloc');
     if(card){
-      const A=pr2AllocItems(), total=A.items.reduce((a,x)=>a+x.val,0);
-      $('pr2AllocEyebrow').textContent=A.eyebrow; $('pr2AllocTitle').textContent=A.title;
-      if(!(total>0)){
+      const sec= pr2Mode==='sector';
+      if(sec) pr2SecLoad();
+      const A= sec ? pr2SectorItems() : pr2AllocItems(), total=A.items.reduce((a,x)=>a+x.val,0);
+      $('pr2AllocEyebrow').textContent=A.eyebrow;
+      const t1=$('pr2TabPort'), t2=$('pr2TabSec');
+      if(t1){ t1.textContent= sel===ALL ? 'สัดส่วนตามพอร์ต' : 'สัดส่วนตามหุ้น'; t1.classList.toggle('on',!sec); t1.setAttribute('aria-selected', sec?'false':'true'); }
+      if(t2){ t2.classList.toggle('on',sec); t2.setAttribute('aria-selected', sec?'true':'false'); }
+      const wait= sec && !PR2_SEC && total>0;
+      if(!(total>0) || wait){
         card.classList.add('pr2-none'); $('pr2Pie').innerHTML=''; $('pr2Legend').innerHTML='';
-        $('pr2Sel').innerHTML='<div class="pr2-note">ยังไม่มีหุ้นที่ถืออยู่</div>';
+        $('pr2Sel').innerHTML= !wait ? '<div class="pr2-note">ยังไม่มีหุ้นที่ถืออยู่</div>'
+          : pr2SecFail ? '<div class="pr2-note">โหลดข้อมูลกลุ่มอุตสาหกรรมไม่สำเร็จ</div><button type="button" class="pr2-go" onclick="PR.pr2SecRetry()">ลองใหม่</button>'
+          : '<div class="pr2-note">กำลังโหลดข้อมูลกลุ่มอุตสาหกรรม…</div>';
       }else{
         card.classList.remove('pr2-none');
         if(pr2Idx>=A.items.length) pr2Idx=0;
@@ -3554,7 +3640,13 @@ function pr2Render(){
         const s=A.items[pr2Idx];
         const pc= s.pct==null ? '' : '<div class="pr2-sel-r"><small>ยังถือ</small><b class="'+(s.pct>0.0001?'pos':(s.pct<-0.0001?'neg':''))+'">'+fmtPct(s.pct,true)+'</b></div>';
         const go= (sel===ALL && s.port) ? '<button type="button" class="pr2-go" onclick="PR.selectPort(\''+esc(s.port)+'\')">ดูพอร์ตนี้</button>' : '';
-        $('pr2Sel').innerHTML='<i style="background:'+s.color+'"></i><div class="pr2-sel-m"><b>'+esc(s.name)+'</b><small>'+s.lots+' ไม้ · '+s.w.toFixed(1)+'% · '+usd2(s.val)+'</small></div>'+pc+go;
+        let tks='';
+        if(A.sector){
+          const list= s.other ? s.subs.map(g=>g.name+' '+(g.val/total*100).toFixed(1)+'%') : Object.keys(s.tk).sort((a,b)=>s.tk[b]-s.tk[a]);
+          const show= s.other ? list : list.slice(0,6);
+          tks='<small class="pr2-tks">'+esc(show.join(' · ')+(list.length>show.length ? ' · +'+(list.length-show.length) : ''))+'</small>';
+        }
+        $('pr2Sel').innerHTML='<i style="background:'+s.color+'"></i><div class="pr2-sel-m"><b>'+esc(s.name)+'</b><small>'+(A.sector ? s.ntk+' ตัว · ' : '')+s.lots+' ไม้ · '+s.w.toFixed(1)+'% · '+usd2(s.val)+'</small>'+tks+'</div>'+pc+go;
       }
     }
     const open=visibleLots(sel).filter(l=>remShares(l)>0), nt=new Set(open.map(l=>l.ticker)).size;
@@ -3599,7 +3691,7 @@ return {openOwner,submitOwner,switchTab,gotoSettings,toggleMask,selectPort,openP
   onGisReady,syncGisButtons,
   selectRbPort,rbUseCurrent,rbApplyNew,printRbPlan,renderRebalance,openTargetsModal,addTgtRow,updateTgtSum,submitTargets,
   setView,toggleDense,setSort,toggleGroup,openGa,gaAssign,gaCreateAssign,openGm,gmAddRow,gmDelRow,gmSubmit,deleteSell,openPm,pmDelete,
-  driveConnect,driveSyncNow,driveForcePull,migrateSlipsNow,driveDisconnect,drivePillTap,backToApp,pr2Toggle,pr2Pick};
+  driveConnect,driveSyncNow,driveForcePull,migrateSlipsNow,driveDisconnect,drivePillTap,backToApp,pr2Toggle,pr2Pick,pr2SetMode,pr2SecRetry};
 })();
 
 </script>
