@@ -1,0 +1,79 @@
+# A411 (21 ธ.ค. 2026) · ราคา ETF รายวันของหน้า QID Hedge (lab-qid-hedge.html) → qid-hedge/etf_daily.json
+# ดึง ^NDX SPY RSP QID จาก Yahoo (yfinance) ต่อท้ายวันใหม่ · ไม่แก้แถวเก่า · ไม่แตะ repo sp500 / workflow ของ sp500
+# สคริปต์ = tools/qid_hedge_etf.py · ด่านไม่ผ่าน = workflow แดง ไม่แตะไฟล์ (หน้าเว็บโชว์ข้อมูลวันล่าสุดที่มี)
+# commit เฉพาะตอนมีวันใหม่ (Cloudflare Pages deploy เฉพาะตอนนั้น) · ไฟล์สำรองเกิดเฉพาะกรณี QID แตก/รวมหุ้น → qid-hedge/backup/
+# ปิดชั่วคราว: Actions › QID Hedge ETF prices › ... › Disable workflow
+# ทดลองโดยไม่ commit: Run workflow › ติ๊ก dry_run
+name: QID Hedge ETF prices
+
+on:
+  schedule:
+    - cron: '50 0 * * 2-6'   # อังคาร–เสาร์ 07:50 น. ไทย (หลังตลาดสหรัฐฯ ปิด · หลังข้อมูล sp500 เข้า ~07:30)
+    - cron: '50 5 * * 2-6'   # 12:50 น. ไทย รอบสำรอง (รอบเช้าทำแล้ว = ไม่มีวันใหม่ จบเฉยๆ)
+  push:
+    branches: [main]
+    paths:
+      - tools/qid_hedge_etf.py
+      - .github/workflows/qid_hedge_etf.yml
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'ทดลอง: ดึง + ตรวจ แต่ไม่ commit'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qid-hedge-etf
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/qid_hedge_etf.py
+            qid-hedge/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install --quiet yfinance pandas
+
+      - name: Update qid-hedge/etf_daily.json
+        id: build
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 tools/qid_hedge_etf.py
+
+      - name: Commit (only when new days)
+        if: steps.build.outputs.changed == 'true'
+        env:
+          ASOF: ${{ steps.build.outputs.asof }}
+          ADDED: ${{ steps.build.outputs.added }}
+          RESCALE: ${{ steps.build.outputs.rescale }}
+        run: |
+          git config user.name jptrustlearning
+          git config user.email jptrustlearning@users.noreply.github.com
+          if [ "$RESCALE" = "true" ]; then
+            git add --sparse qid-hedge/backup/
+            git commit -m "backup qid-hedge/etf_daily.json before QID split rescale (auto)"
+          fi
+          git add --sparse qid-hedge/etf_daily.json
+          git commit -m "data(qid-hedge): ETF prices to $ASOF (+$ADDED days · auto)"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            echo "push rejected, rebasing (attempt $i)"
+            git pull --rebase origin main || exit 1
+            sleep 5
+          done
+          exit 1
