@@ -1,15 +1,24 @@
-# A342.1 (19 พ.ย. 2026) · อัปเดตการ์ด S&P 500 Momentum Scanner ในแอป (Planning Toolkit · scanner-summary.json) อัตโนมัติทุกสัปดาห์
+# A418 (24 ธ.ค. 2026) · อัปเดตการ์ด S&P 500 Scanner ในแอป (scanner-summary.json) อัตโนมัติทุกวันทำการ · เดิมรายสัปดาห์ (A342.1 · ฉบับเดิม tools/workflow-backup/scanner_summary-backup-v1.yml)
+# ตัวปลุกหลัก = ข่าวรอบเช้า push news/news-index.json (~07:50–08:05 น. หลังข้อมูล sp500 เข้า ~07:31) เพราะ push ไม่โดน GitHub ดีเลย์แบบ cron (5–14 ชม.)
+#   ข่าวรอบอื่นของวัน + cron = ตัวสำรอง · ไม่มีข้อมูลใหม่ = จบเฉยๆ ไม่ commit
 # อ่านข้อมูล sp500 แบบอ่านอย่างเดียว (raw) — ไม่แตะ ไม่ dispatch workflow ของ sp500
-# สคริปต์ = tools/scanner_weekly.py (ครอบ tools/gen_scanner_summary.py · สูตรไม่เปลี่ยน · ด่านตรวจตาม jptrustdocs reference/weekly-scan/README.md)
-# ด่านไม่ผ่าน = workflow แดง ไม่แตะไฟล์ (การ์ดค้างวันเดิม) · backup ไฟล์เดิมก่อนทับทุกครั้ง (2 commit: backup → JSON ใหม่)
-# ปิดชั่วคราว: Actions › Scanner summary (weekly) › ... › Disable workflow
-# ทดลองโดยไม่ commit: Run workflow › ติ๊ก dry_run (ไม่มีข้อมูลใหม่ = รัน parity กับไฟล์ปัจจุบันเป็น self-test)
-name: Scanner summary (weekly)
+# สคริปต์ = tools/scanner_daily.py (ครอบ tools/gen_scanner_summary.py · สูตรไม่เปลี่ยน · คู่มือ jptrustdocs reference/weekly-scan/README.md)
+# หุ้นแตกพาร์ที่ราคายังไม่ซ่อม = พักออกจากการ์ดชั่วคราว · ราคาถูกซ่อมย้อนหลังรายตัว = ไปต่อเอง ไม่ล็อก
+# ด่านไม่ผ่าน = workflow แดง ไม่แตะไฟล์ (การ์ดค้างวันเดิม) · backup ไฟล์เดิมก่อนทับทุกครั้ง → scanner-backup/
+# ปิดชั่วคราว: Actions › Scanner summary (daily) › ... › Disable workflow
+# ทดลองโดยไม่ commit: Run workflow › ติ๊ก dry_run
+name: Scanner summary (daily)
 
 on:
   schedule:
-    - cron: '43 1 * * 6'   # เสาร์ 08:43 น. ไทย — ข้อมูลวันศุกร์เข้า sp500 ราว 07:30 น.
-    - cron: '43 1 * * 0'   # อาทิตย์ 08:43 น. รอบสำรอง (ถ้าเสาร์ทำไปแล้ว = ไม่มีข้อมูลใหม่ จบเฉยๆ)
+    - cron: '43 1 * * 2-6'   # อังคาร–เสาร์ 08:43 น. ไทย รอบสำรอง (GitHub มักดีเลย์ถึงบ่าย)
+    - cron: '43 5 * * 2-6'   # อังคาร–เสาร์ 12:43 น. ไทย รอบสำรอง 2
+  push:
+    branches: [main]
+    paths:
+      - news/news-index.json                      # ตัวปลุกหลัก: ข่าวทุกรอบ
+      - tools/scanner_daily.py
+      - .github/workflows/scanner_summary.yml
   workflow_dispatch:
     inputs:
       dry_run:
@@ -34,9 +43,9 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             tools/gen_scanner_summary.py
-            tools/scanner_weekly.py
+            tools/scanner_daily.py
             scanner-summary.json
-            scanner-summary-backup-as-of-*.json
+            scanner-backup/*.json
           sparse-checkout-cone-mode: false
 
       - uses: actions/setup-python@v5
@@ -63,7 +72,7 @@ jobs:
           SP500_DIR: ${{ runner.temp }}/sp500
           CONSTITUENTS: ${{ runner.temp }}/sp500/constituents.csv
           DRY_RUN: ${{ inputs.dry_run }}
-        run: python3 tools/scanner_weekly.py
+        run: python3 tools/scanner_daily.py
 
       - name: Commit (backup first, then new JSON)
         if: steps.build.outputs.changed == 'true'
@@ -77,10 +86,10 @@ jobs:
           git config user.email jptrustlearning@users.noreply.github.com
           if [ -n "$BACKUP" ]; then
             git add --sparse "$BACKUP"
-            git commit -m "backup scanner-summary as_of $OLD_ASOF before regen (auto weekly)"
+            git commit -m "backup scanner-summary as_of $OLD_ASOF before regen (auto daily)"
           fi
           git add --sparse scanner-summary.json
-          git commit -m "scanner-summary: regen as_of $NEW_ASOF ($STATS · auto weekly)"
+          git commit -m "scanner-summary: regen as_of $NEW_ASOF ($STATS · auto daily)"
           for i in 1 2 3 4 5; do
             git push && exit 0
             echo "push rejected, rebasing (attempt $i)"
