@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>เราจะซ้ำรอยดอทคอมไหม? · อีบุ๊ก · JP Trust Learning</title>
-<!-- A429 · 25 ธ.ค. 2026 · สารบัญ + หน้าอ่านอีบุ๊กซีรีส์ดอทคอม 9 บท (Lab > Library) · โทนแอป mood2
-     PDF: ebook/dotcom/chNN.pdf · ภาพย่อ art-NN.webp · ตัวอ่าน lib/pdfjs (pdf.js 4.10.38 legacy)
+<!-- A429 · 25 ธ.ค. 2026 · สารบัญ + หน้าอ่านซีรีส์ดอทคอม 12 บท (Lab > Library) · โทนแอป mood2 · กดบทแล้วเลือกดูวิดีโอหรืออ่านหนังสือ (A430)
+     PDF: ebook/dotcom/v2/chNN.pdf · ภาพย่อ v2/art-NN.webp (ชุด 9 บทเดิมอยู่ ebook/dotcom/)
+     วิดีโอ: ebook/dotcom/video/epNN/v.m3u8 + s*.ts (HLS ตัดจาก mp4 เดิม ไม่ได้บีบซ้ำ) · iPhone เล่นเอง เครื่องอื่นใช้ lib/hlsjs (hls.js 1.7.5 light) · ตัวอ่าน lib/pdfjs (pdf.js 4.10.38 legacy)
      ต้นฉบับหนังสือ: jptrustdocs books/20261224-dotcom-ebook/ · เปลี่ยน PDF แล้วให้เพิ่มเลข V ในสคริปต์ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,9 +87,46 @@
   .btn.pri{border:0;background:linear-gradient(135deg,#E8C766,#B8892A);color:#1a0a0e}
   .btn.sec{border:1px solid rgba(232,199,102,.5);background:none;color:var(--gold)}
   .end{max-width:560px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:12px}
+
+  /* ---------- เลือกดูหรืออ่าน ---------- */
+  .pick{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:16px 12px 14px;background:rgba(12,4,6,.72);animation:fd .18s}
+  .sheet{position:relative;width:100%;max-width:460px;max-height:100%;overflow:auto;padding:18px 16px 16px;border:1.5px solid #D2A945;border-radius:26px;background:var(--cream);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:up .22s cubic-bezier(.2,.8,.3,1)}
+  .phead{display:flex;align-items:center;gap:14px;padding-right:38px;margin-bottom:16px}
+  .phead img{width:112px;height:auto;aspect-ratio:568/400;flex-shrink:0;border-radius:12px;border:1px solid rgba(184,137,42,.55);background:#F5B77E}
+  .phead h2{margin:2px 0 0;font-size:1.08rem;font-weight:500;line-height:1.4}
+  .phead h2 span{display:block}
+  .pno{font-size:.87rem;font-weight:500;color:#8C6100}
+  .x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink2)}
+  .x svg{width:22px;height:22px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border:1.5px solid #D2A945;border-radius:18px;background:#fff;text-align:left;color:var(--ink)}
+  .opt+.opt{margin-top:10px}
+  .opt svg{width:30px;height:30px;flex-shrink:0;color:var(--gold-ic)}
+  .opt b{display:block;font-size:1.08rem;font-weight:600;line-height:1.35}
+  .opt small{display:block;font-size:.84rem;font-weight:400;line-height:1.4;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .opt.pri{border-color:#E8C766;background:linear-gradient(145deg,#4a1320,#1f0b10);color:#fff}
+  .opt.pri svg{color:var(--gold)}.opt.pri small{color:#D9C8BE}
+  .opt:active{transform:scale(.985)}
+  @keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(24px);opacity:0}}
+
+  /* ---------- หน้าวิดีโอ ---------- */
+  .vwrap{padding:10px 12px 0}
+  .vh{margin:0 0 10px;text-align:center;font-size:.95rem;font-weight:400;line-height:1.4;color:#fff}
+  .vbox{position:relative;width:min(100%,calc((100vh - 124px)*9/16),460px);min-width:min(100%,248px);margin:0 auto;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1.5px solid rgba(232,199,102,.65);background:#120609;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+  @supports (height:100svh){.vbox{width:min(100%,calc((100svh - 124px)*9/16),460px)}}
+  .vbox video{display:block;width:100%;height:100%;object-fit:contain;background:#120609}
+  .vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;background:linear-gradient(180deg,rgba(18,6,9,.08),rgba(18,6,9,.34));color:#fff}
+  .vplay i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#F0D27C,#B8892A);color:#1a0a0e;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px rgba(255,253,248,.28)}
+  .vplay i svg{width:42px;height:42px}
+  .vplay span{padding:4px 14px;border-radius:20px;background:rgba(18,6,9,.78);font-size:.87rem;font-variant-numeric:tabular-nums}
+  .vplay:focus-visible{outline-offset:-6px}
+  .vwait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:22px;background:rgba(18,6,9,.8);font-size:.87rem;white-space:nowrap;pointer-events:none}
+  .vwait i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(232,199,102,.35);border-top-color:var(--gold);animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .verr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(18,6,9,.88);text-align:center;font-size:.95rem}
+  .vwrap .end{padding-top:18px}
   @media (min-width:600px){.toc{gap:18px}.t{font-size:1.08rem}.ch{padding:14px 14px 20px}}
-  @media (max-width:340px){.hero-owl{width:78px}.hero h1{font-size:1.55rem}.t{font-size:.85rem}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:340px){.hero-owl{width:78px}.hero h1{font-size:1.55rem}.t{font-size:.85rem}.phead img{width:84px}.phead h2{font-size:.95rem}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -96,9 +134,9 @@
   <section class="hero">
     <div class="hero-row">
       <div class="hero-text">
-        <div class="label">EBOOK</div>
+        <div class="label">VIDEO &amp; BOOK</div>
         <h1>เราจะซ้ำรอย<span>ดอทคอมไหม?</span></h1>
-        <p>อีบุ๊กลายเส้น <span id="nCh"></span> บท เล่าเรื่องฟองสบู่ดอทคอมแบบเข้าใจง่าย แล้วเทียบกับตลาดวันนี้</p>
+        <p><span id="nCh"></span> บท เล่าเรื่องฟองสบู่ดอทคอมแบบเข้าใจง่าย แล้วเทียบกับตลาดวันนี้ ทุกบทมีทั้งวิดีโอและหนังสือลายเส้น</p>
       </div>
       <div class="hero-owl" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="377 1237 358 289"><path d="M522.5 1503L521.9 1505.4L520.2 1507.6L517.4 1509.4L513.8 1510.9L509.5 1511.8L505 1512.1L500.5 1511.8L496.3 1510.9L492.6 1509.4L489.8 1507.6L488.1 1505.4L487.5 1503L488.1 1500.6L489.8 1498.5L492.6 1496.6L496.3 1495.1L500.5 1494.2L505 1493.9L509.5 1494.2L513.8 1495.1L517.4 1496.6L520.2 1498.5L521.9 1500.6Z" fill="#B8892A" stroke="#E8C766" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M592.5 1503L591.9 1505.4L590.2 1507.6L587.4 1509.4L583.8 1510.9L579.5 1511.8L575 1512.1L570.5 1511.8L566.3 1510.9L562.6 1509.4L559.8 1507.6L558.1 1505.4L557.5 1503L558.1 1500.6L559.8 1498.5L562.6 1496.6L566.3 1495.1L570.5 1494.2L575 1493.9L579.5 1494.2L583.8 1495.1L587.4 1496.6L590.2 1498.5L591.9 1500.6Z" fill="#B8892A" stroke="#E8C766" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M677 1381.7L676.2 1376.4L675.3 1371.3L674.2 1366.4L672.8 1361.7L671.3 1357.1L669.6 1352.7L667.7 1348.4L665.5 1344.2L663.3 1340.1L660.8 1336.2L658.2 1332.4L655.5 1328.7L652.7 1325.1L649.8 1321.5L647.2 1317.4L645.1 1312.6L643.3 1307.1L642 1300.8L640.9 1294L640 1286.9L639.3 1279.6L638.6 1272.2L637.6 1265.3L635.9 1259.7L632.7 1256.7L628 1256.4L622.3 1257.8L616.2 1259.9L609.9 1262.1L603.6 1264.4L597.3 1266.4L591.5 1267.7L586.2 1267.9L581.5 1267.2L577 1266.1L572.5 1265.1L567.8 1264.4L563.1 1264L558.3 1263.8L553.4 1263.8L548.4 1264.1L543.1 1264.5L537.8 1265L532.6 1265.6L527.6 1266.3L522.9 1267L518.3 1267.7L513.8 1268.4L509.3 1269.1L504.9 1269.8L500.3 1270.4L495.4 1270.3L489.8 1269.1L483.5 1266.7L476.7 1263.5L469.6 1260L462.6 1256.6L455.6 1253.4L449 1251.1L443.5 1250.7L439.5 1253.2L437.2 1258.5L435.8 1265.4L434.8 1273L434 1280.7L433.3 1288.4L432.6 1295.8L431.8 1302.9L430.8 1309.3L429.5 1314.9L427.9 1319.7L426.2 1324L424.4 1328.2L422.7 1332.4L421.1 1336.6L419.5 1340.8L418 1345L416.6 1349.2L415.2 1353.5L413.9 1357.9L412.6 1362.4L411.5 1366.9L410.5 1371.6L409.6 1376.6L408.9 1381.7L408.4 1386.8L408.1 1391.7L408 1396.4L408.1 1400.9L408.5 1405.3L409.1 1409.6L409.8 1413.8L410.8 1417.8L411.9 1421.8L413.1 1425.7L414.5 1429.6L416 1433.3L417.6 1437.1L419.3 1440.7L421.2 1444.4L423.2 1448L425.3 1451.5L427.5 1455.1L430 1458.6L432.6 1462L435.4 1465.3L438.3 1468.6L441.5 1471.7L444.9 1474.8L448.6 1477.7L452.4 1480.5L456.5 1483L460.7 1485.5L465.1 1487.7L469.8 1489.8L474.5 1491.7L479.5 1493.5L484.6 1495.1L489.8 1496.5L495.2 1497.8L500.6 1499L506.2 1500L512 1500.9L517.9 1501.6L524 1502.2L530.4 1502.7L537 1503L543.8 1503.1L550.5 1503L556.9 1502.8L563 1502.3L568.9 1501.6L574.7 1500.6L580.3 1499.5L585.7 1498L590.9 1496.4L596 1494.6L600.9 1492.5L605.6 1490.3L610.1 1488L614.4 1485.5L618.5 1482.9L622.5 1480.2L626.3 1477.5L629.9 1474.7L633.5 1471.8L636.9 1469L640.1 1466.1L643.3 1463.2L646.4 1460.3L649.4 1457.3L652.3 1454.3L655.2 1451.2L657.9 1448.1L660.5 1444.9L662.9 1441.5L665.2 1438.1L667.4 1434.5L669.4 1430.9L671.2 1427.1L672.8 1423.1L674.2 1419.1L675.4 1414.9L676.3 1410.6L677 1406.2L677.5 1401.7L677.8 1397L677.8 1392.1L677.5 1387Z" fill="#2a0f16" stroke="#E8C766" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M498.7 1505.8L498.7 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M511.3 1505.8L511.3 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M568.7 1505.8L568.7 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M581.3 1505.8L581.3 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M520.1 1432.1L519.6 1434L517.2 1435.5L514.2 1436.4L512.5 1436.7L509.9 1436.4L506.7 1435.5L505.5 1434L503.6 1432.1" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M548.8 1432.1L546.6 1434L545 1435.5L542.7 1436.4L540 1436.7L537 1436.4L534.5 1435.5L532.5 1434L532.1 1432.1" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M577.1 1432.1L574.6 1434L572.8 1435.5L570.6 1436.4L568.1 1436.7L565.1 1436.4L562.4 1435.5L561.2 1434L559.8 1432.1" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M534.9 1459.2L533.2 1461L530.9 1462.5L529.1 1463.4L525.6 1463.8L523.9 1463.4L520.4 1462.5L519.2 1461L517.1 1459.2" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M562.6 1459.2L561.2 1461L558.6 1462.5L557.2 1463.4L553.7 1463.8L551.1 1463.4L549.4 1462.5L546.9 1461L545.6 1459.2" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M527.9 1345.2L527.4 1351.1L525.9 1356.8L523.4 1362.1L520 1366.9L515.9 1371L511.1 1374.4L505.7 1376.9L500.1 1378.4L494.2 1378.9L488.3 1378.4L482.7 1376.9L477.3 1374.4L472.5 1371L468.4 1366.9L465 1362.1L462.5 1356.8L461 1351.1L460.5 1345.2L461 1339.4L462.5 1333.7L465 1328.4L468.4 1323.6L472.5 1319.4L477.3 1316L482.7 1313.6L488.3 1312L494.2 1311.5L500.1 1312L505.7 1313.6L511.1 1316L515.9 1319.4L520 1323.6L523.4 1328.4L525.9 1333.7L527.4 1339.4Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="498.4" cy="1338" rx="6.3" ry="6.3" fill="#E8C766" stroke="none" stroke-width="0"/><path d="M620.3 1345.2L619.8 1351.1L618.3 1356.8L615.8 1362.1L612.4 1366.9L608.3 1371L603.5 1374.4L598.1 1376.9L592.5 1378.4L586.6 1378.9L580.7 1378.4L575.1 1376.9L569.7 1374.4L564.9 1371L560.8 1366.9L557.4 1362.1L554.9 1356.8L553.4 1351.1L552.9 1345.2L553.4 1339.4L554.9 1333.7L557.4 1328.4L560.8 1323.6L564.9 1319.4L569.7 1316L575.1 1313.6L580.7 1312L586.6 1311.5L592.5 1312L598.1 1313.6L603.5 1316L608.3 1319.4L612.4 1323.6L615.8 1328.4L618.3 1333.7L619.8 1339.4Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="590.8" cy="1338" rx="6.3" ry="6.3" fill="#E8C766" stroke="none" stroke-width="0"/><path d="M531.3 1373.1L531.9 1377.2L533.4 1380.8L535.9 1383.4L538.8 1384.9L542 1384.9L545 1383.4L547.4 1380.8L549 1377.2L549.5 1373.1" fill="#B8892A" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M527.1 1361.2L553.7 1361.2L540.4 1377.3Z" fill="#B8892A" stroke="#E8C766" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M676 1427.8L684.9 1477.4" fill="none" stroke="#E8C766" stroke-width="12.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M721.3 1477.4L720.6 1484.5L718.5 1491.4L715.2 1497.7L710.7 1503.2L705.1 1507.7L698.8 1511.1L692 1513.1L684.9 1513.8L677.8 1513.1L671 1511.1L664.7 1507.7L659.2 1503.2L654.6 1497.7L651.3 1491.4L649.2 1484.5L648.5 1477.4L649.2 1470.3L651.3 1463.5L654.6 1457.2L659.2 1451.7L664.7 1447.2L671 1443.8L677.8 1441.7L684.9 1441L692 1441.7L698.8 1443.8L705.1 1447.2L710.7 1451.7L715.2 1457.2L718.5 1463.5L720.6 1470.3Z" fill="#3a1520" stroke="#E8C766" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M663.4 1470.5L665.1 1466.7L667.4 1463.2L670.3 1460.3L673.6 1457.9L677.4 1456.2L681.4 1455.2" fill="none" stroke="#2a0f16" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M416.3 1358.1L412.4 1358.4L408.4 1360.6L404.5 1364.6L400.6 1370.1L397.2 1377L394.3 1385L392.3 1393.6L391.3 1402.7L391.5 1411.7L392.6 1420.3L394.5 1428L396.8 1434.5L399.2 1439.5L401.5 1442.7L403.6 1444L405.9 1443.4L408.6 1441L411.9 1436.9L415.6 1431.3L419.6 1424.5L423.5 1416.8L426.9 1408.3L429.4 1399.5L430.6 1390.7L430.5 1382.3L429.1 1374.7L426.7 1368.1L423.6 1363L420.1 1359.7Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M664.6 1358.1L668.5 1358.3L672.5 1360.5L676.5 1364.3L680.4 1369.8L683.9 1376.6L686.9 1384.5L689.2 1393.1L690.4 1402.1L690.5 1411.1L689.5 1419.7L687.8 1427.5L685.7 1434.1L683.3 1439.1L681 1442.3L678.8 1443.7L676.5 1443.1L673.8 1440.8L670.5 1436.8L666.7 1431.3L662.6 1424.6L658.6 1416.9L655 1408.5L652.3 1399.7L650.9 1391L650.7 1382.6L651.9 1374.9L654.2 1368.4L657.2 1363.2L660.8 1359.7Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
@@ -120,34 +158,63 @@
   <div class="end" id="end" hidden><button class="btn pri" id="next" type="button"></button><button class="btn sec" id="toToc" type="button">กลับไปสารบัญ</button></div>
 </div>
 
+<div id="watch" hidden>
+  <header class="rbar">
+    <button type="button" id="vBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>สารบัญ</button>
+    <div class="rt" id="vt"></div><div class="rn"></div>
+  </header>
+  <div class="vwrap">
+    <h2 class="vh" id="vh"></h2>
+    <div class="vbox">
+      <video id="vid" playsinline webkit-playsinline preload="metadata" controlslist="nodownload"></video>
+      <button type="button" class="vplay" id="vPlay" aria-label="เล่นวิดีโอ"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg></i><span id="vAt"></span></button>
+      <div class="vwait" id="vWait" role="status" hidden><i></i>กำลังโหลดวิดีโอ</div>
+      <div class="verr" id="vErr" role="alert" hidden><span>เปิดวิดีโอไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง</span><button class="btn sec" id="vRetry" type="button">ลองอีกครั้ง</button></div>
+    </div>
+    <div class="end"><button class="btn pri" id="vRead" type="button">อ่านหนังสือบทนี้</button><button class="btn sec" id="vNext" type="button"></button><button class="btn sec" id="vToc" type="button">กลับไปสารบัญ</button></div>
+  </div>
+</div>
+
+<div class="pick" id="pick" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pickT">
+    <button type="button" class="x" id="pickX" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="phead"><img id="pickArt" alt="" width="568" height="400"><div><div class="pno" id="pickNo"></div><h2 id="pickT"></h2></div></div>
+    <button type="button" class="opt pri" id="goV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M10 8.8v6.4l5.2-3.2z" fill="currentColor"/></svg><span><b>ดูวิดีโอ</b><small id="goVS"></small></span></button>
+    <button type="button" class="opt" id="goR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5H9a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2.5zM21.5 5H15a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7.5z"/></svg><span><b>อ่านหนังสือ</b><small id="goRS"></small></span></button>
+  </div>
+</div>
+
 <script type="module">
-const V = '1798160000';   /* เปลี่ยนเลขนี้ทุกครั้งที่เปลี่ยน PDF หรือภาพ */
-const CH = [
-  ['ดอทคอมตอนนั้น|เจ็บแค่ไหน?', 42],
-  ['บริษัทใหญ่ทุ่มเงิน|หุ้นปลอดภัยไหม?', 33],
-  ['หุ้นแพงแค่ไหน?|เทียบกับยุคดอทคอม', 36],
-  ['ปี 2000 ดัชนีลง|หุ้นทุกตัวพังไหม?', 34],
-  ['ยักษ์ใหญ่ปี 2000|วันนี้อยู่ไหน?', 37],
-  ['เงินที่ทุ่มให้เอไอ|มาจากไหน?', 36],
-  ['ใจคน|ตอนฟองสบู่', 35],
-  ['หลังฟองแตก|ใครจะเป็นยักษ์?', 34],
-  ['ตอนจบ|สรุปแล้วซ้ำรอยไหม?', 30],
+const V = '1798170000';   /* เปลี่ยนเลขนี้ทุกครั้งที่เปลี่ยน PDF ภาพ หรือวิดีโอ */
+const CH = [   /* ชื่อบท · จำนวนหน้า · ความยาวคลิป (วินาที) */
+  ['ดอทคอมตอนนั้น|เจ็บแค่ไหน?', 42, 86],
+  ['บริษัทใหญ่ทุ่มเงิน|หุ้นปลอดภัยไหม?', 33, 149],
+  ['หุ้นแพงแค่ไหน?|เทียบกับยุคดอทคอม', 36, 149],
+  ['ปี 2000 ดัชนีลง|หุ้นทุกตัวพังไหม?', 34, 208],
+  ['เพดานกลุ่ม 45%|รอดแค่ไหน?', 37, 167],
+  ['ยักษ์ใหญ่ปี 2000|วันนี้อยู่ไหน?', 37, 210],
+  ['ตอนตลาดพัง|Sniper ทำอะไร?', 37, 247],
+  ['เงินที่ทุ่มให้เอไอ|มาจากไหน?', 36, 240],
+  ['ใจคน|ตอนฟองสบู่', 35, 224],
+  ['หลังฟองแตก|ใครจะเป็นยักษ์?', 34, 250],
+  ['จุดอ่อน|ที่เราเปิดให้ดู', 36, 197],
+  ['ตอนจบ|สรุปแล้วซ้ำรอยไหม?', 30, 181],
 ];
 const $ = id => document.getElementById(id), two = n => String(n).padStart(2, '0');
-const KEY = 'jpt_dotcom_ebook_v1';
-let mem = { last: 0, p: {} };
-try { const m = JSON.parse(localStorage.getItem(KEY)); if (m && m.p) mem = m; } catch (e) {}
+const KEY = 'jpt_dotcom_ebook_v2';
+let mem = { last: 0, p: {}, v: {} };
+try { const m = JSON.parse(localStorage.getItem(KEY)); if (m && m.p) mem = { v: {}, ...m }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
 
 /* ---------- สารบัญ ---------- */
 $('nCh').textContent = CH.length;
 function drawToc() {
-  $('list').replaceChildren(...CH.map(([t, n], i) => {
+  $('list').replaceChildren(...CH.map(([t, n, sec], i) => {
     const li = document.createElement('li'), b = document.createElement('button'), p = mem.p[i + 1] || 0;
     b.type = 'button'; b.className = 'ch';
     b.setAttribute('aria-label', `บทที่ ${i + 1} ${t.replace('|', ' ')}`);
-    b.innerHTML = `<img class="art" src="./ebook/dotcom/art-${two(i + 1)}.webp?v=${V}" alt="" width="568" height="400"${i > 3 ? ' loading="lazy"' : ''}><span class="bd"><span class="no">${i + 1}</span><span class="t">${t.split('|').map(x => `<span>${x}</span>`).join(' ')}</span><span class="m${p > 1 ? ' on' : ''}">${p >= n ? 'อ่านจบแล้ว' : p > 1 ? `อ่านถึงหน้า ${p} จาก ${n}` : `${n} หน้า`}</span></span>`;
-    b.onclick = () => go(i + 1);
+    b.innerHTML = `<img class="art" src="./ebook/dotcom/v2/art-${two(i + 1)}.webp?v=${V}" alt="" width="568" height="400"${i > 3 ? ' loading="lazy"' : ''}><span class="bd"><span class="no">${i + 1}</span><span class="t">${t.split('|').map(x => `<span>${x}</span>`).join(' ')}</span><span class="m${p > 1 ? ' on' : ''}">${p >= n ? 'อ่านจบแล้ว' : p > 1 ? `อ่านถึงหน้า ${p} จาก ${n}` : `วิดีโอ ${mmss(sec)} · ${n} หน้า`}</span></span>`;
+    b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => go(i + 1, 'pick');
     li.append(b); return li;
   }));
   const l = mem.last, p = mem.p[l], ok = l && CH[l - 1] && p > 1 && p < CH[l - 1][1];
@@ -157,18 +224,93 @@ function drawToc() {
 
 /* ---------- สลับหน้า: ใช้ #chN เพื่อให้ปุ่มย้อนกลับของเครื่องกลับมาสารบัญได้ ---------- */
 let fromToc = false, tocY = 0;
-const go = n => { tocY = scrollY; fromToc = true; location.hash = 'ch' + n; };
+const go = (n, to = 'ch') => { tocY = scrollY; fromToc = true; location.hash = to + n; };
 const toToc = () => { if (fromToc) history.back(); else location.replace('#'); };
-$('back').onclick = $('toToc').onclick = toToc;
+$('back').onclick = $('toToc').onclick = $('vBack').onclick = $('vToc').onclick = $('pickX').onclick = toToc;
+$('pick').onclick = e => { if (e.target === $('pick')) toToc(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pick').hidden) toToc(); });
 /* แถบหัวของแอปซ่อนเฉพาะตอนอ่าน ให้เหลือปุ่มย้อนกลับปุ่มเดียว (openIframe ของแอปตั้งค่าใหม่เองทุกครั้งที่เปิดหน้า) */
 const appBar = show => { try { const t = parent !== window && parent.document.getElementById('iframeTopbar'); if (t) t.style.display = show ? 'flex' : 'none'; } catch (e) {} };
 
 function route() {
-  const m = /^#ch(\d+)$/.exec(location.hash), n = m ? +m[1] : 0;
-  if (n && CH[n - 1]) { $('toc').hidden = true; $('reader').hidden = false; appBar(false); openCh(n); }
-  else { closeDoc(); fromToc = false; $('reader').hidden = true; $('toc').hidden = false; appBar(true); drawToc(); scrollTo(0, tocY); }
+  const m = /^#(ch|v|pick)(\d+)$/.exec(location.hash), n = m && CH[m[2] - 1] ? +m[2] : 0, at = n ? m[1] : '';
+  closeDoc(); closeVid();
+  $('pick').hidden = at !== 'pick'; document.body.style.overflow = at === 'pick' ? 'hidden' : '';
+  $('reader').hidden = at !== 'ch'; $('watch').hidden = at !== 'v'; $('toc').hidden = at === 'ch' || at === 'v';
+  appBar(!$('toc').hidden);
+  if (at === 'ch') openCh(n);
+  else if (at === 'v') openVid(n);
+  else if (at === 'pick') { if (!$('list').firstChild) drawToc(); openPick(n); }
+  else { fromToc = false; drawToc(); scrollTo(0, tocY); }
 }
 addEventListener('hashchange', route);
+
+/* ---------- เลือกดูวิดีโอหรืออ่านหนังสือ ---------- */
+const mmss = t => `${Math.floor(t / 60)}:${two(Math.round(t % 60))}`;
+function openPick(n) {
+  const [t, pages, sec] = CH[n - 1], p = mem.p[n] || 0;
+  $('pickArt').src = `./ebook/dotcom/v2/art-${two(n)}.webp?v=${V}`;
+  $('pickNo').textContent = `บทที่ ${n}`; $('pickT').innerHTML = t.split('|').map(x => `<span>${x}</span>`).join(' ');
+  $('goVS').textContent = `ความยาว ${mmss(sec)} นาที`;
+  $('goRS').textContent = p >= pages ? 'อ่านจบแล้ว เปิดอ่านซ้ำได้' : p > 1 ? `อ่านต่อจากหน้า ${p} จาก ${pages}` : `${pages} หน้า ลายเส้นการ์ตูน`;
+  /* แทนที่ในประวัติ กดย้อนกลับครั้งเดียวจึงถึงสารบัญ */
+  $('goV').onclick = () => location.replace('#v' + n); $('goR').onclick = () => location.replace('#ch' + n);
+  $('goV').focus({ preventScroll: true });
+}
+
+/* ---------- หน้าวิดีโอ ---------- */
+const vid = $('vid'); let hls = null, vrun = 0, vnow = 0, Hls = null, wantPlay = false;
+const apple = /apple/i.test(navigator.vendor || '') && !!vid.canPlayType('application/vnd.apple.mpegurl');
+const loadHls = () => Hls ? Promise.resolve() : new Promise((ok, no) => {
+  const x = document.createElement('script'); x.src = './lib/hlsjs/hls.light.min.js?v=1.7.5';
+  x.onload = () => { Hls = window.Hls; Hls ? ok() : no(new Error('hls')); }; x.onerror = () => { x.remove(); no(new Error('hls')); }; document.head.append(x);
+});
+function closeVid() {
+  vrun++; vnow = 0; wantPlay = false; if (hls) hls.destroy(); hls = null;
+  vid.pause(); if (vid.hasAttribute('src')) { vid.removeAttribute('src'); vid.load(); }
+}
+function vidFail(e) {
+  console.error(e); wantPlay = false; vid.pause(); vid.controls = false; $('vErr').hidden = false; $('vPlay').hidden = true; $('vWait').hidden = true;
+}
+async function openVid(n) {
+  const me = vrun, src = `./ebook/dotcom/video/ep${two(n)}/v.m3u8?v=${V}`; vnow = n;
+  scrollTo(0, 0); $('vt').textContent = `บทที่ ${n}`; $('vh').innerHTML = CH[n - 1][0].split('|').map(x => `<span>${x}</span>`).join(' ');
+  vid.poster = `./ebook/dotcom/video/ep${two(n)}/poster.webp?v=${V}`; vid.controls = false; vid.setAttribute('aria-label', `วิดีโอบทที่ ${n} ${CH[n - 1][0].replace('|', ' ')}`);
+  $('vErr').hidden = true; $('vWait').hidden = true; $('vPlay').hidden = false;
+  const at = mem.v[n] > 5 && mem.v[n] < CH[n - 1][2] - 8 ? mem.v[n] : 0;
+  $('vAt').textContent = at ? `ดูต่อจากนาทีที่ ${mmss(at)}` : `ความยาว ${mmss(CH[n - 1][2])} นาที`;
+  $('vRead').onclick = () => location.replace('#ch' + n);
+  $('vNext').hidden = n >= CH.length; $('vNext').textContent = `ดูวิดีโอบทที่ ${n + 1}`; $('vNext').onclick = () => location.replace('#v' + (n + 1));
+  $('vRetry').onclick = () => { closeVid(); openVid(n); };
+  $('vPlay').onclick = () => { wantPlay = true; $('vPlay').hidden = true; $('vWait').hidden = false; if (hls) hls.startLoad(at || -1); if (apple || hls) start(); };
+  const start = () => { const p = vid.play(); if (p) p.catch(e => { if (me === vrun && e.name === 'NotAllowedError') { wantPlay = false; $('vWait').hidden = true; $('vPlay').hidden = false; } }); };
+  if (apple) {
+    vid.src = src;
+    if (at) vid.addEventListener('loadedmetadata', () => { if (me === vrun) vid.currentTime = at; }, { once: true });
+    return;
+  }
+  try { await loadHls(); } catch (e) { if (me === vrun) vidFail(e); return; }
+  if (me !== vrun) return;
+  if (!Hls.isSupported()) { vidFail(new Error('no mse')); return; }
+  const h = hls = new Hls({ autoStartLoad: false, startPosition: at || -1, maxBufferLength: 30, maxMaxBufferLength: 60 }); let fix = 0;
+  h.on(Hls.Events.ERROR, (_, d) => {
+    if (!d.fatal || me !== vrun) return;
+    if (d.type === Hls.ErrorTypes.MEDIA_ERROR && fix++ < 2) h.recoverMediaError(); else vidFail(new Error(d.details));
+  });
+  h.loadSource(src); h.attachMedia(vid);
+  if (wantPlay) { h.startLoad(at || -1); start(); }
+}
+vid.addEventListener('playing', () => { $('vWait').hidden = true; $('vPlay').hidden = true; vid.controls = true; });
+vid.addEventListener('waiting', () => { if (vnow && !vid.ended && $('vErr').hidden) $('vWait').hidden = false; });
+vid.addEventListener('pause', () => { $('vWait').hidden = true; });
+vid.addEventListener('error', () => { if (vnow && apple && vid.error) vidFail(vid.error); });
+/* กดเมนูล่างของแอปออกไปหน้าอื่นตอนคลิปเล่นอยู่ หน้านี้ถูกซ่อนแต่ยังไม่ปิด → หยุดเสียง */
+const gone = () => { try { return !!window.frameElement && !window.frameElement.getClientRects().length; } catch (e) { return false; } };
+let vs = 0; vid.addEventListener('timeupdate', () => {
+  if (gone()) { vid.pause(); return; }
+  if (!vnow || vid.seeking || Math.abs(vid.currentTime - vs) < 3) return; vs = vid.currentTime; mem.v[vnow] = Math.floor(vs); save(); });
+vid.addEventListener('ended', () => { if (vnow) { mem.v[vnow] = 0; save(); } });
+addEventListener('pagehide', () => vid.pause());
 
 /* ---------- ตัวอ่าน PDF ---------- */
 let lib = null, doc = null, io = null, run = 0, cur = 0;
@@ -192,7 +334,7 @@ async function openCh(n) {
   $('load').hidden = false; $('loadB').hidden = false; $('retry').hidden = true; bar.style.transform = 'scaleX(0)';
   $('loadT').textContent = `กำลังเปิดบทที่ ${n}`;
   try {
-    const [pdf, data] = await Promise.all([getLib(), download(`./ebook/dotcom/ch${two(n)}.pdf?v=${V}`, x => { if (me === run) bar.style.transform = `scaleX(${x})`; })]);
+    const [pdf, data] = await Promise.all([getLib(), download(`./ebook/dotcom/v2/ch${two(n)}.pdf?v=${V}`, x => { if (me === run) bar.style.transform = `scaleX(${x})`; })]);
     if (me !== run) return;
     const d = await pdf.getDocument({ data, isEvalSupported: false }).promise;
     if (me !== run) { d.destroy(); return; }
