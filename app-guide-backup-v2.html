@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>คู่มือการใช้งาน · JP Trust Learning</title>
+<!-- A444 · A445 (แบ่งพาร์ท) · 26 ธ.ค. 2026 · คู่มือการใช้งานแอป: สารบัญคลิปแนะนำแอป (รูปหนังสือบนการ์ด MY POINTS หน้า Home) · จัดเป็นพาร์ท กดกาง/พับได้
+     รายชื่อบททั้งหมดอยู่ที่ jptrustdocs app/app-guide-20261226/plan.txt แก้ที่นั่นแล้วสั่ง build.py ห้ามแก้ก้อน PARTS ในหน้านี้ด้วยมือ
+     คลิป: ebook/app-guide/video/<ชื่อถาวร>/v.m3u8 + s*.ts + poster.webp · ภาพปก ebook/app-guide/art-<ชื่อถาวร>.webp (บทที่ยังไม่มีคลิปหน้านี้ทำให้เทาเอง)
+     ฉบับอ่านยังไม่มี ปุ่ม "อ่านหนังสือ" จึงบอกว่ากำลังทำ · หน้าคู่มือเดิม user-guide.html ยังอยู่ มีลิงก์ท้ายสารบัญ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- JP Trust hard auth-gate (redirect to login if no session) -->
+<script src="./jp-gate.js?v=1795000000"></script>
+<style>
+  :root{
+    --bg:linear-gradient(160deg,#1a0a0e 0%,#2d1018 28%,#3a1520 48%,#2d1018 70%,#1a0a0e 100%);
+    --cream:#FFFDF8;--cream2:#F3EBDC;--gold:#E8C766;--gold-line:#B8892A;--gold-ic:#A87D1E;--gold-h:#EBC872;
+    --ink:#1E0C11;--ink2:#6E4C55;--light:#F3EDE3;--light2:#B9AAA3;
+    --f:'IBM Plex Sans Thai','Anuphan','Sarabun',sans-serif;--f-lbl:'Cinzel',serif;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0;padding:0}
+  body{background:#1a0a0e;color:var(--light);font-family:var(--f);font-weight:400;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 0%,rgba(232,199,102,.10) 0%,transparent 45%),var(--bg)}
+  button{font-family:inherit;color:inherit;cursor:pointer}
+  button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  [hidden]{display:none!important}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+  .label{font-family:var(--f-lbl);font-size:.72rem;letter-spacing:3px;color:var(--gold-h);font-weight:500}
+
+  /* ---------- หัวหน้า ---------- */
+  .hero{position:relative;margin:16px 0 26px;border-radius:26px;padding:22px 20px 20px;overflow:hidden;
+    background:radial-gradient(120% 140% at 100% 0%,rgba(232,199,102,.16) 0%,transparent 50%),linear-gradient(135deg,#4a1320 0%,#2d1018 55%,#1f0b10 100%);
+    border:1px solid rgba(232,199,102,.35);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .hero-row{display:flex;align-items:center;gap:10px}
+  .hero-text{flex:1}
+  .hero h1{font-weight:300;font-size:1.8rem;line-height:1.3;margin:6px 0 8px;color:#fff}
+  .hero h1 span{display:block;color:var(--gold);font-weight:400}
+  .hero p{margin:0;font-size:.93rem;color:var(--light2);font-weight:300;text-wrap:pretty}
+  .hero-owl{width:100px;flex-shrink:0}
+  .hero-owl svg{width:100%;height:auto;display:block}
+  .resume{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:18px;padding:12px 16px;min-height:48px;border-radius:14px;border:1px solid rgba(232,199,102,.5);background:rgba(232,199,102,.1);text-align:left;font-size:.93rem;color:#fff}
+  .resume:active{background:rgba(232,199,102,.2)}
+  .resume svg{width:18px;height:18px;flex-shrink:0;color:var(--gold)}
+
+  /* ---------- สารบัญ ---------- */
+  .sec-head{margin:0 2px 16px}
+  .sec-head h2{font-weight:300;font-size:1.55rem;line-height:1.3;margin:4px 0 0;color:#fff}
+  .sec-head h2::after{content:'';display:block;width:46px;height:2px;background:linear-gradient(90deg,#B8892A,#E8C766,#B8892A);margin-top:10px}
+  .toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .toc li{display:flex}
+  /* กรอบมุมมนเส้นทองสองชั้น */
+  .ch{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;padding:12px 12px 16px;border:1.5px solid #D2A945;border-radius:22px;background:var(--cream);color:var(--ink);text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.32);transition:transform .18s}
+  .ch::after{content:'';position:absolute;inset:4px;border:1px solid rgba(184,137,42,.45);border-radius:17px;pointer-events:none}
+  .ch:active{transform:scale(.98)}
+  .art{display:block;width:100%;height:auto;aspect-ratio:568/400;border-radius:12px;object-fit:cover;background:#F5B77E}
+  .no{align-self:center;position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;margin-top:-22px;border-radius:13px;background:linear-gradient(145deg,#4a1320,#1f0b10);border:1.5px solid #E8C766;box-shadow:0 0 0 3px var(--cream);font-family:var(--f-lbl);font-weight:500;font-size:1.15rem;line-height:1;color:var(--gold)}
+  .t span{display:block}
+  .t{display:block;margin-top:9px;font-weight:500;font-size:.98rem;line-height:1.42;color:var(--ink)}
+  .m{display:block;margin-top:auto;padding-top:6px;font-weight:300;font-size:.82rem;line-height:1.4;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .m.on{font-weight:500;color:#8C6100}
+  .bd{display:flex;flex-direction:column;flex:1}
+  /* บทที่ยังไม่มีคลิป: ภาพเทา กดแล้วไม่ไปไหน */
+  .ch.off{border-color:#A79C93;background:#E3DCD3;box-shadow:none;cursor:default}
+  .ch.off::after{border-color:rgba(90,78,70,.28)}
+  .ch.off:active{transform:none}
+  .ch.off .art{filter:grayscale(1) contrast(.82) brightness(1.08);opacity:.62}
+  .ch.off .no{background:#8D837C;border-color:#C9C0B7;box-shadow:0 0 0 3px #E3DCD3;color:#fff}
+  .ch.off .t{color:#4E4540}.ch.off .m{color:#5F554F}.ch .m i{display:block;white-space:normal}
+  .no svg{width:20px;height:20px}
+  .ch.off .no{width:34px;height:34px;margin-top:-15px;border-radius:11px}.ch.off .no svg{width:17px;height:17px}
+  .m .ov{font-weight:500;color:#7A5200}
+  .ch.off .m .ov{color:#4E4540}
+  /* พาร์ท กดกาง/พับ */
+  .part{margin-top:12px;border:1px solid rgba(232,199,102,.38);border-radius:22px;background:rgba(255,255,255,.055)}
+  .part h3,.grp h4{margin:0;font-weight:400}
+  .fold{display:flex;align-items:center;gap:13px;width:100%;min-height:88px;padding:11px 14px 11px 11px;border:0;border-radius:21px;background:none;text-align:left;color:#fff}
+  .fold:active{background:rgba(255,255,255,.08)}
+  .fold img{width:94px;height:auto;aspect-ratio:568/400;flex-shrink:0;border-radius:12px;border:1px solid rgba(232,199,102,.55);object-fit:cover;background:#F5B77E}
+  .fold.none img{filter:grayscale(1) brightness(.9);opacity:.7;border-color:rgba(255,255,255,.3)}
+  .fold>span{flex:1}.fold b{display:block;font-weight:500;font-size:1.06rem;line-height:1.38}
+  .fold small{display:block;margin-top:1px;font-size:.85rem;font-weight:300;line-height:1.42;color:#D5C8C0}
+  .fold small.n{margin-top:3px;font-weight:400;color:var(--gold)}.fold.none small.n{color:#C4B8B0}
+  .fold>svg{width:22px;height:22px;flex-shrink:0;color:var(--gold);transition:transform .16s}
+  .fold[aria-expanded=true]>svg{transform:rotate(180deg)}
+  .in{padding:4px 9px 12px}
+  /* กลุ่มกลยุทธ์ในแล็บ */
+  .grp{margin-top:9px;border:1px solid rgba(255,255,255,.17);border-radius:18px;background:rgba(20,5,9,.34)}
+  .grp .fold{min-height:72px;padding:9px 12px 9px 9px;gap:11px;border-radius:17px}
+  .grp .fold img{width:72px;border-radius:10px}.grp .fold b{font-size:.99rem}.grp .fold small{font-size:.82rem}
+  .grp .in{padding:3px 6px 8px}.grp .toc{gap:9px}.grp .ch{padding:10px 8px 13px}.grp .t{font-size:.94rem}.part .toc .t{font-size:.94rem}
+  .part>.in:has(>.grp){padding:4px 7px 10px}
+  .tab{margin:20px 4px 0;font-size:.92rem;font-weight:500;color:var(--gold-h)}
+  .in>.tab:first-child{margin-top:6px}
+  .ptabs{display:flex;gap:8px;margin:0 -16px 14px;padding:2px 16px 8px;overflow-x:auto;scrollbar-width:none}
+  .ptabs button{flex-shrink:0;min-height:44px;padding:6px 16px;border:1px solid rgba(232,199,102,.4);border-radius:22px;background:rgba(255,255,255,.05);color:var(--light);font-size:.93rem}
+  .ptabs button[aria-pressed=true]{background:linear-gradient(135deg,#E8C766,#B8892A);border-color:#E8C766;color:#1a0a0e;font-weight:500}
+  .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:11px 20px;border:1px solid rgba(232,199,102,.6);border-radius:24px;background:#2a0f17;color:#fff;font-size:.93rem;line-height:1.45;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5);animation:up .18s}
+  .foot{margin:24px 0 0;text-align:center;font-size:.76rem;font-weight:300;line-height:1.6;color:rgba(255,255,255,.62);text-wrap:balance}
+
+  /* ---------- หน้าอ่าน ---------- */
+  .rbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;background:#2a0f17;border-bottom:1px solid rgba(232,199,102,.35);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .rbar button{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 4px;border:0;background:none;font-size:.93rem;color:var(--gold)}
+  .rbar button svg{width:20px;height:20px}
+  .rt{flex:1;text-align:center;font-size:.93rem;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rn{min-width:76px;padding-right:6px;text-align:right;font-size:.87rem;color:var(--light2);font-variant-numeric:tabular-nums}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:14px;font-size:1rem;font-weight:500;line-height:1.35}
+  .btn.pri{border:0;background:linear-gradient(135deg,#E8C766,#B8892A);color:#1a0a0e}
+  .btn.sec{border:1px solid rgba(232,199,102,.5);background:none;color:var(--gold)}
+  .end{max-width:560px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:12px}
+
+  /* ---------- เลือกดูหรืออ่าน ---------- */
+  .pick{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:16px 12px 14px;background:rgba(12,4,6,.72);animation:fd .18s}
+  .sheet{position:relative;width:100%;max-width:460px;max-height:100%;overflow:auto;padding:18px 16px 16px;border:1.5px solid #D2A945;border-radius:26px;background:var(--cream);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:up .22s cubic-bezier(.2,.8,.3,1)}
+  .phead{display:flex;align-items:center;gap:14px;padding-right:38px;margin-bottom:16px}
+  .phead img{width:112px;height:auto;aspect-ratio:568/400;flex-shrink:0;border-radius:12px;border:1px solid rgba(184,137,42,.55);background:#F5B77E}
+  .phead h2{margin:2px 0 0;font-size:1.08rem;font-weight:500;line-height:1.4}
+  .phead h2 span{display:block}
+  .pno{font-size:.87rem;font-weight:500;color:#8C6100}
+  .x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink2)}
+  .x svg{width:22px;height:22px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border:1.5px solid #D2A945;border-radius:18px;background:#fff;text-align:left;color:var(--ink)}
+  .opt+.opt{margin-top:10px}
+  .opt svg{width:30px;height:30px;flex-shrink:0;color:var(--gold-ic)}
+  .opt b{display:block;font-size:1.08rem;font-weight:600;line-height:1.35}
+  .opt small{display:block;font-size:.84rem;font-weight:400;line-height:1.4;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .opt.pri{border-color:#E8C766;background:linear-gradient(145deg,#4a1320,#1f0b10);color:#fff}
+  .opt.pri svg{color:var(--gold)}.opt.pri small{color:#D9C8BE}
+  .opt:active{transform:scale(.985)}
+  /* ปุ่มอ่านหนังสือที่รอเนื้อหา */
+  .opt.wait{border:1.5px dashed rgba(184,137,42,.75);background:#FAF5E9}
+  .opt.wait b,.opt.wait svg{color:var(--ink2)}
+  .tag{margin-left:auto;flex-shrink:0;padding:3px 10px;border-radius:20px;background:#EFE3C6;font-size:.78rem;font-weight:500;color:#6E4C0A;white-space:nowrap}
+  .say{margin:12px 2px 0;font-size:.9rem;line-height:1.5;text-align:center;color:var(--ink)}
+  .btn.wait{border:1px dashed rgba(232,199,102,.5);background:none;color:var(--light2);gap:10px;font-weight:400}
+  .btn.wait .tag{margin:0;background:rgba(232,199,102,.16);color:var(--gold)}
+  .end .say{margin:0;color:var(--light)}
+  .m i{font-style:normal;white-space:nowrap}
+  /* คู่มือที่มีอยู่เดิม */
+  .more{display:grid;gap:10px;margin-top:30px}
+  .more h2{margin:0 2px 4px;font-weight:300;font-size:1.15rem;color:#fff}
+  .more a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border:1px solid rgba(232,199,102,.35);border-radius:18px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
+  .more a:active{background:rgba(255,255,255,.12)}
+  .more a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .more svg{width:22px;height:22px;flex-shrink:0;color:var(--gold)}
+  .more span{flex:1}.more b{display:block;font-weight:500;font-size:.98rem;line-height:1.4}
+  .more small{display:block;font-size:.82rem;font-weight:300;line-height:1.45;color:var(--light2)}
+  @keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(24px);opacity:0}}
+
+  /* ---------- หน้าวิดีโอ ---------- */
+  .vwrap{padding:10px 12px 0}
+  .vh{margin:0 0 10px;text-align:center;font-size:.95rem;font-weight:400;line-height:1.4;color:#fff}
+  .vbox{position:relative;width:min(100%,calc((100vh - 124px)*9/16),460px);min-width:min(100%,248px);margin:0 auto;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1.5px solid rgba(232,199,102,.65);background:#120609;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+  @supports (height:100svh){.vbox{width:min(100%,calc((100svh - 124px)*9/16),460px)}}
+  .vbox video{display:block;width:100%;height:100%;object-fit:contain;background:#120609}
+  .vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;background:linear-gradient(180deg,rgba(18,6,9,.08),rgba(18,6,9,.34));color:#fff}
+  .vplay i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#F0D27C,#B8892A);color:#1a0a0e;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px rgba(255,253,248,.28)}
+  .vplay i svg{width:42px;height:42px}
+  .vplay span{padding:4px 14px;border-radius:20px;background:rgba(18,6,9,.78);font-size:.87rem;font-variant-numeric:tabular-nums}
+  .vplay:focus-visible{outline-offset:-6px}
+  .vwait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:22px;background:rgba(18,6,9,.8);font-size:.87rem;white-space:nowrap;pointer-events:none}
+  .vwait i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(232,199,102,.35);border-top-color:var(--gold);animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .verr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(18,6,9,.88);text-align:center;font-size:.95rem}
+  .vwrap .end{padding-top:18px}
+  @media (min-width:600px){.toc{gap:18px}.t{font-size:1.08rem}.ch{padding:14px 14px 20px}}
+  @media (max-width:340px){.part .toc .t{font-size:.84rem}.fold img{width:74px}.grp .fold img{width:60px}.fold{gap:10px}.hero-owl{width:78px}.hero h1{font-size:1.55rem}.t{font-size:.85rem}.phead img{width:84px}.phead h2{font-size:.95rem}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="toc" class="wrap">
+  <section class="hero">
+    <div class="hero-row">
+      <div class="hero-text">
+        <div class="label">USER GUIDE</div>
+        <h1>คู่มือ<span>การใช้งาน</span></h1>
+        <p>คลิปสั้น พาดูแอป JP Trust ทีละเรื่อง ว่าทำอะไรได้ และแตะเข้าไปตรงไหน</p>
+      </div>
+      <div class="hero-owl" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="377 1237 358 289"><path d="M522.5 1503L521.9 1505.4L520.2 1507.6L517.4 1509.4L513.8 1510.9L509.5 1511.8L505 1512.1L500.5 1511.8L496.3 1510.9L492.6 1509.4L489.8 1507.6L488.1 1505.4L487.5 1503L488.1 1500.6L489.8 1498.5L492.6 1496.6L496.3 1495.1L500.5 1494.2L505 1493.9L509.5 1494.2L513.8 1495.1L517.4 1496.6L520.2 1498.5L521.9 1500.6Z" fill="#B8892A" stroke="#E8C766" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M592.5 1503L591.9 1505.4L590.2 1507.6L587.4 1509.4L583.8 1510.9L579.5 1511.8L575 1512.1L570.5 1511.8L566.3 1510.9L562.6 1509.4L559.8 1507.6L558.1 1505.4L557.5 1503L558.1 1500.6L559.8 1498.5L562.6 1496.6L566.3 1495.1L570.5 1494.2L575 1493.9L579.5 1494.2L583.8 1495.1L587.4 1496.6L590.2 1498.5L591.9 1500.6Z" fill="#B8892A" stroke="#E8C766" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M677 1381.7L676.2 1376.4L675.3 1371.3L674.2 1366.4L672.8 1361.7L671.3 1357.1L669.6 1352.7L667.7 1348.4L665.5 1344.2L663.3 1340.1L660.8 1336.2L658.2 1332.4L655.5 1328.7L652.7 1325.1L649.8 1321.5L647.2 1317.4L645.1 1312.6L643.3 1307.1L642 1300.8L640.9 1294L640 1286.9L639.3 1279.6L638.6 1272.2L637.6 1265.3L635.9 1259.7L632.7 1256.7L628 1256.4L622.3 1257.8L616.2 1259.9L609.9 1262.1L603.6 1264.4L597.3 1266.4L591.5 1267.7L586.2 1267.9L581.5 1267.2L577 1266.1L572.5 1265.1L567.8 1264.4L563.1 1264L558.3 1263.8L553.4 1263.8L548.4 1264.1L543.1 1264.5L537.8 1265L532.6 1265.6L527.6 1266.3L522.9 1267L518.3 1267.7L513.8 1268.4L509.3 1269.1L504.9 1269.8L500.3 1270.4L495.4 1270.3L489.8 1269.1L483.5 1266.7L476.7 1263.5L469.6 1260L462.6 1256.6L455.6 1253.4L449 1251.1L443.5 1250.7L439.5 1253.2L437.2 1258.5L435.8 1265.4L434.8 1273L434 1280.7L433.3 1288.4L432.6 1295.8L431.8 1302.9L430.8 1309.3L429.5 1314.9L427.9 1319.7L426.2 1324L424.4 1328.2L422.7 1332.4L421.1 1336.6L419.5 1340.8L418 1345L416.6 1349.2L415.2 1353.5L413.9 1357.9L412.6 1362.4L411.5 1366.9L410.5 1371.6L409.6 1376.6L408.9 1381.7L408.4 1386.8L408.1 1391.7L408 1396.4L408.1 1400.9L408.5 1405.3L409.1 1409.6L409.8 1413.8L410.8 1417.8L411.9 1421.8L413.1 1425.7L414.5 1429.6L416 1433.3L417.6 1437.1L419.3 1440.7L421.2 1444.4L423.2 1448L425.3 1451.5L427.5 1455.1L430 1458.6L432.6 1462L435.4 1465.3L438.3 1468.6L441.5 1471.7L444.9 1474.8L448.6 1477.7L452.4 1480.5L456.5 1483L460.7 1485.5L465.1 1487.7L469.8 1489.8L474.5 1491.7L479.5 1493.5L484.6 1495.1L489.8 1496.5L495.2 1497.8L500.6 1499L506.2 1500L512 1500.9L517.9 1501.6L524 1502.2L530.4 1502.7L537 1503L543.8 1503.1L550.5 1503L556.9 1502.8L563 1502.3L568.9 1501.6L574.7 1500.6L580.3 1499.5L585.7 1498L590.9 1496.4L596 1494.6L600.9 1492.5L605.6 1490.3L610.1 1488L614.4 1485.5L618.5 1482.9L622.5 1480.2L626.3 1477.5L629.9 1474.7L633.5 1471.8L636.9 1469L640.1 1466.1L643.3 1463.2L646.4 1460.3L649.4 1457.3L652.3 1454.3L655.2 1451.2L657.9 1448.1L660.5 1444.9L662.9 1441.5L665.2 1438.1L667.4 1434.5L669.4 1430.9L671.2 1427.1L672.8 1423.1L674.2 1419.1L675.4 1414.9L676.3 1410.6L677 1406.2L677.5 1401.7L677.8 1397L677.8 1392.1L677.5 1387Z" fill="#2a0f16" stroke="#E8C766" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M498.7 1505.8L498.7 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M511.3 1505.8L511.3 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M568.7 1505.8L568.7 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M581.3 1505.8L581.3 1511.4" fill="none" stroke="#E8C766" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M520.1 1432.1L519.6 1434L517.2 1435.5L514.2 1436.4L512.5 1436.7L509.9 1436.4L506.7 1435.5L505.5 1434L503.6 1432.1" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M548.8 1432.1L546.6 1434L545 1435.5L542.7 1436.4L540 1436.7L537 1436.4L534.5 1435.5L532.5 1434L532.1 1432.1" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M577.1 1432.1L574.6 1434L572.8 1435.5L570.6 1436.4L568.1 1436.7L565.1 1436.4L562.4 1435.5L561.2 1434L559.8 1432.1" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M534.9 1459.2L533.2 1461L530.9 1462.5L529.1 1463.4L525.6 1463.8L523.9 1463.4L520.4 1462.5L519.2 1461L517.1 1459.2" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M562.6 1459.2L561.2 1461L558.6 1462.5L557.2 1463.4L553.7 1463.8L551.1 1463.4L549.4 1462.5L546.9 1461L545.6 1459.2" fill="none" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M527.9 1345.2L527.4 1351.1L525.9 1356.8L523.4 1362.1L520 1366.9L515.9 1371L511.1 1374.4L505.7 1376.9L500.1 1378.4L494.2 1378.9L488.3 1378.4L482.7 1376.9L477.3 1374.4L472.5 1371L468.4 1366.9L465 1362.1L462.5 1356.8L461 1351.1L460.5 1345.2L461 1339.4L462.5 1333.7L465 1328.4L468.4 1323.6L472.5 1319.4L477.3 1316L482.7 1313.6L488.3 1312L494.2 1311.5L500.1 1312L505.7 1313.6L511.1 1316L515.9 1319.4L520 1323.6L523.4 1328.4L525.9 1333.7L527.4 1339.4Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="498.4" cy="1338" rx="6.3" ry="6.3" fill="#E8C766" stroke="none" stroke-width="0"/><path d="M620.3 1345.2L619.8 1351.1L618.3 1356.8L615.8 1362.1L612.4 1366.9L608.3 1371L603.5 1374.4L598.1 1376.9L592.5 1378.4L586.6 1378.9L580.7 1378.4L575.1 1376.9L569.7 1374.4L564.9 1371L560.8 1366.9L557.4 1362.1L554.9 1356.8L553.4 1351.1L552.9 1345.2L553.4 1339.4L554.9 1333.7L557.4 1328.4L560.8 1323.6L564.9 1319.4L569.7 1316L575.1 1313.6L580.7 1312L586.6 1311.5L592.5 1312L598.1 1313.6L603.5 1316L608.3 1319.4L612.4 1323.6L615.8 1328.4L618.3 1333.7L619.8 1339.4Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="590.8" cy="1338" rx="6.3" ry="6.3" fill="#E8C766" stroke="none" stroke-width="0"/><path d="M531.3 1373.1L531.9 1377.2L533.4 1380.8L535.9 1383.4L538.8 1384.9L542 1384.9L545 1383.4L547.4 1380.8L549 1377.2L549.5 1373.1" fill="#B8892A" stroke="#E8C766" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M527.1 1361.2L553.7 1361.2L540.4 1377.3Z" fill="#B8892A" stroke="#E8C766" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M676 1427.8L684.9 1477.4" fill="none" stroke="#E8C766" stroke-width="12.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M721.3 1477.4L720.6 1484.5L718.5 1491.4L715.2 1497.7L710.7 1503.2L705.1 1507.7L698.8 1511.1L692 1513.1L684.9 1513.8L677.8 1513.1L671 1511.1L664.7 1507.7L659.2 1503.2L654.6 1497.7L651.3 1491.4L649.2 1484.5L648.5 1477.4L649.2 1470.3L651.3 1463.5L654.6 1457.2L659.2 1451.7L664.7 1447.2L671 1443.8L677.8 1441.7L684.9 1441L692 1441.7L698.8 1443.8L705.1 1447.2L710.7 1451.7L715.2 1457.2L718.5 1463.5L720.6 1470.3Z" fill="#3a1520" stroke="#E8C766" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M663.4 1470.5L665.1 1466.7L667.4 1463.2L670.3 1460.3L673.6 1457.9L677.4 1456.2L681.4 1455.2" fill="none" stroke="#2a0f16" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M416.3 1358.1L412.4 1358.4L408.4 1360.6L404.5 1364.6L400.6 1370.1L397.2 1377L394.3 1385L392.3 1393.6L391.3 1402.7L391.5 1411.7L392.6 1420.3L394.5 1428L396.8 1434.5L399.2 1439.5L401.5 1442.7L403.6 1444L405.9 1443.4L408.6 1441L411.9 1436.9L415.6 1431.3L419.6 1424.5L423.5 1416.8L426.9 1408.3L429.4 1399.5L430.6 1390.7L430.5 1382.3L429.1 1374.7L426.7 1368.1L423.6 1363L420.1 1359.7Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M664.6 1358.1L668.5 1358.3L672.5 1360.5L676.5 1364.3L680.4 1369.8L683.9 1376.6L686.9 1384.5L689.2 1393.1L690.4 1402.1L690.5 1411.1L689.5 1419.7L687.8 1427.5L685.7 1434.1L683.3 1439.1L681 1442.3L678.8 1443.7L676.5 1443.1L673.8 1440.8L670.5 1436.8L666.7 1431.3L662.6 1424.6L658.6 1416.9L655 1408.5L652.3 1399.7L650.9 1391L650.7 1382.6L651.9 1374.9L654.2 1368.4L657.2 1363.2L660.8 1359.7Z" fill="#2a0f16" stroke="#E8C766" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </section>
+  <div class="sec-head"><div class="label">CONTENTS</div><h2>สารบัญ</h2></div>
+  <div id="list"></div>
+  <nav class="more" aria-label="คู่มือที่มีอยู่เดิม">
+    <h2>คู่มือที่มีอยู่เดิม</h2>
+    <a href="./toolkit-guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5H9a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2.5zM21.5 5H15a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7.5z"/></svg><span><b>คู่มือ Tool&amp;Kit</b><small>แบบอ่าน อธิบายคอนโซลรวมเครื่องมือทีละส่วน</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a href="./user-guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span><b>หน้าคู่มือเดิม</b><small>บริการของเรา และหัวข้อคู่มือที่จะทำต่อ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </nav>
+  <p class="foot">จัดทำเพื่อการศึกษา ไม่ใช่คำแนะนำในการลงทุน ผลในอดีตไม่ใช่การรับประกันผลในอนาคต หน้าจอและตัวเลขในคลิปเป็นข้อมูลเดือนธันวาคม 2026</p>
+</main>
+
+<div id="watch" hidden>
+  <header class="rbar">
+    <button type="button" id="vBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>สารบัญ</button>
+    <div class="rt" id="vt"></div><div class="rn"></div>
+  </header>
+  <div class="vwrap">
+    <h2 class="vh" id="vh"></h2>
+    <div class="vbox">
+      <video id="vid" playsinline webkit-playsinline preload="metadata" controlslist="nodownload"></video>
+      <button type="button" class="vplay" id="vPlay" aria-label="เล่นวิดีโอ"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg></i><span id="vAt"></span></button>
+      <div class="vwait" id="vWait" role="status" hidden><i></i>กำลังโหลดวิดีโอ</div>
+      <div class="verr" id="vErr" role="alert" hidden><span>เปิดวิดีโอไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง</span><button class="btn sec" id="vRetry" type="button">ลองอีกครั้ง</button></div>
+    </div>
+    <div class="end"><p class="say" id="vMore" hidden></p><button class="btn pri" id="vNext" type="button"></button><button class="btn wait" id="vRead" type="button" aria-disabled="true">อ่านหนังสือบทนี้<span class="tag">กำลังทำ</span></button><p class="say" id="vSay" role="status" hidden></p><button class="btn sec" id="vToc" type="button">กลับไปสารบัญ</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="pick" id="pick" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pickT">
+    <button type="button" class="x" id="pickX" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="phead"><img id="pickArt" alt="" width="568" height="400"><div><div class="pno" id="pickNo"></div><h2 id="pickT"></h2></div></div>
+    <button type="button" class="opt pri" id="goV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M10 8.8v6.4l5.2-3.2z" fill="currentColor"/></svg><span><b>ดูวิดีโอ</b><small id="goVS"></small></span></button>
+    <button type="button" class="opt wait" id="goR" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5H9a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2.5zM21.5 5H15a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7.5z"/></svg><span><b>อ่านหนังสือ</b><small>ยังไม่เปิดให้อ่าน</small></span><span class="tag">กำลังทำ</span></button>
+    <p class="say" id="pSay" role="status" hidden></p>
+  </div>
+</div>
+
+<script type="module">
+const V = '1798223369';   /* เปลี่ยนเลขนี้ทุกครั้งที่เปลี่ยนภาพหรือวิดีโอ */
+const LOOK = 'fold';   /* 'fold' = พาร์ทกดกาง/พับ · 'tabs' = แท็บเลื่อนด้านบน */
+/*PARTS*/const PARTS = [
+  {"k":"start","t":"เริ่มต้นใช้แอป","d":"เข้าแอป หน้าแรก แต้มสะสม","g":[{"k":"","t":"","d":"","c":[{"k":"tour","t":"รู้จักแอป JP Trust|มีอะไรให้ใช้บ้าง?","s":57,"a":"ทั้งแอป","o":1},{"k":"login","t":"เข้าแอปครั้งแรก|ตั้ง PIN และลืม PIN","s":0,"a":"หน้าเข้าสู่ระบบ","o":0},{"k":"install","t":"เพิ่มแอปไว้|บนหน้าจอมือถือ","s":0,"a":"แถบติดตั้งหน้า Home","o":0},{"k":"home","t":"หน้าแรกมีอะไร|เปลี่ยนเมนูลัดได้","s":0,"a":"เมนู Home","o":0},{"k":"points","t":"แต้มสะสม|เก็บยังไง แลกอะไร?","s":0,"a":"การ์ด MY POINTS","o":0},{"k":"account","t":"ต่ออายุสมาชิก|แจ้งเตือน ตั้งค่า","s":0,"a":"ปุ่มกระดิ่งและเฟือง","o":0}]}]},
+  {"k":"roadmap","t":"Roadmap 90 วัน","d":"บทเรียนวันละนิด ฝึกวินัยลงทุน","g":[{"k":"","t":"","d":"","c":[{"k":"rm-start","t":"Roadmap 90 วัน|เริ่มวันแรกยังไง?","s":0,"a":"เมนู Roadmap","o":1},{"k":"rm-jpt","t":"จด วางแผน ลงมือ|J P T และ JP Day","s":0,"a":"เมนู Roadmap","o":0},{"k":"rm-late","t":"พลาดไปหลายวัน|กลับมาทำต่อยังไง?","s":0,"a":"เมนู Roadmap","o":0}]}]},
+  {"k":"news","t":"ข่าวหุ้น","d":"ข่าววันนี้ ข่าวดีข่าวร้าย ค้นข่าว","g":[{"k":"","t":"","d":"","c":[{"k":"news","t":"ข่าวหุ้นวันนี้|ดีหรือร้าย?","s":65,"a":"เมนู News","o":1},{"k":"news-find","t":"ค้นข่าวหุ้นที่สนใจ|เลือกช่วงวันได้","s":0,"a":"เมนู News","o":0},{"k":"news-insight","t":"Insight วันนี้|หุ้นตัวไหนขยับแรง?","s":0,"a":"เมนู News","o":0}]}]},
+  {"k":"us","t":"ดูหุ้นอเมริกา","d":"Scanner และกลุ่มหุ้นที่แรง","g":[{"k":"","t":"","d":"","c":[{"k":"scan","t":"S&P 500 Scanner|วันนี้ตลาดเป็นยังไง?","s":0,"a":"เมนู More","o":1},{"k":"scan-find","t":"Scanner เจาะลึก|หาหุ้นที่อยากดู","s":0,"a":"เมนู More","o":0},{"k":"sector-rot","t":"เงินหมุนไปกลุ่มไหน?|Sector & Theme","s":0,"a":"เมนู More","o":0},{"k":"theme-rot","t":"เจาะธีมหุ้น|ดูทีละกลุ่มยังไง?","s":0,"a":"เมนู More","o":0},{"k":"weekly","t":"Weekly Momentum|หุ้นแรงรายสัปดาห์","s":0,"a":"เมนู More","o":0},{"k":"kit-flow","t":"ตลาดกล้าหรือกลัว?|Risk-on Risk-off","s":0,"a":"Tool&Kit ในเมนู More","o":0},{"k":"kit-us","t":"ค้นหุ้น Heatmap|และปฏิทินข่าว","s":0,"a":"Tool&Kit ในเมนู More","o":0}]}]},
+  {"k":"gold","t":"ทองคำ และ Tool&Kit","d":"ทองวันนี้ แนวรับแนวต้าน","g":[{"k":"","t":"","d":"","c":[{"k":"gold-dash","t":"Gold Dashboard|ทองวันนี้เป็นยังไง?","s":0,"a":"เมนู More","o":1},{"k":"gold-zone","t":"แนวรับแนวต้านทอง|ในหน้า Dashboard","s":0,"a":"เมนู More","o":0},{"k":"kit","t":"Tool&Kit 10 หน้า|เลือกใช้อันไหนดี?","s":0,"a":"เมนู More","o":0},{"k":"kit-zone","t":"ทองไหลไปไหน?|และโซนทองวันนี้","s":0,"a":"Tool&Kit ในเมนู More","o":0}]}]},
+  {"k":"lab","t":"แล็บ ทดลองกลยุทธ์","d":"ลองย้อนหลัง ไม่ใช้เงินจริง","g":[{"k":"lab0","t":"เริ่มที่นี่","d":"ใช้ได้กับทุกกลยุทธ์ในแล็บ","c":[{"k":"lab","t":"แล็บทดลอง|ซื้อทองแบบไหนดี?","s":56,"a":"เมนู Lab","o":1},{"k":"lab-read","t":"อ่านผลทดสอบ|ดูตัวเลขไหนก่อน?","s":0,"a":"ทุกกลยุทธ์ใน Lab","o":0},{"k":"lab-dd","t":"ร่วงหนักสุดเท่าไร?|Max Drawdown","s":0,"a":"ทุกกลยุทธ์ใน Lab","o":0},{"k":"lab-set","t":"ปรับค่าเอง|แล้วกดทดสอบใหม่","s":0,"a":"ปุ่มตั้งค่าใน Lab","o":0},{"k":"lab-cmp","t":"บันทึกผลไว้|แล้วเทียบกลยุทธ์","s":0,"a":"Lab ส่วน Library","o":0},{"k":"lab-trust","t":"ผลย้อนหลัง|เชื่อได้แค่ไหน?","s":0,"a":"ทุกกลยุทธ์ใน Lab","o":0}]},{"k":"mom","t":"โมเมนตัม เข้าใจก่อนเลือก","d":"ใช้กับ 3 กลยุทธ์ด้านล่าง","c":[{"k":"mom-six","t":"ลงทีเดียว|หรือแบ่งซื้อ 6 ไม้?","s":0,"a":"Lab แท็บ Momentum","o":0},{"k":"mom-bear","t":"ยืดตอนหมี|ช่วยอะไร?","s":0,"a":"Lab แท็บ Momentum","o":0},{"k":"mom-1996","t":"ย้อนไปถึงปี 1996|ผ่านวิกฤตมาแล้ว","s":0,"a":"Lab แท็บ Momentum","o":0}]},{"k":"bull","t":"กระทิงแถวหน้า","d":"คัดหุ้นที่แรงที่สุดในตลาด","c":[{"k":"bull","t":"กระทิงแถวหน้า|หุ้นแรงจะแรงต่อไหม?","s":64,"a":"Lab แท็บ Momentum","o":1},{"k":"bull-size","t":"ถือกี่ตัวดี?|5, 10 หรือ 15","s":0,"a":"Lab แท็บ Momentum","o":0},{"k":"bull-risk","t":"หุ้นแถวหน้ากระจุก|กลุ่มเดียวต้องระวัง","s":0,"a":"Lab แท็บ Momentum","o":0}]},{"k":"sector","t":"ผู้นำอุตสาหกรรมใหญ่","d":"กระจายไปหลายกลุ่มธุรกิจ","c":[{"k":"sector","t":"ผู้นำอุตสาหกรรมใหญ่|กระจายกลุ่มธุรกิจ","s":68,"a":"Lab แท็บ Momentum","o":1},{"k":"sector-pick","t":"เลือกอุตสาหกรรม|และจำนวนหุ้นต่อกลุ่ม","s":0,"a":"Lab แท็บ Momentum","o":0},{"k":"sector-vs","t":"กระจายแล้ว|ร่วงน้อยลงจริงไหม?","s":0,"a":"Lab แท็บ Momentum","o":0}]},{"k":"28","t":"ผู้ชนะ28ทิศ","d":"เลือกธีมหุ้นที่ชอบเองได้","c":[{"k":"28","t":"ผู้ชนะ28ทิศ|เลือกธีมหุ้นเองได้","s":71,"a":"Lab แท็บ Momentum","o":1},{"k":"28-map","t":"28 ธีมมีอะไรบ้าง?|หุ้นตัวไหนอยู่ธีมไหน","s":0,"a":"Lab แท็บ Momentum","o":0},{"k":"28-mix","t":"จับคู่ธีมยังไง|ไม่ให้ร่วงพร้อมกัน","s":0,"a":"Lab แท็บ Momentum","o":0}]},{"k":"goldlab","t":"ทองคำในแล็บ","d":"7 กลยุทธ์ทอง ตั้งแต่ง่ายไปยาก","c":[{"k":"gl-dca","t":"ซื้อครั้งเดียว|หรือออมทองรายเดือน?","s":0,"a":"Lab แท็บ Gold","o":0},{"k":"gl-mom","t":"โมเมนตัม 6 เดือน|ราคาสูงกว่าเดิมไหม?","s":0,"a":"Lab แท็บ Gold","o":0},{"k":"gl-cross","t":"Golden Cross|เส้นตัดกันแปลว่าอะไร?","s":0,"a":"Lab แท็บ Gold","o":0},{"k":"gl-zone","t":"Zone Trading|ซื้อขายทองตามโซน","s":0,"a":"Lab แท็บ Gold","o":0},{"k":"gl-zone-bt","t":"ทดสอบ Zone Trading|ได้ผลจริงไหม?","s":0,"a":"Lab แท็บ Gold","o":0},{"k":"gl-h1","t":"Gold H1 Swing|เทรดทองรายชั่วโมง","s":0,"a":"Lab แท็บ Gold","o":0},{"k":"gl-smc","t":"SMC Patient Hunter|รอจังหวะแบบนักล่า","s":0,"a":"Lab แท็บ Gold","o":0}]},{"k":"wash","t":"Washout Sniper","d":"รอตลาดเทขายหนัก แล้วค่อยซื้อ","c":[{"k":"ws","t":"Washout Sniper|ซุ่มรอตลาดล้าง","s":0,"a":"Lab แท็บ Experiment","o":1},{"k":"ws-rule","t":"ดูสัญญาณยังไง?|ต้องครบ 2 ใน 3","s":0,"a":"Lab แท็บ Experiment","o":0},{"k":"ws-pair","t":"แบบกระจายกลุ่ม|กับแบบหุ้นเทค","s":0,"a":"Lab แท็บ Experiment","o":0}]},{"k":"dip","t":"ซื้อตอนย่อ","d":"Pullback Harvester และ Buy the Dip","c":[{"k":"dip-pull","t":"Pullback Harvester|เก็บตอนย่อสั้นๆ","s":0,"a":"Lab แท็บ Experiment","o":1},{"k":"dip-buy","t":"Buy the Dip Compound|เอากำไรไปซื้อต่อ","s":0,"a":"Lab แท็บ Experiment","o":0},{"k":"dip-sector","t":"Buy the Dip|แบบกระจายกลุ่ม","s":0,"a":"Lab แท็บ Experiment","o":0}]},{"k":"bplus","t":"กระทิง B+ ขายสเตจ 4","d":"ขายหุ้นที่เริ่มเป็นขาลง","c":[{"k":"bp","t":"กระทิง B+ สเตจ 4|ขายตัวที่หมดแรง","s":0,"a":"Lab แท็บ Experiment","o":1},{"k":"bp-one","t":"ไม้เดียว หรือ 6 ไม้?|เลือกเดือนเริ่มเอง","s":0,"a":"Lab แท็บ Experiment","o":0},{"k":"bp-cap","t":"เพดาน 45%|กันหุ้นกลุ่มเดียวล้น","s":0,"a":"Lab แท็บ Experiment","o":0}]},{"k":"ndx","t":"หุ้น Nasdaq ราคาไม่เกิน $50","d":"สำหรับทุนน้อย","c":[{"k":"ndx","t":"Nasdaq-100|หุ้นไม่เกิน $50","s":0,"a":"Lab แท็บ Experiment","o":0}]},{"k":"qid","t":"QID Hedge","d":"กันพอร์ตตอนตลาดลง","c":[{"k":"qid","t":"QID Hedge|ประกันพอร์ตขาลง","s":0,"a":"Lab แท็บ Experiment","o":1},{"k":"qid-size","t":"พอร์ตของเรา|ต้องซื้อ QID เท่าไร?","s":0,"a":"Lab แท็บ Experiment","o":0}]}]},
+  {"k":"plan","t":"พอร์ตและวางแผนเงิน","d":"ตั้งเป้า แบ่งเงิน บันทึกพอร์ต","g":[{"k":"","t":"","d":"","c":[{"k":"plan","t":"วางแผนการเงิน|กี่ปีมีล้านแรก?","s":64,"a":"เมนู More","o":1},{"k":"fin","t":"Financial Plan|สุขภาพเงินของเรา","s":0,"a":"เมนู More","o":0},{"k":"port6","t":"Portfolio Planner|แบ่งเงิน 6 หมวด","s":0,"a":"เมนู More","o":0},{"k":"rec","t":"Portfolio Recorder|เริ่มบันทึกพอร์ต","s":0,"a":"เมนู More","o":0},{"k":"rec-log","t":"บันทึกซื้อขาย|ถ่ายสลิปก็ได้","s":0,"a":"เมนู More","o":0},{"k":"rec-stat","t":"พอร์ตเราชนะ|S&P 500 ไหม?","s":0,"a":"เมนู More","o":0},{"k":"rec-bal","t":"พอร์ตเอียงแล้ว|ปรับกลับยังไง?","s":0,"a":"เมนู More","o":0}]}]},
+  {"k":"series","t":"ซีรีส์ความรู้","d":"ดูคลิปหรืออ่านในแอป","g":[{"k":"","t":"","d":"","c":[{"k":"dotcom","t":"ซีรีส์ดอทคอม|เข้าไปดูตรงไหน?","s":35,"a":"Lab ส่วน Library","o":1},{"k":"series-read","t":"ดูคลิปหรืออ่าน|กลับมาต่อที่เดิม","s":0,"a":"Lab ส่วน Library","o":0}]}]}
+];/*END*/   /* จาก plan.txt: k ชื่อถาวร · t ชื่อบท · s วินาที (0 = ยังไม่มีคลิป) · a อยู่ตรงไหนในแอป · o บทภาพรวม */
+const ALL = PARTS.flatMap((p, i) => p.g.flatMap(g => g.c.map(c => Object.assign(c, { p, g, n: i + 1 }))));
+const CH = ALL.filter(c => c.s), byKey = k => CH.find(c => c.k === k);
+const $ = id => document.getElementById(id), two = n => String(n).padStart(2, '0');
+const KEY = 'jpt_app_guide_v1';
+let mem = { v: {}, d: {} };   /* v = ดูถึงวินาทีที่ · d = ดูจบแล้ว (จำตามชื่อคลิป สลับลำดับบทได้) */
+try { const m = JSON.parse(localStorage.getItem(KEY)); if (m && m.v && m.d) mem = m; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+const lines = t => t.split('|').map(x => `<span>${x}</span>`).join(' ');
+
+/* ---------- สารบัญ ---------- */
+const VKEY = 'jpt_app_guide_view_v1';
+let view = { open: { start: 1, lab0: 1 }, tab: 0 };   /* open = พาร์ทและกลุ่มที่กางไว้ */
+try { const m = JSON.parse(localStorage.getItem(VKEY)); if (m && m.open) view = { ...view, ...m }; } catch (e) {}
+const saveView = () => { try { localStorage.setItem(VKEY, JSON.stringify(view)); } catch (e) {} };
+const art = k => `./ebook/app-guide/art-${k}.webp?v=${V}`, el = (tag, cls = '', html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg>';
+const SOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v3.2c0 2.4 4 3.6 4 5.3s-4 2.9-4 5.3v3.2M16 3.5v3.2c0 2.4-4 3.6-4 5.3s4 2.9 4 5.3v3.2"/></svg>';
+const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+let tid = 0; const toast = t => { clearTimeout(tid); $('toast').textContent = t; $('toast').hidden = false; tid = setTimeout(() => { $('toast').hidden = true; }, 2600); };
+function cardOf(c) {
+  const li = el('li'), b = el('button', c.s ? 'ch' : 'ch off'), on = mem.d[c.k]; b.type = 'button';
+  b.innerHTML = `<img class="art" src="${art(c.k)}" alt="" width="568" height="400" loading="lazy"><span class="bd"><span class="no">${c.s ? PLAY : SOON}</span><span class="t">${lines(c.t)}</span><span class="m${c.s && on ? ' on' : ''}">${c.o ? '<i class="ov">ภาพรวม</i>' : ''}<i>${c.s ? on ? 'ดูจบแล้ว' : `วิดีโอ ${mmss(c.s)}` : 'ยังไม่มีคลิป'}</i><i>${c.a}</i></span></span>`;
+  b.setAttribute('aria-label', `${c.t.replace('|', ' ')}${c.o ? ' บทภาพรวม' : ''} ${c.s ? `วิดีโอ ${mmss(c.s)}` : 'ยังไม่มีคลิป'}`);
+  if (c.s) { b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => go(c.k, 'pick'); }
+  else { b.setAttribute('aria-disabled', 'true'); b.onclick = () => toast('บทนี้ยังไม่มีคลิป ทำเสร็จแล้วจะขึ้นตรงนี้'); }
+  li.append(b); return li;
+}
+const gridOf = cs => { const ol = el('ol', 'toc'); ol.append(...cs.map(cardOf)); return ol; };   /* แถวละ 2 กล่องเท่ากันทุกบท */
+const nOk = cs => { const n = cs.filter(c => c.s).length; return n ? `ดูได้แล้ว ${n} จาก ${cs.length} บท` : `${cs.length} บท ยังไม่มีคลิป`; };
+function foldOf(key, title, sub, cs, tag, body) {
+  const box = el('section', tag === 'h3' ? 'part' : 'grp'), h = el(tag), b = el('button', 'fold' + (cs.some(c => c.s) ? '' : ' none')), first = cs.find(c => c.s) || cs[0]; b.type = 'button';
+  b.innerHTML = `<img src="${art(first.k)}" alt="" width="568" height="400" loading="lazy"><span><b>${title}</b><small>${sub}</small><small class="n">${nOk(cs)}</small></span>${DOWN}`;
+  let div = null; const id = 'in-' + key; b.setAttribute('aria-controls', id);
+  const set = on => { b.setAttribute('aria-expanded', !!on); if (on && !div) { div = el('div', 'in'); div.id = id; div.append(...body()); box.append(div); } if (div) div.hidden = !on; };
+  b.onclick = () => { if (view.open[key]) delete view.open[key]; else view.open[key] = 1; saveView(); set(view.open[key]); };
+  h.append(b); box.append(h); set(view.open[key]); return box;
+}
+const partBody = p => () => {
+  if (p.g.length === 1) return [gridOf(p.g[0].c)];
+  let tab = ''; return p.g.flatMap(g => {   /* แล็บ: แยกกลุ่มตามกลยุทธ์ มีหัวแท็บตรงกับในแอป */
+    const now = (/แท็บ (\S+)/.exec(g.c[0].a) || [])[1] || '', head = now && now !== tab ? [el('div', 'tab', `กลยุทธ์ในแท็บ ${now}`)] : []; tab = now;
+    return [...head, foldOf(g.k, g.t, g.d, g.c, 'h4', () => [gridOf(g.c)])];
+  });
+};
+function drawToc() {
+  if (LOOK === 'tabs') {
+    const bar = el('div', 'ptabs'), p = PARTS[view.tab] || PARTS[0];
+    PARTS.forEach((x, i) => { const b = el('button', '', x.t); b.type = 'button'; b.setAttribute('aria-pressed', x === p); b.onclick = () => { view.tab = i; saveView(); drawToc(); }; bar.append(b); });
+    $('list').replaceChildren(bar, ...partBody(p)()); return;
+  }
+  $('list').replaceChildren(...PARTS.map((p, i) => foldOf(p.k, `${i + 1}. ${p.t}`, p.d, p.g.flatMap(g => g.c), 'h3', partBody(p))));
+}
+
+/* ---------- สลับหน้า: ใช้ #pick-ชื่อ / #v-ชื่อ เพื่อให้ปุ่มย้อนกลับของเครื่องกลับมาสารบัญได้ ---------- */
+let fromToc = false, tocY = 0;
+const go = (k, to) => { tocY = scrollY; fromToc = true; location.hash = `${to}-${k}`; };
+const toToc = () => { if (fromToc) history.back(); else location.replace('#'); };
+$('vBack').onclick = $('vToc').onclick = $('pickX').onclick = toToc;
+$('pick').onclick = e => { if (e.target === $('pick')) toToc(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pick').hidden) toToc(); });
+/* แถบหัวของแอปซ่อนเฉพาะตอนดูคลิป ให้เหลือปุ่มย้อนกลับปุ่มเดียว (openIframe ของแอปตั้งค่าใหม่เองทุกครั้งที่เปิดหน้า) */
+const appBar = show => { try { const t = parent !== window && parent.document.getElementById('iframeTopbar'); if (t) t.style.display = show ? 'flex' : 'none'; } catch (e) {} };
+
+function route() {
+  const m = /^#(v|pick)-([a-z0-9-]+)$/.exec(location.hash), c = m && byKey(m[2]), at = c ? m[1] : '';
+  closeVid();
+  $('pick').hidden = at !== 'pick'; document.body.style.overflow = at === 'pick' ? 'hidden' : '';
+  $('watch').hidden = $('toc').hidden = false; $(at === 'v' ? 'toc' : 'watch').hidden = true;
+  appBar(!$('toc').hidden);
+  $('toast').hidden = true;
+  if (at === 'v') openVid(c);
+  else if (at === 'pick') { if (!$('list').firstChild) drawToc(); openPick(c); }
+  else { fromToc = false; drawToc(); scrollTo(0, tocY); }
+}
+addEventListener('hashchange', route);
+
+/* ---------- เลือกดูวิดีโอหรืออ่านหนังสือ ---------- */
+const mmss = t => `${Math.floor(t / 60)}:${two(Math.round(t % 60))}`;
+/* ฉบับอ่านยังไม่มี: ปุ่มไม่พาไปไหน แค่บอกให้รู้ · มีเนื้อหาแล้วค่อยเปลี่ยนให้เปิดตัวอ่าน (ดู openCh ใน dotcom-ebook.html) */
+const waitRead = (say, txt) => () => { say.textContent = txt; say.hidden = false; };
+const where = c => `พาร์ท ${c.n} · ${c.g.t || c.p.t}`;
+function openPick(c) {
+  const { k, t, s: sec } = c;
+  $('pickArt').src = art(k);
+  $('pickNo').textContent = where(c); $('pickT').innerHTML = lines(t);
+  $('goVS').textContent = `ความยาว ${mmss(sec)} นาที`; $('pSay').hidden = true;
+  /* แทนที่ในประวัติ กดย้อนกลับครั้งเดียวจึงถึงสารบัญ */
+  $('goV').onclick = () => location.replace('#v-' + k);
+  $('goR').onclick = waitRead($('pSay'), 'ฉบับอ่านของบทนี้กำลังทำอยู่ ตอนนี้ดูวิดีโอไปก่อนได้เลย');
+  $('goV').focus({ preventScroll: true });
+}
+
+/* ---------- หน้าวิดีโอ ---------- */
+const vid = $('vid'); let hls = null, vrun = 0, vnow = '', Hls = null, wantPlay = false;
+const apple = /apple/i.test(navigator.vendor || '') && !!vid.canPlayType('application/vnd.apple.mpegurl');
+const loadHls = () => Hls ? Promise.resolve() : new Promise((ok, no) => {
+  const x = document.createElement('script'); x.src = './lib/hlsjs/hls.light.min.js?v=1.7.5';
+  x.onload = () => { Hls = window.Hls; Hls ? ok() : no(new Error('hls')); }; x.onerror = () => { x.remove(); no(new Error('hls')); }; document.head.append(x);
+});
+function closeVid() {
+  vrun++; vnow = ''; wantPlay = false; if (hls) hls.destroy(); hls = null;
+  vid.pause(); if (vid.hasAttribute('src')) { vid.removeAttribute('src'); vid.load(); }
+}
+function vidFail(e) {
+  console.error(e); wantPlay = false; vid.pause(); vid.controls = false; $('vErr').hidden = false; $('vPlay').hidden = true; $('vWait').hidden = true;
+}
+async function openVid(c) {
+  const me = vrun, { k, t, s: sec } = c, next = CH[CH.indexOf(c) + 1], src = `./ebook/app-guide/video/${k}/v.m3u8?v=${V}`; vnow = k;
+  scrollTo(0, 0); $('vt').textContent = c.g.t || c.p.t; $('vh').innerHTML = lines(t);
+  vid.poster = `./ebook/app-guide/video/${k}/poster.webp?v=${V}`; vid.controls = false; vid.setAttribute('aria-label', `วิดีโอ ${t.replace('|', ' ')}`);
+  $('vErr').hidden = true; $('vWait').hidden = true; $('vPlay').hidden = false;
+  const at = mem.v[k] > 5 && mem.v[k] < sec - 8 ? mem.v[k] : 0;
+  $('vAt').textContent = at ? `ดูต่อจากนาทีที่ ${mmss(at)}` : `ความยาว ${mmss(sec)} นาที`;
+  $('vSay').hidden = true; $('vRead').onclick = waitRead($('vSay'), 'ฉบับอ่านของบทนี้กำลังทำอยู่');
+  $('vNext').hidden = !next; if (next) { $('vNext').textContent = `ดูต่อ: ${next.t.split('|')[0]}`; $('vNext').onclick = () => location.replace('#v-' + next.k); }
+  const more = c.g.c.filter(x => !x.s).length; $('vMore').hidden = !more; $('vMore').textContent = `${c.g.t ? 'เรื่องนี้' : 'พาร์ทนี้'}ยังมีอีก ${more} บทที่ยังไม่มีคลิป`;
+  $('vRetry').onclick = () => { closeVid(); openVid(c); };
+  $('vPlay').onclick = () => { wantPlay = true; $('vPlay').hidden = true; $('vWait').hidden = false; if (hls) hls.startLoad(at || -1); if (apple || hls) start(); };
+  const start = () => { const p = vid.play(); if (p) p.catch(e => { if (me === vrun && e.name === 'NotAllowedError') { wantPlay = false; $('vWait').hidden = true; $('vPlay').hidden = false; } }); };
+  if (apple) {
+    vid.src = src;
+    if (at) vid.addEventListener('loadedmetadata', () => { if (me === vrun) vid.currentTime = at; }, { once: true });
+    return;
+  }
+  try { await loadHls(); } catch (e) { if (me === vrun) vidFail(e); return; }
+  if (me !== vrun) return;
+  if (!Hls.isSupported()) { vidFail(new Error('no mse')); return; }
+  const h = hls = new Hls({ autoStartLoad: false, startPosition: at || -1, maxBufferLength: 30, maxMaxBufferLength: 60 }); let fix = 0;
+  h.on(Hls.Events.ERROR, (_, d) => {
+    if (!d.fatal || me !== vrun) return;
+    if (d.type === Hls.ErrorTypes.MEDIA_ERROR && fix++ < 2) h.recoverMediaError(); else vidFail(new Error(d.details));
+  });
+  h.loadSource(src); h.attachMedia(vid);
+  if (wantPlay) { h.startLoad(at || -1); start(); }
+}
+vid.addEventListener('playing', () => { $('vWait').hidden = true; $('vPlay').hidden = true; vid.controls = true; });
+vid.addEventListener('waiting', () => { if (vnow && !vid.ended && $('vErr').hidden) $('vWait').hidden = false; });
+vid.addEventListener('pause', () => { $('vWait').hidden = true; });
+vid.addEventListener('error', () => { if (vnow && apple && vid.error) vidFail(vid.error); });
+/* กดเมนูล่างของแอปออกไปหน้าอื่นตอนคลิปเล่นอยู่ หน้านี้ถูกซ่อนแต่ยังไม่ปิด → หยุดเสียง */
+const gone = () => { try { return !!window.frameElement && !window.frameElement.getClientRects().length; } catch (e) { return false; } };
+let vs = 0; vid.addEventListener('timeupdate', () => {
+  if (gone()) { vid.pause(); return; }
+  if (!vnow || vid.seeking || Math.abs(vid.currentTime - vs) < 3) return; vs = vid.currentTime; mem.v[vnow] = Math.floor(vs); save(); });
+vid.addEventListener('ended', () => { if (vnow) { mem.v[vnow] = 0; mem.d[vnow] = 1; save(); } });
+addEventListener('pagehide', () => vid.pause());
+
+route();
+</script>
+</body>
+</html>
