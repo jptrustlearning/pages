@@ -2199,6 +2199,7 @@
         <input type="number" id="topNInput" class="input-box" value="10" readonly tabindex="-1" style="max-width:82px; opacity:0.7; pointer-events:none;">
         <span style="color:var(--text-muted); font-weight:600;">TOTAL</span>
       </div>
+      <div id="quotaNote" style="display:none; margin-top:8px; font-size:0.8rem; line-height:1.55; color:var(--burgundy); font-weight:600;"></div>
       <span class="hint">ไล่อันดับ momentum จากบนลงล่างเหมือนเดิม แต่จำกัด <strong>ไม่เกิน (หุ้นต่อ Theme) ตัวใน Theme เดียวกัน</strong> และ <strong>ใช้ได้ไม่เกิน (จำนวน Theme) Theme ต่อล็อต</strong> · default 10 × 1 = 10 ตัว (กระจาย 10 กลุ่ม กลุ่มละ 1 ตัว) · Theme มาจาก <strong>master_map.csv</strong> (28 Theme · 657 ticker) · <strong>ล็อตต่างรอบถือซ้ำกันได้</strong></span>
     </div>
 
@@ -2305,15 +2306,15 @@
 <div id="aboutModal" class="about-modal" onclick="if(event.target===this)closeAboutModal()">
   <div class="about-modal-content">
     <button class="panel-close" onclick="closeAboutModal()" aria-label="ปิด">✕</button>
-    <h2>🔄 Rolling: 6M-Rank ÷ 6M-Hold</h2>
+    <h2 id="aboutTitle">🔄 Rolling: 6M-Rank ÷ 6M-Hold</h2>
     <div class="about-sub">จัดอันดับด้วย momentum 6 เดือน (signal แรง) · ถือแต่ละล็อต 6 เดือน · 6 ล็อตซ้อน · มี defensive extend ตอนตลาดอันตราย</div>
 
     <div class="about-philosophy">
       <div class="philosophy-label">Trading Philosophy</div>
-      <div class="philosophy-text">
+      <div class="philosophy-text" id="aboutPhilosophy">
         ใช้ <strong>การจัดอันดับ 6 เดือน</strong>ย้อนหลัง · <strong>ถือแต่ละล็อต 6 เดือน</strong> · เข้าซื้อทุกเดือน · <strong>6 ล็อตซ้อนกัน</strong> · เมื่อครบ 6 เดือนขายและซื้อใหม่ด้วย ranking 6 เดือนล่าสุด · เสริม <strong>defensive extend</strong> (ตอน SPY หลุด macro top-2 → ไม่ขาย ยืดถือต่ออีก 6 เดือน)
       </div>
-      <div class="philosophy-signature">Time Diversification · Auto-Compounding</div>
+      <div class="philosophy-signature" id="aboutSignature">Time Diversification · Auto-Compounding</div>
     </div>
 
     <div class="about-pillars">
@@ -2335,9 +2336,9 @@
       </div>
     </div>
 
-    <p>กลยุทธ์นี้ <strong>เข้าซื้อทุกวันทำการแรกของเดือน</strong> · แต่ละรอบจัดอันดับหุ้นด้วย momentum <strong>6 เดือน</strong>ย้อนหลัง (signal ยาวกว่า ลด noise) · ซื้อ Top N แบบ <strong>จำกัดอุตสาหกรรม: สูงสุด 3 ตัวต่อ Sector · ไม่เกิน 4 Sector</strong> (Top 12 = 4×3 กระจายความเสี่ยงข้ามกลุ่มธุรกิจ) · <strong>ถือแต่ละล็อต 6 เดือน</strong>จึงขาย · ช่วง 6 เดือนแรกเป็น <strong>ramp-up</strong> (ใส่เงินใหม่ทุกเดือน) · เดือนที่ 7 เป็นต้นไปเข้าสู่ <strong>steady state</strong> (มี 6 ล็อตทำงานพร้อมกัน)</p>
+    <p id="aboutHow">กลยุทธ์นี้ <strong>เข้าซื้อทุกวันทำการแรกของเดือน</strong> · แต่ละรอบจัดอันดับหุ้นด้วย momentum <strong>6 เดือน</strong>ย้อนหลัง (signal ยาวกว่า ลด noise) · ซื้อ Top N แบบ <strong>จำกัดจำนวนต่อกลุ่ม: ค่าตั้งต้น 10 กลุ่ม กลุ่มละ 1 ตัว</strong> (รวม 10 ตัว ปรับได้ในหน้าตั้งค่า กระจายความเสี่ยงข้ามกลุ่มธุรกิจ) · <strong>ถือแต่ละล็อต 6 เดือน</strong>จึงขาย · ช่วง 6 เดือนแรกเป็น <strong>ramp-up</strong> (ใส่เงินใหม่ทุกเดือน) · เดือนที่ 7 เป็นต้นไปเข้าสู่ <strong>steady state</strong> (มี 6 ล็อตทำงานพร้อมกัน)</p>
 
-    <p>ข้อดี: <strong>signal เข้มข้น</strong>จาก lookback 6 เดือน + ถือยาว 6 เดือนต่อล็อต → <strong>turnover ต่ำกว่า</strong> hybrid H3 (ค่าธรรมเนียม/tax น้อยกว่า) · เสริม <strong>defensive overlay</strong> ตอนตลาดอันตราย (ยืดถือ lot เดิมแทน rebal ใหม่) เพื่อลด drawdown · เทียบเท่า Rolling 6M เดิมแต่เพิ่มเกราะ regime</p>
+    <p id="aboutPros">ข้อดี: <strong>signal เข้มข้น</strong>จาก lookback 6 เดือน + ถือยาว 6 เดือนต่อล็อต → <strong>turnover ต่ำกว่า</strong> hybrid H3 (ค่าธรรมเนียม/tax น้อยกว่า) · เสริม <strong>defensive overlay</strong> ตอนตลาดอันตราย (ยืดถือ lot เดิมแทน rebal ใหม่) เพื่อลด drawdown · เทียบเท่า Rolling 6M เดิมแต่เพิ่มเกราะ regime</p>
   </div>
 </div>
 
@@ -2454,6 +2455,22 @@ const MASTER_MAP_URLS = [
   'https://app.jptrustlearning.com/map/master_map.csv'
 ];
 
+// A443 · หุ้นที่เข้า S&P 500 ช่วง ส.ค.–ธ.ค. 2026 และยังไม่มีแถวใน master_map.csv
+// กลุ่มตาม GICS จากประกาศ S&P Dow Jones Indices + ตารางรายชื่อ S&P 500 (ตรวจ 25 ธ.ค. 2026)
+// ใช้เฉพาะตอนแบ่งตามอุตสาหกรรม (?map=sector) · ถ้า master_map.csv มีตัวนั้นแล้ว ใช้ของ master_map
+// ไม่ใส่ใน master_map.csv โดยตรง เพราะ QID Hedge และแผนภาพตลาดใช้ไฟล์เดียวกัน ตัวเลขจะขยับ
+const SECTOR_ADD = {
+  BE: 'Industrials', FERG: 'Industrials',
+  ILMN: 'Health Care', ROIV: 'Health Care',
+  LNG: 'Energy',
+  OKTA: 'Information Technology', P: 'Information Technology', TWLO: 'Information Technology',
+  RDDT: 'Communication Services', SKYD: 'Communication Services',
+  RKT: 'Financials',
+  SN: 'Consumer Discretionary',
+  VMRK: 'Real Estate',
+  VYLR: 'Consumer Staples'
+};
+
 function parseMasterMap(text) {
   const lines = text.trim().split('\n');
   const head  = lines[0].split(',').map(s => s.trim());
@@ -2473,6 +2490,9 @@ function parseMasterMap(text) {
     if (iT2 >= 0 && (c[iT2] || '').trim()) THEME2_MAP[tk] = c[iT2].trim();
     if (iE  >= 0 && (c[iE]  || '').trim() && !THEME_ETF[th]) THEME_ETF[th] = c[iE].trim();
     n++;
+  }
+  if (n > 0 && _col === 'sector') {
+    for (const tk in SECTOR_ADD) if (!THEME_MAP[tk]) THEME_MAP[tk] = SECTOR_ADD[tk];
   }
   return n;
 }
@@ -2529,7 +2549,16 @@ function syncTopNDisplay() {
   if (!a || !b || !o) return;
   const nt = Math.max(1, parseInt(a.value, 10) || 4);
   const pt = Math.max(1, parseInt(b.value, 10) || 3);
-  o.value = nt * pt;
+  const eff = gfEffectiveCount(nt);   // A443: groups actually used = min(typed, ticked)
+  o.value = eff * pt;
+  const q = document.getElementById('quotaNote');
+  if (q) {
+    q.textContent = eff < nt
+      ? 'ตอนนี้ติ๊กไว้ ' + eff + ' ' + _grpWordTh() + ' ระบบจึงใช้ ' + eff + ' ' + _grpWordTh() + ' ไม่ใช่ ' + nt +
+        ' และแบ่งเงินเท่ากันทุกตัวที่เลือกได้ ไม่เหลือค้างเป็นเงินสด'
+      : '';
+    q.style.display = eff < nt ? 'block' : 'none';
+  }
 }
 
 // ═══ LAB · GROUP FILTER — user-selectable Theme / Sector whitelist ═══════════
@@ -2616,6 +2645,12 @@ function buildGroupFilterUI() {
 }
 
 function gfSelectedCount() { return ALL_GROUPS.length - EXCLUDED_GROUPS.size; }
+// A443: how many groups a run can really use. Before the map is loaded (or with nothing
+// ticked, which gfGuard blocks) fall back to the typed number.
+function gfEffectiveCount(want) {
+  const sel = gfSelectedCount();
+  return (ALL_GROUPS.length && sel > 0) ? Math.min(want, sel) : want;
+}
 
 function updateGroupFilterCount() {
   const out = document.getElementById('gfCount');
@@ -2628,10 +2663,11 @@ function updateGroupFilterCount() {
   if (sel === 0) {
     warn = 'ต้องเลือกอย่างน้อย 1 ' + _grpWord();
   } else if (sel < want) {
-    warn = 'เลือกไว้น้อยกว่าโควต้า (' + want + ') — พอร์ตจะได้แค่ ' + sel + ' กลุ่ม';
+    warn = 'จะใช้แค่ ' + sel + ' ' + _grpWordTh() + ' · กระจุกกว่า มักขึ้นลงแรงกว่า';
   }
   out.innerHTML = html + (warn ? '<span class="gf-warn">' + warn + '</span>' : '');
   out.classList.toggle('warn', sel === 0);
+  syncTopNDisplay();   // A443: TOTAL follows the ticks
 }
 
 function gfSetAll(on) {
@@ -2677,7 +2713,10 @@ function selectThemeCapped(candidates, nThemes, perTheme) {
     const th = themeOf(st.ticker);
     // LAB group filter: an unticked Theme/Sector is skipped outright, so nothing
     // inside it can ever be picked no matter how high it ranks on momentum.
-    if (EXCLUDED_GROUPS.size && EXCLUDED_GROUPS.has(th)) continue;
+    // A443: once anything is unticked, a stock with no group ('Other') is skipped too —
+    // it is not on the tick-list, so it must not take a slot from a ticked group.
+    if (EXCLUDED_GROUPS.size && (EXCLUDED_GROUPS.has(th) ||
+        (ALL_GROUPS.length && ALL_GROUPS.indexOf(th) === -1))) continue;
     const c  = count[th] || 0;
     if (c >= pt) continue;
     if (c === 0 && Object.keys(count).length >= nt) continue;
@@ -3052,6 +3091,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.querySelectorAll('.subtitle-lab, .about-sub, .hint, label, .top-n-wrapper span').forEach(n => {
         n.innerHTML = n.innerHTML
           .replace(/28 Theme/g, '11 Sector')
+          .replace(/657 ticker/g, '671 ticker')
           .replace(/THEMES/g, 'SECTORS')
           .replace(/THEME/g, 'SECTOR')
           .replace(/Theme-Capped/g, 'Sector-Capped')
@@ -3134,6 +3174,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
   } catch (e) { console.warn('[macro param]', e); }
+
+  // === A443 · the explanation window must describe the tile that is open ===
+  try { renderAboutForTile(); } catch (e) { console.warn('[about]', e); }
 
   // === ?start=2015 — run on the same data window as the un-filtered strategies ===
   // Keeps the long-history default intact; only the query-string variant is trimmed.
@@ -3814,7 +3857,7 @@ function simulateStrategy(wRet, nStocks) {
         const candidates = rankStocks(signalIdx, startIdx, wRet);
         const selected = selectThemeCappedN(candidates, nStocks, CONFIG.perTheme);   // v10theme: theme-capped
         const newLot = { entryMonthKey: currentMonthKey, stocks: {} };
-        const alloc = newCap / nStocks;
+        const alloc = newCap / (selected.length || nStocks);   // A443: same rule as the main run
         let deployed = 0;
         for (const st of selected) {
           if (dayData[st.ticker] && dayData[st.ticker].c > 0) {
@@ -3981,7 +4024,8 @@ function runRollingBacktest() {
   // This gives a clean equity curve starting at $3,600 that all existing stats/render functions can consume.
   // =============================================================
 
-  CONFIG.themeCount = Math.max(1, parseInt(el.inputThemeCount && el.inputThemeCount.value) || 4);
+  // A443: never more groups than the member has ticked (the box keeps the typed number)
+  CONFIG.themeCount = gfEffectiveCount(Math.max(1, parseInt(el.inputThemeCount && el.inputThemeCount.value) || 4));
   CONFIG.perTheme   = Math.max(1, parseInt(el.inputPerTheme   && el.inputPerTheme.value)   || 3);
   CONFIG.topN       = CONFIG.themeCount * CONFIG.perTheme;
   if (el.inputTopN) el.inputTopN.value = CONFIG.topN;
@@ -4406,7 +4450,9 @@ function runRollingBacktest() {
           // so this is a stylistic change — same result either way.
           candidates = rankStocks(signalIdx, startIdx, CONFIG.weightRet);
           selected = selectThemeCapped(candidates, CONFIG.themeCount, CONFIG.perTheme);   // v10theme: theme-capped
-          const alloc = newLotCapital / CONFIG.topN;
+          // A443: แบ่งเงินตามจำนวนหุ้นที่เลือกได้จริง ไม่ใช่จำนวนช่องที่ตั้งไว้ — ติ๊กธีมน้อยกว่าช่อง THEMES
+          // เงินจึงไม่ค้างเป็นเงินสด (เลือกได้ครบทุกช่อง = ตัวหารเท่าเดิม ผลเท่าเดิม)
+          const alloc = newLotCapital / (selected.length || CONFIG.topN);
           for (const st of selected) {
             if (dayData[st.ticker] && dayData[st.ticker].c > 0) {
               const entryPx = dayData[st.ticker].c;
@@ -6050,6 +6096,40 @@ function closeSettingsPanel() {
   document.getElementById('panelBackdrop').classList.remove('open');
   document.body.style.overflow = '';
 }
+// A443 · ข้อความเดิมในหน้าต่างเขียนไว้สำหรับแบบแบ่ง 6 ไม้ที่มีตัวกรองตลาด (?cadence ไม่ใส่ · macro เปิด)
+// กล่องอื่นใช้ไฟล์เดียวกัน จึงเปลี่ยนเฉพาะประโยคที่ไม่ตรงกับกล่องที่เปิดอยู่ · ไม่แตะการคำนวณ
+function renderAboutForTile() {
+  const semi  = window.__JPT_CADENCE === 'semi';
+  const macro = !window.__JPT_NO_MACRO;
+  if (!semi && macro) return;
+  const g   = _grpWordTh();
+  const set = function(id, html) { const n = document.getElementById(id); if (n) n.innerHTML = html; };
+  const quota = '<strong>ค่าตั้งต้น 10 ' + g + ' ' + g + 'ละ 1 ตัว</strong> (รวม 10 ตัว ปรับได้ในหน้าตั้งค่า)';
+  if (semi) {
+    set('aboutTitle', '🔄 Semi-Annual: 6M-Rank ÷ 6M-Hold');
+    set('aboutPhilosophy',
+      'ใช้ <strong>การจัดอันดับ 6 เดือน</strong>ย้อนหลัง · ลงเงิน<strong>ทั้งก้อนในครั้งเดียว</strong> · ' +
+      'เลือกหุ้นใหม่<strong>ปีละ 2 ครั้ง</strong> (ก.พ. และ ส.ค.) · ระหว่างนั้นถือชุดเดิม 6 เดือน' +
+      (macro ? ' · ถ้าถึงรอบแล้วตลาดอยู่ในภาวะอันตราย (SPY หลุด macro top-2) จะ<strong>ไม่ขาย ยืดถือชุดเดิมต่ออีก 6 เดือน</strong>' : ''));
+    set('aboutSignature', 'Twice-a-Year · Auto-Compounding');
+    set('aboutHow',
+      'กลยุทธ์นี้ <strong>เลือกหุ้นใหม่ในวันทำการแรกของเดือน ก.พ. และ ส.ค.</strong> · จัดอันดับหุ้นทั้งดัชนีจากผลตอบแทน 6 เดือนย้อนหลังและปริมาณซื้อขาย ' +
+      '(ค่าตั้งต้นอย่างละครึ่ง) · ไล่ซื้อจากอันดับบนลงล่างแบบจำกัดจำนวนต่อ' + g + ' ' + quota + ' · แบ่งเงินเท่ากันทุกตัว · ' +
+      'ครบ 6 เดือนขายทั้งชุด แล้วนำเงินทั้งหมดไปซื้อชุดใหม่');
+    set('aboutPros',
+      'ข้อดี: ทำรายการแค่ปีละ 2 ครั้ง ดูแลง่าย · ข้อที่ต้องแลก: เงินทั้งก้อนเข้าตลาดวันเดียว ผลจึงขึ้นกับจังหวะที่เข้ามากกว่าแบบแบ่ง 6 ไม้' +
+      (macro ? ' · การยืดถือตอนตลาดอันตรายช่วยเลี่ยงการซื้อใหม่กลางตลาดขาลง แต่ปรับตัวตามผู้นำกลุ่มใหม่ได้ช้ากว่า'
+             : ' และกล่องนี้ไม่กรองภาวะตลาด ถึงรอบแล้วซื้อใหม่ตามอันดับเสมอ'));
+  } else {
+    set('aboutPhilosophy',
+      'ใช้ <strong>การจัดอันดับ 6 เดือน</strong>ย้อนหลัง · <strong>ถือแต่ละล็อต 6 เดือน</strong> · เข้าซื้อทุกเดือน · <strong>6 ล็อตซ้อนกัน</strong> · ' +
+      'เมื่อครบ 6 เดือนขายและซื้อใหม่ด้วย ranking 6 เดือนล่าสุด · กล่องนี้<strong>ไม่กรองภาวะตลาด</strong> ถึงรอบแล้วซื้อใหม่ตามอันดับเสมอ');
+    set('aboutPros',
+      'ข้อดี: <strong>signal เข้มข้น</strong>จาก lookback 6 เดือน + ถือยาว 6 เดือนต่อล็อต → <strong>turnover ต่ำกว่า</strong> hybrid H3 (ค่าธรรมเนียม/tax น้อยกว่า) · ' +
+      'ทยอยเข้า 6 ไม้ ช่วยเฉลี่ยจังหวะเข้าซื้อ · ข้อที่ต้องแลก: ไม่มีตัวกรองตลาดขาลง');
+  }
+}
+
 function openAboutModal() {
   document.getElementById('aboutModal').classList.add('open');
   document.body.style.overflow = 'hidden';
