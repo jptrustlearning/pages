@@ -1115,7 +1115,7 @@ body.mood2 .reward-card{border:1px solid rgba(212,175,55,.45);border-radius:18px
 /* การ์ด MY POINTS โทน B (นุ่มลง) — ภาพเดิมไม่แก้ · ปรับด้วยสีทับ · เปลี่ยนโทน: แก้ 2 บรรทัดนี้ (A = เอาออกทั้งคู่) */
 body.mood2 .reward-card>img{filter:saturate(.82) brightness(.9)}
 body.mood2 .reward-card::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(120,60,70,.55) 100%);mix-blend-mode:multiply}
-body.mood2 .rc-guide-link{display:none}
+/* A444 · รูปหนังสือคู่มือกลับมาบนการ์ดแล้ว (A364 เคยซ่อนด้วย display:none ตรงบรรทัดนี้) */
 body.mood2 .home-content{padding:18px 16px 24px}
 body.mood2 #screen-lab .screen-content,body.mood2 #screen-news .screen-content,body.mood2 #screen-more .screen-content{padding-left:16px;padding-right:16px}
 body.mood2 .install-banner-home,body.mood2 .expiry-banner{background:#F3EBDC}
@@ -1469,7 +1469,7 @@ body.mood2 .ins2-tc-note span:first-child{color:rgba(255,255,255,.72)}
             <div class="rc-member-name" id="cardName">Joonstinn</div>
             <div class="rc-points"><div class="rc-points-glow"></div><div class="rc-points-ring"></div><div class="rc-points-ring2"></div><div class="rc-points-num" id="cardPoints">000</div><div class="rc-points-label">Points</div></div>
             <button class="rc-benefit-link" type="button" onclick="openRewardPop()" aria-label="ดูสิทธิประโยชน์"></button><!-- A170 · ปุ่มใสทับปุ่มในภาพการ์ด -->
-            <div class="rc-guide-link" onclick="openIframe('คู่มือการใช้งาน','./user-guide.html?v=1783496563')" role="button" tabindex="0" aria-label="คู่มือการใช้งาน">
+            <div class="rc-guide-link" onclick="openIframe('คู่มือการใช้งาน','./app-guide.html?v=1798222800','home')" role="button" tabindex="0" aria-label="คู่มือการใช้งาน">
                 <div class="rc-guide-label">คู่มือการใช้งาน</div>
                 <div class="rc-guide-icon-wrap">
                     <div class="rc-guide-glow"></div>
@@ -1510,9 +1510,9 @@ body.mood2 .ins2-tc-note span:first-child{color:rgba(255,255,255,.72)}
                 <div class="quick-action" onclick="window.open('https://app.jptrustlearning.com/port-recorder','_blank','noopener')"><!-- 2 ต.ค. 2569 · แทน 6M Momentum (backup v308) · เปิดแท็บใหม่เหมือนการ์ดใน Tools เพราะ Google Drive login ใช้ใน iframe ไม่ได้ --><div class="qa-icon bg-blue"><span class="jpt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3h6v3H9z"/><line x1="8" y1="12" x2="8" y2="17"/><line x1="12" y1="10" x2="12" y2="17"/><line x1="16" y1="14" x2="16" y2="17"/></svg></span></div><div class="qa-label">Portfolio<br>Recorder</div></div>
                 <div class="quick-action" onclick="openIframe('Gold Momentum Dashboard','./gold-momentum-app.html?v=1788330496')"><div class="qa-icon bg-gold"><span class="jpt-icon"><!-- 17 ต.ค. 2569 · ไอคอนแท่งทอง แทนนาฬิกา (แบบ B3) --><svg viewBox="1 3 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h8l-1.6-5H4.6z"/><path d="M13 20h8l-1.6-5h-4.8z"/><path d="M8 13.5h8l-1.6-5H9.6z"/></svg></span></div><div class="qa-label">Gold<br>Dashboard</div></div>
             </div>
-            <!-- A364: คู่มือการใช้งานย้ายจากบนการ์ด (.rc-guide-link ซ่อนด้วย CSS) มาเป็นลิงก์ใต้ปุ่มลัด + ทางเข้าแก้ไขเมนูลัด -->
+            <!-- A364: ลิงก์คู่มือการใช้งาน + ทางเข้าแก้ไขเมนูลัด · A444: รูปหนังสือบนการ์ดกลับมาแล้ว ทั้งสองทางเปิดหน้าเดียวกัน -->
             <div class="m2-home-links fade-up fade-up-2">
-                <button type="button" onclick="openIframe('คู่มือการใช้งาน','./user-guide.html?v=1783496563')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>คู่มือการใช้งาน</button>
+                <button type="button" onclick="openIframe('คู่มือการใช้งาน','./app-guide.html?v=1798222800','home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>คู่มือการใช้งาน</button>
                 <button type="button" onclick="jptScEditFromHome()">แก้ไขเมนูลัด <i aria-hidden="true">›</i></button>
             </div>
             <!-- TradingView Ticker Tape Widget -->

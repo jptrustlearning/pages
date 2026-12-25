@@ -47,6 +47,8 @@ self.addEventListener('fetch', event => {
   const url = event.request.url;
   // A430 — คลิปซีรีส์ดอทคอม: ให้เบราว์เซอร์โหลดเอง ไม่เก็บลงแคช (รวม 12 ตอน ~345 MB จะกินที่เครื่องสมาชิก)
   if (url.includes('/ebook/dotcom/video/')) return;
+  // A444 — คลิปคู่มือแอป: เหตุผลเดียวกัน (8 คลิป ~230 MB)
+  if (url.includes('/ebook/app-guide/video/')) return;
   const isNews = url.includes('/news/') || url.includes('news-index.json');
   if (isNews) {
     // Always go to network for news — no cache fallback
