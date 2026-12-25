@@ -60,8 +60,6 @@
   .no{align-self:center;position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;margin-top:-22px;border-radius:13px;background:linear-gradient(145deg,#4a1320,#1f0b10);border:1.5px solid #E8C766;box-shadow:0 0 0 3px var(--cream);font-family:var(--f-lbl);font-weight:500;font-size:1.15rem;line-height:1;color:var(--gold)}
   .t span{display:block}
   .t{display:block;margin-top:9px;font-weight:500;font-size:.98rem;line-height:1.42;color:var(--ink)}
-  .m{display:block;margin-top:auto;padding-top:6px;font-weight:300;font-size:.82rem;line-height:1.4;color:var(--ink2);font-variant-numeric:tabular-nums}
-  .m.on{font-weight:500;color:#8C6100}
   .bd{display:flex;flex-direction:column;flex:1}
   /* บทที่ยังไม่มีคลิป: ภาพเทา กดแล้วไม่ไปไหน */
   .ch.off{border-color:#A79C93;background:#E3DCD3;box-shadow:none;cursor:default}
@@ -69,11 +67,9 @@
   .ch.off:active{transform:none}
   .ch.off .art{filter:grayscale(1) contrast(.82) brightness(1.08);opacity:.62}
   .ch.off .no{background:#8D837C;border-color:#C9C0B7;box-shadow:0 0 0 3px #E3DCD3;color:#fff}
-  .ch.off .t{color:#4E4540}.ch.off .m{color:#5F554F}.ch .m i{display:block;white-space:normal}
+  .ch.off .t{color:#4E4540}
   .no svg{width:20px;height:20px}
   .ch.off .no{width:34px;height:34px;margin-top:-15px;border-radius:11px}.ch.off .no svg{width:17px;height:17px}
-  .m .ov{font-weight:500;color:#7A5200}
-  .ch.off .m .ov{color:#4E4540}
   /* พาร์ท กดกาง/พับ */
   .part{margin-top:12px;border:1px solid rgba(232,199,102,.38);border-radius:22px;background:rgba(255,255,255,.055)}
   .part h3,.grp h4{margin:0;font-weight:400}
@@ -138,7 +134,6 @@
   .btn.wait{border:1px dashed rgba(232,199,102,.5);background:none;color:var(--light2);gap:10px;font-weight:400}
   .btn.wait .tag{margin:0;background:rgba(232,199,102,.16);color:var(--gold)}
   .end .say{margin:0;color:var(--light)}
-  .m i{font-style:normal;white-space:nowrap}
   /* คู่มือที่มีอยู่เดิม */
   .more{display:grid;gap:10px;margin-top:30px}
   .more h2{margin:0 2px 4px;font-weight:300;font-size:1.15rem;color:#fff}
@@ -223,7 +218,7 @@
 </div>
 
 <script type="module">
-const V = '1798223369';   /* เปลี่ยนเลขนี้ทุกครั้งที่เปลี่ยนภาพหรือวิดีโอ */
+const V = '1798223767';   /* เปลี่ยนเลขนี้ทุกครั้งที่เปลี่ยนภาพหรือวิดีโอ */
 const LOOK = 'fold';   /* 'fold' = พาร์ทกดกาง/พับ · 'tabs' = แท็บเลื่อนด้านบน */
 /*PARTS*/const PARTS = [
   {"k":"start","t":"เริ่มต้นใช้แอป","d":"เข้าแอป หน้าแรก แต้มสะสม","g":[{"k":"","t":"","d":"","c":[{"k":"tour","t":"รู้จักแอป JP Trust|มีอะไรให้ใช้บ้าง?","s":57,"a":"ทั้งแอป","o":1},{"k":"login","t":"เข้าแอปครั้งแรก|ตั้ง PIN และลืม PIN","s":0,"a":"หน้าเข้าสู่ระบบ","o":0},{"k":"install","t":"เพิ่มแอปไว้|บนหน้าจอมือถือ","s":0,"a":"แถบติดตั้งหน้า Home","o":0},{"k":"home","t":"หน้าแรกมีอะไร|เปลี่ยนเมนูลัดได้","s":0,"a":"เมนู Home","o":0},{"k":"points","t":"แต้มสะสม|เก็บยังไง แลกอะไร?","s":0,"a":"การ์ด MY POINTS","o":0},{"k":"account","t":"ต่ออายุสมาชิก|แจ้งเตือน ตั้งค่า","s":0,"a":"ปุ่มกระดิ่งและเฟือง","o":0}]}]},
@@ -255,8 +250,8 @@ const SOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
 let tid = 0; const toast = t => { clearTimeout(tid); $('toast').textContent = t; $('toast').hidden = false; tid = setTimeout(() => { $('toast').hidden = true; }, 2600); };
 function cardOf(c) {
-  const li = el('li'), b = el('button', c.s ? 'ch' : 'ch off'), on = mem.d[c.k]; b.type = 'button';
-  b.innerHTML = `<img class="art" src="${art(c.k)}" alt="" width="568" height="400" loading="lazy"><span class="bd"><span class="no">${c.s ? PLAY : SOON}</span><span class="t">${lines(c.t)}</span><span class="m${c.s && on ? ' on' : ''}">${c.o ? '<i class="ov">ภาพรวม</i>' : ''}<i>${c.s ? on ? 'ดูจบแล้ว' : `วิดีโอ ${mmss(c.s)}` : 'ยังไม่มีคลิป'}</i><i>${c.a}</i></span></span>`;
+  const li = el('li'), b = el('button', c.s ? 'ch' : 'ch off'); b.type = 'button';
+  b.innerHTML = `<img class="art" src="${art(c.k)}" alt="" width="568" height="400" loading="lazy"><span class="bd"><span class="no">${c.s ? PLAY : SOON}</span><span class="t">${lines(c.t)}</span></span>`;
   b.setAttribute('aria-label', `${c.t.replace('|', ' ')}${c.o ? ' บทภาพรวม' : ''} ${c.s ? `วิดีโอ ${mmss(c.s)}` : 'ยังไม่มีคลิป'}`);
   if (c.s) { b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => go(c.k, 'pick'); }
   else { b.setAttribute('aria-disabled', 'true'); b.onclick = () => toast('บทนี้ยังไม่มีคลิป ทำเสร็จแล้วจะขึ้นตรงนี้'); }
@@ -320,7 +315,7 @@ function openPick(c) {
   const { k, t, s: sec } = c;
   $('pickArt').src = art(k);
   $('pickNo').textContent = where(c); $('pickT').innerHTML = lines(t);
-  $('goVS').textContent = `ความยาว ${mmss(sec)} นาที`; $('pSay').hidden = true;
+  $('goVS').textContent = `ความยาว ${mmss(sec)} นาที${mem.d[k] ? ' · ดูจบแล้ว' : ''} · อยู่ที่ ${c.a}`; $('pSay').hidden = true;
   /* แทนที่ในประวัติ กดย้อนกลับครั้งเดียวจึงถึงสารบัญ */
   $('goV').onclick = () => location.replace('#v-' + k);
   $('goR').onclick = waitRead($('pSay'), 'ฉบับอ่านของบทนี้กำลังทำอยู่ ตอนนี้ดูวิดีโอไปก่อนได้เลย');
