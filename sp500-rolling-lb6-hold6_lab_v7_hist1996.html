@@ -5729,7 +5729,7 @@ function updateMarketAnalyzer() {
   }
   const avg = rets.reduce((a,b)=>a+b,0)/rets.length;
   const std = Math.sqrt(rets.reduce((a,b)=>a+Math.pow(b-avg,2),0)/rets.length);
-  const vol = std * Math.sqrt(52);
+  const vol = std * Math.sqrt(252); // A443: ข้อมูลตลาดเป็นรายวัน
   el.maVol.innerText = (vol * 100).toFixed(1) + '%';
   el.maDd.innerText = (maxDD * 100).toFixed(1) + '%';
 
