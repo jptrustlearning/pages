@@ -4176,9 +4176,8 @@ var JPT_TOOLS={
   scanner:{name:'S&amp;P 500 Scanner',tile:'S&amp;P 500<br>Scanner',sub:'จัดอันดับหุ้นทั้งดัชนีรายวัน',
     d:'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.4 15.4L21 21M7.5 12.5v-1.5M10.5 12.5V8M13.5 12.5v-3',
     go:function(){openIframe('S&P 500 Scanner','./Free_scannerSP500%20(6).html?v=1783496563')}},
-  weekly:{name:'Weekly Momentum',tile:'Weekly<br>Momentum',sub:'โมเมนตัมรายสัปดาห์',
-    d:'M3 17l6-6 4 4 8-8M15 7h6v6',
-    go:function(){openIframe('SP500 Weekly Momentum','./sp500-combined-strategy.html?v=1783496563')}},
+  /* A447 · จูน 26 ธ.ค. 2026 10:11 "ตรง more อะ เอา weekly momentum ออกไปเลยค่ะ กลยุทนี้เราไม่เอาแล้ว" → ถอด weekly ออกจากหน้า More และตัวเลือกเมนูลัด
+     คนที่ปักไว้: jptScClean ตัดให้เอง ช่องนั้นเป็นปุ่ม "เพิ่ม" · หน้า sp500-combined-strategy.html ยังอยู่ · ของเดิม backup v334 */
   gold:{name:'Gold Dashboard',tile:'Gold<br>Dashboard',sub:'วิเคราะห์ทอง COMEX (GC1)',vb:'1 3 22 22',
     d:'M3 20h8l-1.6-5H4.6zM13 20h8l-1.6-5h-4.8zM8 13.5h8l-1.6-5H9.6z',
     go:function(){openIframe('Gold Momentum Dashboard','./gold-momentum-app.html?v=1788330496')}},
@@ -4195,7 +4194,7 @@ var JPT_TOOLS={
     d:'M3 7h15a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 7l12-4v4M16 14h2',
     go:function(){openIframe('วางแผนการเงินส่วนบุคคล','./finance-planner.html?v=1783496563')}}
 };
-var JPT_TOOL_GROUPS=[['หุ้นสหรัฐฯ',['rotation','scanner','weekly']],['ทองคำ &amp; ตลาด',['gold','toolkit']],['พอร์ต &amp; วางแผน',['recorder','planner','finance']]];
+var JPT_TOOL_GROUPS=[['หุ้นสหรัฐฯ',['rotation','scanner']],['ทองคำ &amp; ตลาด',['gold','toolkit']],['พอร์ต &amp; วางแผน',['recorder','planner','finance']]];
 var jptScEditing=false, jptScMsgTimer=0;
 
 function jptScClean(a){
