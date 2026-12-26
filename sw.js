@@ -49,6 +49,8 @@ self.addEventListener('fetch', event => {
   if (url.includes('/ebook/dotcom/video/')) return;
   // A444 — คลิปคู่มือแอป: เหตุผลเดียวกัน (8 คลิป ~230 MB)
   if (url.includes('/ebook/app-guide/video/')) return;
+  // A446 — คลิปซีรีส์หัวจะปวด: เหตุผลเดียวกัน (4 คลิป ~115 MB)
+  if (url.includes('/ebook/headache2027/video/')) return;
   const isNews = url.includes('/news/') || url.includes('news-index.json');
   if (isNews) {
     // Always go to network for news — no cache fallback
