@@ -72,6 +72,10 @@
   .ch.off .art{filter:grayscale(1) contrast(.82) brightness(1.08);opacity:.62}
   .ch.off .no{background:#8D837C;border-color:#C9C0B7;box-shadow:0 0 0 3px #E3DCD3;color:#fff}
   .ch.off .t{color:#4E4540}
+  /* ป้ายวันที่คลิปจะมา (A446.3) */
+  .due{position:absolute;z-index:1;top:20px;left:50%;transform:translateX(-50%);padding:5px 13px;border:1.5px solid #E8C766;border-radius:16px;background:#2a0f17;color:#fff;font-size:.93rem;font-weight:500;line-height:1.4;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+  @media (max-width:392px){.due{top:18px;padding:3px 10px;font-size:.87rem}}
+  @media (max-width:340px){.due{padding:3px 7px;font-size:.81rem}}
   .no svg{width:20px;height:20px}
   .ch.off .no{width:34px;height:34px;margin-top:-15px;border-radius:11px}.ch.off .no svg{width:17px;height:17px}
   .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:11px 20px;border:1px solid rgba(232,199,102,.6);border-radius:24px;background:#2a0f17;color:#fff;font-size:.93rem;line-height:1.45;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5);animation:tup .18s}
@@ -190,13 +194,13 @@
 
 <script type="module">
 const V = '1798252901';   /* เปลี่ยนเลขนี้ทุกครั้งที่เปลี่ยนภาพหรือวิดีโอ */
-const CH = [   /* ช่องที่ 3 = ชื่อไฟล์ของตอนพิเศษ (sp1) ไม่นับเป็นบท · ชื่อบท (| = ขึ้นบรรทัดใหม่และเว้นวรรค · ~ = ขึ้นบรรทัดใหม่เฉยๆ) · ความยาวคลิป (วินาที) · 0 = ยังไม่มีคลิป ภาพจะเป็นสีเทา */
+const CH = [   /* ช่องที่ 3 = ชื่อไฟล์ของตอนพิเศษ (sp1) ไม่นับเป็นบท · ชื่อบท (| = ขึ้นบรรทัดใหม่และเว้นวรรค · ~ = ขึ้นบรรทัดใหม่เฉยๆ) · ความยาวคลิป (วินาที) · 0 = ยังไม่มีคลิป ภาพจะเป็นสีเทา · ช่องที่ 4 = วันที่คลิปจะมา ขึ้นเป็นป้ายบนภาพเทา (ใส่ความยาวคลิปแล้วป้ายหายเอง) */
   ['คนนึงบอกขึ้น|อีกคนบอกลง|ปีหน้าเชื่อใครดี?', 169],
   ['กระจายความเสี่ยง|พอร์ตยังไง?', 196],
   ['เงินดาวน์บ้าน|เอาไปลงหุ้นดีไหม?', 167],
   ['หุ้นดิ่งแรงๆ|ช้อนเลยดีไหม?', 201],
   ['หุ้นขึ้นตั้ง 16%|ทำไมเงินเรา~ได้แค่ 7%?', 0],
-  ['ถ้าเปิดปีมา~หุ้นแดงเลย|ทำไงก่อนดี?', 0],
+  ['ถ้าเปิดปีมา~หุ้นแดงเลย|ทำไงก่อนดี?', 0, '', '1 ม.ค. 2027'],
   ['ธีมลงทุนปี 2027|มีอะไรบ้าง?', 208, 'sp1'],
 ];
 const $ = id => document.getElementById(id), two = n => String(n).padStart(2, '0');
@@ -208,6 +212,7 @@ const lines = t => t.split(/[|~]/).map(x => `<span>${x}</span>`).join(' '), flat
 const mmss = t => `${Math.floor(t / 60)}:${two(Math.round(t % 60))}`;
 const sp = n => CH[n - 1][2] || '', nm = n => sp(n) ? 'ตอนพิเศษ' : `บทที่ ${n}`, mk = n => sp(n) || n;   /* ชื่อเรียก · คีย์ที่ใช้จำ */
 const art = n => `./ebook/headache2027/art-${sp(n) || two(n)}.webp?v=${V}`, dir = n => `./ebook/headache2027/video/${sp(n) || 'ep' + two(n)}`;
+const due = n => !CH[n - 1][1] && CH[n - 1][3] || '';   /* วันที่คลิปจะมา เฉพาะบทที่ยังไม่มีคลิป */
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 const seenAt = n => mem.v[mk(n)] > 5 && mem.v[mk(n)] < CH[n - 1][1] - 8 ? mem.v[mk(n)] : 0;
 let tid = 0; const toast = t => { clearTimeout(tid); $('toast').textContent = t; $('toast').hidden = false; tid = setTimeout(() => { $('toast').hidden = true; }, 2600); };
@@ -218,10 +223,10 @@ function drawToc() {
   const cards = CH.map(([t, sec], i) => {
     const n = i + 1, li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.className = sec ? 'ch' : 'ch off';
-    b.setAttribute('aria-label', `${nm(n)} ${flat(t)} ${sec ? `วิดีโอ ${mmss(sec)}` : 'ยังไม่มีคลิป'}`);
-    b.innerHTML = `<img class="art" src="${art(n)}" alt="" width="568" height="400"><span class="bd"><span class="no">${sp(n) ? STAR : n}</span><span class="t">${lines(t)}</span></span>`;
+    b.setAttribute('aria-label', `${nm(n)} ${flat(t)} ${sec ? `วิดีโอ ${mmss(sec)}` : due(n) ? `มาวันที่ ${due(n)}` : 'ยังไม่มีคลิป'}`);
+    b.innerHTML = `<img class="art" src="${art(n)}" alt="" width="568" height="400">${due(n) ? `<span class="due">มา ${due(n)}</span>` : ''}<span class="bd"><span class="no">${sp(n) ? STAR : n}</span><span class="t">${lines(t)}</span></span>`;
     if (sec) { b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => go(n, 'pick'); }
-    else { b.setAttribute('aria-disabled', 'true'); b.onclick = () => toast(`บทที่ ${n} ยังไม่มีคลิป ทำเสร็จแล้วจะขึ้นตรงนี้`); }
+    else { b.setAttribute('aria-disabled', 'true'); b.onclick = () => toast(due(n) ? `บทที่ ${n} มาวันที่ ${due(n)} รอดูตรงนี้ได้เลย` : `บทที่ ${n} ยังไม่มีคลิป ทำเสร็จแล้วจะขึ้นตรงนี้`); }
     li.append(b); return li;
   });
   $('list').replaceChildren(...cards.filter((_, i) => !CH[i][2])); $('extra').replaceChildren(...cards.filter((_, i) => CH[i][2]));
@@ -282,7 +287,7 @@ function vidFail(e) {
 }
 async function openVid(n) {
   const me = vrun, [t, sec] = CH[n - 1], src = `${dir(n)}/v.m3u8?v=${V}`; vnow = n; mem.last = n; save();
-  const next = CH.findIndex((c, i) => i >= n && c[1]) + 1, rest = CH.map((c, i) => c[1] ? 0 : i + 1).filter(Boolean);
+  const next = CH.findIndex((c, i) => i >= n && c[1]) + 1, off = CH.map((c, i) => c[1] ? 0 : i + 1).filter(Boolean), rest = off.filter(x => !due(x));
   scrollTo(0, 0); $('vt').textContent = nm(n); $('vh').textContent = flat(t);
   vid.poster = `${dir(n)}/poster.webp?v=${V}`; vid.controls = false; vid.setAttribute('aria-label', `วิดีโอ${nm(n)} ${flat(t)}`);
   $('vErr').hidden = true; $('vWait').hidden = true; $('vPlay').hidden = false;
@@ -290,7 +295,7 @@ async function openVid(n) {
   $('vAt').textContent = at ? `ดูต่อจากนาทีที่ ${mmss(at)}` : `ความยาว ${mmss(sec)} นาที`;
   $('vSay').hidden = true; $('vRead').onclick = waitRead($('vSay'), NOBOOK);
   $('vNext').hidden = !next; if (next) $('vNext').textContent = sp(next) ? 'ดูตอนพิเศษ' : `ดูวิดีโอบทที่ ${next}`; $('vNext').onclick = () => location.replace('#v' + next);
-  $('vMore').hidden = !CH[n] || !!CH[n][1]; $('vMore').textContent = `บทที่ ${rest.join(' และ ')} ยังไม่มีคลิป ทำเสร็จแล้วจะขึ้นในสารบัญ`;
+  $('vMore').hidden = !CH[n] || !!CH[n][1]; $('vMore').textContent = [rest.length ? `บทที่ ${rest.join(' และ ')} ยังไม่มีคลิป ทำเสร็จแล้วจะขึ้นในสารบัญ` : '', ...off.filter(due).map(x => `บทที่ ${x} มาวันที่ ${due(x)}`)].filter(Boolean).join(' · ');
   $('vRetry').onclick = () => { closeVid(); openVid(n); };
   $('vPlay').onclick = () => { wantPlay = true; $('vPlay').hidden = true; $('vWait').hidden = false; if (hls) hls.startLoad(at || -1); if (apple || hls) start(); };
   const start = () => { const p = vid.play(); if (p) p.catch(e => { if (me === vrun && e.name === 'NotAllowedError') { wantPlay = false; $('vWait').hidden = true; $('vPlay').hidden = false; } }); };
