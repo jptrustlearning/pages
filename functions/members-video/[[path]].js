@@ -2,12 +2,12 @@
 //
 // ทำไมต้องมี: repo นี้เป็น public และ jp-gate.js กันแค่ในเบราว์เซอร์ → ไฟล์วิดีโอที่วางไว้เฉยๆ ใครรู้ที่อยู่ก็โหลดได้
 // วิธีล็อก: ไฟล์คลิป (.ts) ใน repo ถูกเข้ารหัส AES-128 ไว้แล้ว เปิดตรงๆ ไม่ได้ · กุญแจให้เฉพาะคนที่ระบบสมาชิกยืนยันว่ายังใช้ได้
-//   กุญแจแต่ละตอนถูกห่อด้วยกุญแจสาธารณะ (RSA) เก็บใน lock.json ข้างคลิป · กุญแจแกะ (RSA private) เกิดในนี้เอง
+//   กุญแจแต่ละตอนถูกห่อด้วยกุญแจสาธารณะ (RSA) เก็บใน lock.json ข้างคลิป · กุญแจแกะ (RSA private) สร้างในนี้ครั้งเดียว ไม่เคยออกไปไหน
 //   และอยู่ใน R2 เท่านั้น (binding เดิม MARKET_DATA · key members-video/keys-v1.json ไม่ใช่ .csv ทาง /data/ จึงไม่เสิร์ฟ)
 //   ห้ามลบไฟล์นั้นใน R2 — หายแล้วทุกตอนที่ล็อกไว้เปิดไม่ได้ ต้องเข้ารหัสใหม่ทั้งหมด
 //
 // เส้นทาง
-//   GET  /members-video/pub                       กุญแจสาธารณะ ใช้ตอนเข้ารหัสตอนใหม่ (สร้างครั้งแรกครั้งเดียว)
+//   GET  /members-video/pub                       กุญแจสาธารณะ ใช้ตอนเข้ารหัสตอนใหม่
 //   GET  /members-video/check/<ซีรีส์>/<ตอน>       ตอนนี้แกะกุญแจได้ไหม (ตอบแค่ ok ไม่ส่งกุญแจ)
 //   POST /members-video/ticket/<ซีรีส์>/<ตอน>      ส่ง Authorization: Bearer <token สมาชิก> → ได้ที่อยู่คลิปอายุ 2 ชั่วโมง
 //   GET  /members-video/play/<ซีรีส์>/<ตอน>/v.m3u8?t=…   รายการท่อนคลิป (ต้องมีตั๋ว)
@@ -21,8 +21,6 @@ const TICKET_SEC = 7200;
 const SUPA = 'https://rcdukwwcbyryauhqlzmx.supabase.co';
 const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJjZHVrd3djYnlyeWF1aHFsem14Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk5MTY0MDAsImV4cCI6MjA4NTQ5MjQwMH0.rprPmudJYyb6dyhXb9Z9GrtQWEeIX99A2Wrj55PvS54';   // ตัวเดียวกับ jp-gate.js (เปิดเผยได้)
 const RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
-// บัญชีที่ไม่มีข้อมูลสมาชิกเลยและเปิดหลังวันนี้ = ไม่ได้ผ่านการอนุมัติ → ไม่ให้ดู · บัญชีเดิมก่อนหน้านี้ใช้กติกาเดียวกับแอป
-const LEGACY_BEFORE = Date.parse('2026-12-27T00:00:00Z');
 
 const te = new TextEncoder();
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -37,14 +35,9 @@ const no = (status, code) => json({ ok: false, code }, status);
 let KEYS = null;   // เก็บในหน่วยความจำของ worker ไม่ต้องอ่าน R2 ทุกครั้ง
 async function keys(env) {
   if (KEYS) return KEYS;
-  let obj = await env.MARKET_DATA.get(STORE);
-  if (!obj) {
-    const kp = await crypto.subtle.generateKey({ ...RSA, modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']);
-    const body = JSON.stringify({ made: new Date().toISOString(), pub: await crypto.subtle.exportKey('jwk', kp.publicKey), priv: await crypto.subtle.exportKey('jwk', kp.privateKey) });
-    // เขียนเฉพาะตอนที่ยังไม่มี: สองคำขอชนกัน คนมาทีหลังไม่ทับของคนแรก
-    await env.MARKET_DATA.put(STORE, body, { onlyIf: new Headers({ 'if-none-match': '*' }), httpMetadata: { contentType: 'application/json' } });
-    obj = await env.MARKET_DATA.get(STORE);
-  }
+  const obj = await env.MARKET_DATA.get(STORE);
+  // กุญแจถูกสร้างครั้งเดียวเมื่อ 27 ธ.ค. 2026 09:20 (โค้ดสร้างอยู่ใน commit 32e1747) · หายแล้วห้ามสร้างใหม่เงียบๆ เพราะตอนเดิมจะเปิดไม่ได้ทั้งหมด
+  if (!obj) throw new Error('keystore missing');
   const k = JSON.parse(await obj.text());
   const priv = await crypto.subtle.importKey('jwk', k.priv, RSA, false, ['decrypt']);
   const seed = await crypto.subtle.digest('SHA-256', te.encode('jpt-members-video-ticket|' + k.priv.d));
@@ -90,7 +83,7 @@ async function member(request) {
   if (!u || !u.id || u.is_anonymous) return [401, 'bad_login'];
   const a = u.app_metadata || {}, st = a.subscription_status, exp = a.subscription_expires_at, x = exp ? Date.parse(exp) : NaN;
   if (st === 'revoked' || st === 'expired' || (!isNaN(x) && Date.now() > x)) return [403, 'expired'];
-  if (!st && !exp && !(Date.parse(u.created_at) < LEGACY_BEFORE)) return [403, 'not_member'];
+  if (!st && !exp) return [403, 'not_member'];   // ไม่มีข้อมูลสมาชิกเลย = ไม่ผ่านการอนุมัติ (สมาชิกเก่าทุกคนมีวันหมดอายุแล้วตั้งแต่ A31)
   return [200, ''];
 }
 
