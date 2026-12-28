@@ -993,6 +993,85 @@ function pnlClass(v){ return v>0.0001?'pnl-pos':(v<-0.0001?'pnl-neg':'pnl-zero')
 let toastTimer=null;
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
 
+/* ---------- แตกพาร์ (stock split) ----------
+   Yahoo ปรับราคาย้อนหลังให้หลังแตกพาร์ แต่ไม้ที่บันทึกไว้ก่อนหน้ายังเป็นจำนวนหุ้น/ราคาเดิม → มูลค่าต่ำไป f เท่า
+   วิธี: ปรับ "ตอนแสดง" เท่านั้น ข้อมูลที่บันทึก (localStorage / Drive) คงค่าเดิมทุกตัว — ย้อนกลับ = เอาโค้ดนี้ออก
+   - ดูจาก "ราคา" ของแต่ละรายการ ไม่ใช่วันที่อย่างเดียว: ราคาระดับก่อนแตกพาร์เท่านั้นที่ถูกปรับ
+     คนที่แก้จำนวนหุ้นเองแล้ว / บันทึกด้วยราคาที่ Yahoo ปรับแล้ว / ซื้อหลังแตกพาร์ จึงไม่ถูกปรับซ้ำ
+   - ref = จุดกลางราคาต่อเดือน (หลังปรับ) จาก sp500/input_sp500_daily.csv · ราคาเดิมสูงกว่า f เท่า → เส้นแบ่งที่ ref×√f
+   - _sp บนรายการ = ค่าเดิมที่บันทึกไว้ (อยู่ในหน่วยความจำเท่านั้น spKeep ถอดออกก่อนเขียนทุกครั้ง)
+   - b:1 บนรายการขาย = บันทึกหลังมีตัวปรับนี้ จำนวนหุ้นเป็นหน่วยหลังแตกพาร์แล้ว */
+const SPLIT_ALL   = false;                 // true = ทุกคน · false = เฉพาะพอร์ตใน SPLIT_PILOT
+const SPLIT_PILOT = ['6a764c5b', 'f2730872', 'fd35650b'];
+const SPLITS = { SNDK:{ d:'2026-11-20', until:'2026-11-27', f:8, ref:{
+  '2025-02':5.48,'2025-03':6.41,'2025-04':4.64,'2025-05':4.71,'2025-06':5.31,'2025-07':5.49,'2025-08':5.76,'2025-09':9.72,
+  '2025-10':19.16,'2025-11':28.54,'2025-12':27.69,'2026-01':50.79,'2026-02':78.22,'2026-03':79.25,'2026-04':105.67,'2026-05':167.28,
+  '2026-06':236.03,'2026-07':182.26,'2026-08':178.97,'2026-09':211.85,'2026-10':177.20,'2026-11':98.55 } } };
+function spHash(s){ let h=2166136261; s='pr-split:'+s; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(16); }
+let spOnFor=null, spOnVal=false;
+function splitOn(){
+  if(SPLIT_ALL) return true;
+  if(spOnFor!==D){ spOnFor=D; spOnVal=!!(D && Array.isArray(D.portfolios) && D.portfolios.some(p=>p && SPLIT_PILOT.includes(spHash(String(p.id))))); }
+  return spOnVal;
+}
+function splitOf(tk){ return Object.prototype.hasOwnProperty.call(SPLITS,tk)&&splitOn() ? SPLITS[tk] : null; }
+/* ราคานี้ ณ วันนี้ เป็นหน่วยก่อนแตกพาร์ไหม (until เผื่อสลิปที่ลงวันที่ไทยช้ากว่าวันตลาด) */
+function splitRaw(sp, date, price){
+  if(!sp || !date || date>sp.until || !(price>0)) return false;
+  const m=sp.ref[String(date).slice(0,7)];
+  return !!m && price > m*Math.sqrt(sp.f);
+}
+function splitScale(it, sp){ it._sp={shares:it.shares, price:it.price}; it.shares*=sp.f; it.price/=sp.f; }
+function splitApply(){
+  if(!D || !splitOn()) return;
+  D.lots.forEach(l=>{
+    const sp=splitOf(l.ticker); if(!sp) return;
+    if(!l._sp && splitRaw(sp, l.date, l.price)) splitScale(l, sp);
+    const ss=lotSells(l.id);
+    ss.forEach(s=>{ if(!s._sp && splitRaw(sp, s.date, s.price)) splitScale(s, sp); });
+    /* ขายหลังแตกพาร์ตอนแอปยังโชว์จำนวนหุ้นเดิม แล้วกด "ขายทั้งหมด" → แอปบันทึกแค่จำนวนเดิม ทั้งที่จริงขายครบทุกหุ้น
+       ปิดไม้พอดีเท่านั้นจึงถือว่าขายหมด · ขายบางส่วน = จำนวนตามที่กรอก */
+    if(l._sp && !ss.some(s=>s._sp && s._sp.all)){
+      const old=ss.filter(s=>!s.b), late=old.filter(s=>!s._sp);
+      const left=l._sp.shares - old.reduce((a,s)=>a+(s._sp? s._sp.shares : s.shares),0);
+      if(late.length && Math.abs(left)<DUST_SHARES){
+        const c=late.reduce((a,s)=> ((s.createdAt||0)>=(a.createdAt||0)? s : a));
+        const rest=l.shares - old.reduce((a,s)=>a+(s===c?0:s.shares),0);
+        if(rest>c.shares){ c._sp={shares:c.shares, price:c.price, all:1}; c.shares=rest; }
+      }
+    }
+  });
+}
+/* JSON.stringify replacer: เขียนค่าเดิมที่ผู้ใช้บันทึกไว้เสมอ */
+function spKeep(k, v){
+  if(!v || typeof v!=='object' || !v._sp) return v;
+  const c={}; for(const p in v){ if(p!=='_sp') c[p]=v[p]; }
+  c.shares=v._sp.shares; c.price=v._sp.price; return c;
+}
+/* ผู้ใช้แก้ไม้เอง = ค่าที่เห็นบนจอ (หลังแตกพาร์) คือค่าที่ตั้งใจบันทึก ทั้งไม้และรายการขายของไม้นั้น */
+function splitBake(l){
+  if(!l._sp && !lotSells(l.id).some(s=>s._sp)) return;
+  delete l._sp; lotSells(l.id).forEach(s=>{ delete s._sp; s.b=1; });
+}
+function splitMark(s, tk){ if(splitOf(tk)) s.b=1; return s; }
+/* สลิปเก่าที่ยังรอตรวจ: ราคาก่อนแตกพาร์ → หน่วยเดียวกับจอ */
+function splitSlip(pd, tk){
+  const sp=splitOf(tk); if(!pd || !sp || !splitRaw(sp, pd.date, Number(pd.price))) return pd;
+  return Object.assign({}, pd, {price:pd.price/sp.f, shares: pd.shares>0? pd.shares*sp.f : pd.shares});
+}
+function splitTag(l){ const sp=l._sp&&splitOf(l.ticker); return sp? ' · <span style="color:var(--gold-dark)">ปรับแตกพาร์ '+sp.f+':1 แล้ว</span>' : ''; }
+/* ราคาย้อนหลังที่ใช้คำนวณ: แถวก่อนแตกพาร์ที่เคยเก็บไว้แบบเดิม → ÷f (ไม่แก้ PRICES ที่เก็บ) */
+const spView=new WeakMap();
+function pser(tk){
+  const p=PRICES[tk]; if(!p) return p;
+  const sp=splitOf(tk); if(!sp || !Array.isArray(p.dates) || !Array.isArray(p.closes)) return p;
+  let v=spView.get(p); if(v) return v;
+  const k=p.dates.map((d,i)=> d<sp.d && splitRaw(sp, d, p.closes[i]) ? sp.f : 1);
+  const cut=a=> Array.isArray(a)? a.map((x,i)=> x==null? x : x/(k[i]||1)) : a;
+  v= k.some(x=>x!==1)? Object.assign({}, p, {closes:cut(p.closes), highs:cut(p.highs), lows:cut(p.lows)}) : p;
+  spView.set(p, v); return v;
+}
+
 /* ---------- STORAGE ---------- */
 function freshData(){ return { v:1, owner:'', portfolios:[{id:uid(),name:'พอร์ตหลัก',color:PORT_COLORS[0],targets:{},tolerance:0}], lots:[], sells:[], pending:[] }; }
 function normalizeData(){
@@ -1007,6 +1086,7 @@ function normalizeData(){
     D.portfolios.forEach(p=>{ if(p.tolerance===2) p.tolerance=0; });
     D.migTol0=1;
   }
+  splitApply();
 }
 function loadLocal(){
   try{ D = JSON.parse(localStorage.getItem(LS_DATA)) || null; }catch(e){ D=null; }
@@ -1033,7 +1113,7 @@ function localSnapshot(){
 }
 function persistLocal(){
   let ok=true;
-  try{ localStorage.setItem(LS_DATA, JSON.stringify(localSnapshot())); }
+  try{ localStorage.setItem(LS_DATA, JSON.stringify(localSnapshot(), spKeep)); }
   catch(e){ ok=false; console.warn('localStorage write failed', e); }
   try{ localStorage.setItem(LS_PRICES, JSON.stringify(PRICES)); }catch(e){}
   lastLocalOk=ok;
@@ -1223,17 +1303,17 @@ function lotAmount(l){ return l.amount!=null? l.amount : l.shares*l.price; }
 function lotSells(lotId){ return D.sells.filter(s=>s.lotId===lotId); }
 function soldShares(lot){ return lotSells(lot.id).reduce((a,s)=>a+s.shares,0); }
 function remShares(lot){ const r=lot.shares - soldShares(lot); return r < DUST_SHARES ? 0 : r; }
-function lastClose(tk){ const p=PRICES[tk]; return (p&&p.closes.length)? p.closes[p.closes.length-1] : null; }
+function lastClose(tk){ const p=pser(tk); return (p&&p.closes.length)? p.closes[p.closes.length-1] : null; }
 function priceInfo(lot){
   const c=lastClose(lot.ticker);
-  if(c!=null){ const p=PRICES[lot.ticker]; return {price:c, date:p.dates[p.dates.length-1], stale:false}; }
+  if(c!=null){ const p=pser(lot.ticker); return {price:c, date:p.dates[p.dates.length-1], stale:false}; }
   return {price:lot.price, date:lot.date, stale:true}; // fallback: buy price
 }
 /* ---------- DAILY CHANGE = ราคาปิดล่าสุด เทียบราคาปิดวันทำการก่อนหน้า ----------
    อ่านจาก PRICES อย่างเดียว (closes 2 ตัวท้าย) ไม่มีการเขียน/ไม่แตะ D หรือ rev
    series สั้นกว่า 2 แท่ง (เช่น เพิ่งซื้อวันนี้) = null → แสดง '—'                     */
 function dayChange(tk){
-  const p=PRICES[tk]; if(!p || !Array.isArray(p.closes) || p.closes.length<2) return null;
+  const p=pser(tk); if(!p || !Array.isArray(p.closes) || p.closes.length<2) return null;
   const n=p.closes.length, last=p.closes[n-1], prev=p.closes[n-2];
   if(last==null || !(prev>0)) return null;
   return {last, prev, diff:last-prev, pct:(last-prev)/prev*100, date:p.dates[n-1], prevDate:p.dates[n-2]};
@@ -1438,7 +1518,7 @@ function renderLots(){
     return '<div class="lot-card '+(status==='closed'?'closed':'')+'">'
       +'<div class="lot-head"><div style="flex:1;min-width:0">'
       +'<div class="lot-ticker-row"><span class="lot-ticker">'+esc(l.ticker)+'</span>'+badge+grpChip(l)+(pi.stale&&rem>0?'<span class="lot-badge stale" title="ยังไม่มีราคาจากตลาด ใช้ราคาซื้อแทน">ราคาไม่อัพเดต</span>':'')+'</div>'
-      +'<div class="lot-meta">'+(pname?esc(pname)+' · ':'')+'ซื้อ '+esc(l.date)+' @ $'+l.price.toFixed(4)+'<br>'+fmtSh(l.shares)+' Shares · ลงทุน '+fmtUSD(lotAmount(l))+(rem>0&&st.curVal>0?' · <b style="color:var(--gold-dark)">'+(pv/st.curVal*100).toFixed(1)+'% ของพอร์ต</b>':'')+'</div>'
+      +'<div class="lot-meta">'+(pname?esc(pname)+' · ':'')+'ซื้อ '+esc(l.date)+' @ $'+l.price.toFixed(4)+'<br>'+fmtSh(l.shares)+' Shares'+splitTag(l)+' · ลงทุน '+fmtUSD(lotAmount(l))+(rem>0&&st.curVal>0?' · <b style="color:var(--gold-dark)">'+(pv/st.curVal*100).toFixed(1)+'% ของพอร์ต</b>':'')+'</div>'
       +'</div>'+slip
       +(rem>0?'<div class="lot-pnl"><div class="lot-pnl-val '+pnlClass(pnl)+'">'+fmtUSDsigned(pnl)+'</div><div class="lot-pnl-pct '+pnlClass(pnl)+'">'+fmtPct(pnlPct,true)+'</div>'+dayLineHtml(dc, dc? rem*dc.diff : null)+'</div>':'')
       +'</div>'
@@ -1756,7 +1836,7 @@ async function fetchBuyPrice(){
   await ensureHistory(tk, date);
   const idx=closeIdxOn(tk, date);
   if(idx>=0){
-    const p=PRICES[tk], effDate=p.dates[idx];
+    const p=pser(tk), effDate=p.dates[idx];
     $('fPrevPrice').value=p.closes[idx].toFixed(4);
     buyRange=priceRangeAt(tk, idx);
     $('fPriceHint').textContent='ราคาปิด '+tk+' ณ '+effDate+(effDate!==date?' (วันก่อนหน้า — วันที่เลือกตลาดปิด)':'')
@@ -1790,6 +1870,7 @@ function submitLot(){
   if(editLotId){
     const l=D.lots.find(x=>x.id===editLotId); if(!l) return;
     if(shares < soldShares(l)){ err.textContent='จำนวนหุ้นน้อยกว่าที่ขายไปแล้ว ('+fmtSh(soldShares(l))+')'; err.classList.remove('hidden'); return; }
+    splitBake(l);
     Object.assign(l,{ticker:tk,price,shares,amount,date,portfolioId:pid});
   }else{
     const lot={id:uid(),ticker:tk,price,shares,amount,date,portfolioId:pid,slip:null,createdAt:Date.now()};
@@ -1799,6 +1880,7 @@ function submitLot(){
     }
     D.lots.push(lot);
   }
+  splitApply();
   saveData(); closeModal('mdlLot');
   toast(editLotId?'แก้ไขแล้ว':'บันทึกเข้าพอร์ตแล้ว ✓ ('+(amount/price).toFixed(6)+' Shares)');
   editLotId=null; pendingToConvert=null;
@@ -1821,7 +1903,7 @@ function openSellModal(lotId, fromPendingId){
   sellLotId=lotId; const l=D.lots.find(x=>x.id===lotId); if(!l) return;
   sellAllArmed=false;
   sellPendingId=fromPendingId||null;
-  const pd = sellPendingId? D.pending.find(p=>p.id===sellPendingId) : null;
+  const pd = splitSlip(sellPendingId? D.pending.find(p=>p.id===sellPendingId) : null, l.ticker);
   const rem=remShares(l);
   sellMode = (pd && pd.shares>0)? 'shares' : 'usd';
   document.querySelectorAll('#sModeSeg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===sellMode));
@@ -1883,7 +1965,7 @@ function onSellDateInput(){
     await ensureHistory(l.ticker, l.date);
     const idx=closeIdxOn(l.ticker, date);
     if(idx>=0){
-      const p=PRICES[l.ticker], effDate=p.dates[idx];
+      const p=pser(l.ticker), effDate=p.dates[idx];
       $('sPrevPrice').value=p.closes[idx].toFixed(4);
       sellRange=priceRangeAt(l.ticker, idx);
       $('sPriceHint').textContent='ราคาปิด '+l.ticker+' ณ '+effDate+(effDate!==date?' (วันก่อนหน้า)':'')
@@ -1922,7 +2004,7 @@ function submitSell(){
     if(pd){ carrySlip(sell, pd); D.pending=D.pending.filter(p=>p.id!==sellPendingId); }
     sellPendingId=null;
   }
-  D.sells.push(sell);
+  D.sells.push(splitMark(sell, l.ticker)); splitApply();
   saveData(); closeModal('mdlSell'); renderAll(); renderPending();
   toast('บันทึกการขายแล้ว · Realized '+fmtUSDsigned((price-l.price)*shares));
 }
@@ -2046,7 +2128,7 @@ function closeIdxOn(tk, date){
   return ans;
 }
 function priceRangeAt(tk, idx){
-  const p=PRICES[tk];
+  const p=pser(tk);
   if(!p || idx<0 || !Array.isArray(p.highs) || !Array.isArray(p.lows) || !p.highs.length) return null;
   const s=Math.max(0,idx-1), e=Math.min(p.highs.length-1,idx+1);
   let mn=Infinity,mx=-Infinity;
@@ -2054,7 +2136,7 @@ function priceRangeAt(tk, idx){
   return isFinite(mn)&&isFinite(mx)? {min:mn,max:mx,days:e-s+1} : null;
 }
 function closeOn(tk, date, fallback){
-  const p=PRICES[tk];
+  const p=pser(tk);
   if(!p||!p.dates.length) return fallback;
   // binary-ish walk back: last close <= date
   let lo=0,hi=p.dates.length-1,ans=-1;
@@ -2580,7 +2662,7 @@ function msLots(){
 function msPriceVal(){ return parseFloat($('msPrice').value)||0; }
 function openMultiSell(tk, pendingId){
   msTicker=tk; msPendingId=pendingId||null; msOrder=[]; msMode='usd'; msRange=null; msAllArmed=false;
-  const pd = msPendingId? D.pending.find(p=>p.id===msPendingId) : null;
+  const pd = splitSlip(msPendingId? D.pending.find(p=>p.id===msPendingId) : null, tk);
   const lots=msLots();
   const cap=lots.reduce((a,l)=>a+remShares(l),0);
   $('msTitle').textContent='ขาย '+tk+(pd?' (จากสลิป)':'');
@@ -2610,7 +2692,7 @@ function onMsDate(){
     await ensureHistory(msTicker, lots[0].date);
     const idx=closeIdxOn(msTicker, date);
     if(idx>=0){
-      const p=PRICES[msTicker], effDate=p.dates[idx];
+      const p=pser(msTicker), effDate=p.dates[idx];
       $('msPrice').value=p.closes[idx].toFixed(4);
       msRange=priceRangeAt(msTicker, idx);
       $('msPriceHint').textContent='ราคาปิด '+msTicker+' ณ '+effDate+(effDate!==date?' (วันก่อนหน้า)':'')+(msRange?' · ช่วงที่อนุญาต $'+msRange.min.toFixed(4)+' — $'+msRange.max.toFixed(4):'')+' — แก้ได้';
@@ -2742,8 +2824,9 @@ function msSubmit(){
     const sell={id:uid(),lotId:id,shares:cut,price,date,createdAt:Date.now()};
     if(first && pd && (pd.slip||pd.slipId)){ carrySlip(sell, pd); first=false; }
     pnl+=(price-l.price)*cut;
-    D.sells.push(sell);
+    D.sells.push(splitMark(sell, l.ticker));
   });
+  splitApply();
   if(msPendingId){ D.pending=D.pending.filter(p=>p.id!==msPendingId); msPendingId=null; }
   saveData(); closeModal('mdlMs'); renderAll(); renderPending();
   toast('บันทึกการขาย '+cutLots.length+' ไม้ · Realized '+fmtUSDsigned(pnl));
@@ -3268,7 +3351,7 @@ async function absorbInlinePrices(j, interactive){
 }
 async function drivePush(interactive){
   const revAtStart=Number(D.rev)||0;
-  const payload=JSON.stringify({data:D, rev:revAtStart, savedAt:new Date().toISOString()});
+  const payload=JSON.stringify({data:D, rev:revAtStart, savedAt:new Date().toISOString()}, spKeep);
   let fileId=await driveFindDataFile(interactive);
   if(fileId){
     await gapi('https://www.googleapis.com/upload/drive/v3/files/'+fileId+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:payload}, interactive);
