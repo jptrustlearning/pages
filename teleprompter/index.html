@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทหน้ากล้อง</title>
+<meta name="claude:search" content="A phone teleprompter with a built-in video recorder, in Thai. A person pastes a script, sees it scroll in a dark box right under the front camera lens while filming, and the saved 9:16 clip shows only their face, never the text. Optional live beauty filters smooth skin, and sliders slim the face or enlarge the eyes. Black camera screen, coral record button, white script sheet. Also known as เครื่องบอกบท, prompter, TikTok script recorder.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex"><!-- ช่วงทดสอบ: ยังไม่ให้ Google เก็บหน้านี้ -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="บทหน้ากล้อง">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Noto+Sans+Thai+Looped:wght@500;600&display=swap">
+<style>
+:root{--coral:#ff4b5c;--ink:#17141c;--soft:#6b6573;--tint:#fff0f1;--line:#e6e1e8;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#000;overscroll-behavior:none}
+body{color-scheme:dark;color:#fff;font:500 16px/1.5 Anuphan,"Noto Sans Thai",Thonburi,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:relative;height:100%;max-width:max(480px,100dvh*9/16);margin:auto;overflow:hidden;background:#000}
+#frame{position:absolute;inset:0 0 auto;margin:auto;aspect-ratio:9/16;width:min(100%,100dvh*9/16);overflow:hidden;border-radius:0 0 20px 20px;background:#f2a7a0}
+#frame>svg,#cam,#fx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam.flip,#fx.flip{transform:scaleX(-1)}
+#shade{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#000c);pointer-events:none}
+</style>
+<main id="stage">
+  <div id="frame">
+    <svg id="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#f2a7a0" d="M0 0h360v640H0z"/>
+      <circle cx="262" cy="236" r="92" fill="#f9c9bd"/>
+      <path fill="#e38b88" d="M0 470c70-24 130-10 190-26s120-20 170-6v202H0z"/>
+      <path fill="#2b1d2c" d="M180 222c-66 0-98 46-98 112 0 58-16 96-30 128h256c-14-32-30-70-30-128 0-66-32-112-98-112z"/>
+      <path fill="#d98a72" d="M152 420h56v62c0 18-56 18-56 0z"/>
+      <path fill="#fff" d="M40 640c2-92 40-136 112-150 14 22 42 22 56 0 72 14 110 58 112 150z"/>
+      <path fill="#e9e1ea" d="M208 490c72 14 110 58 112 150h-72c4-64-8-112-40-150z"/>
+      <path fill="#f1b199" d="M118 330c0-50 26-78 62-78s62 28 62 78c0 62-30 106-62 106s-62-44-62-106z"/>
+      <path fill="#e39b84" d="M214 268c18 14 28 36 28 62 0 62-30 106-62 106 30-20 48-60 48-104 0-26-4-48-14-64z"/>
+      <path fill="#2b1d2c" d="M112 342c-4-62 24-102 68-102s72 40 68 102c-10-40-26-62-46-74-22 22-58 34-78 36-6 10-10 22-12 38z"/>
+      <g fill="#2b1d2c"><ellipse cx="156" cy="342" rx="7" ry="8"/><ellipse cx="204" cy="342" rx="7" ry="8"/></g>
+      <g fill="#fff"><circle cx="157" cy="337" r="2.6"/><circle cx="205" cy="337" r="2.6"/></g>
+      <g fill="none" stroke="#2b1d2c" stroke-width="4" stroke-linecap="round"><path d="M143 324q12-8 24-2M193 322q12-6 24 2"/></g>
+      <path fill="#c5455a" d="M160 388q20 8 40 0-4 20-20 20t-20-20z"/>
+    </svg>
+    <video id="cam" playsinline muted autoplay hidden></video>
+    <canvas id="fx" hidden></canvas>
+    <div id="shade"></div>
+  </div>
+
+<style>
+#panel{position:absolute;z-index:2;top:0;padding-top:var(--st);left:0;right:0;margin:auto;width:86%;height:34%;border-radius:0 0 20px 20px;background:rgb(12 9 16/var(--a,.5));touch-action:none;cursor:grab}
+#panel.left{margin-left:0}#panel.right{margin-right:0}
+#view{position:relative;height:100%;overflow:hidden;-webkit-mask:linear-gradient(#0000 0,#000 9%,#000 76%,#0004);mask:linear-gradient(#0000 0,#000 9%,#000 76%,#0004)}
+#text{position:absolute;left:30px;right:18px;top:0;white-space:pre-wrap;overflow-wrap:break-word;font:600 26px/1.5 "Noto Sans Thai Looped",Anuphan,"Noto Sans Thai",Thonburi,sans-serif;color:var(--tc,#fff);will-change:transform;text-shadow:0 1px 3px #0006}
+#panel.paper{background:rgb(255 255 255/max(var(--a,.5),.55))}#panel.paper #text{text-shadow:none}
+#mark{position:absolute;left:0;width:0;height:0;border:9px solid transparent;border-left:14px solid var(--coral);border-right:0;transform:translateY(-50%)}
+#grip{position:absolute;left:0;right:0;bottom:-22px;height:44px;touch-action:none;cursor:ns-resize;display:grid;place-items:center}
+#grip::after{content:"";width:44px;height:5px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px #0003}
+#paused{position:absolute;right:10px;bottom:12px;padding:3px 11px;border-radius:99px;background:#fff;color:var(--ink);font-size:13px}
+</style>
+  <section id="panel" aria-label="บทที่กำลังเลื่อน" tabindex="0" role="button">
+    <div id="view"><div id="text"></div></div>
+    <i id="mark"></i>
+    <span id="paused" hidden>บทหยุดอยู่ แตะเพื่อเลื่อนต่อ</span>
+    <div id="grip" aria-hidden="true"></div>
+  </section>
+
+<style>
+#tools{position:absolute;z-index:3;right:6px;bottom:calc(110px + var(--sb));display:grid;gap:4px}
+@media(max-height:640px){#tools{gap:6px}#tools .tool{font-size:0}#tools svg{width:40px;height:40px}}
+.tool{width:58px;display:grid;justify-items:center;gap:1px;font-size:13px;line-height:1.3;text-shadow:0 1px 4px #000c}
+.tool svg{width:42px;height:42px;padding:9px;border-radius:50%;background:#0c0910a8}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gate{position:absolute;z-index:3;left:16px;right:74px;bottom:calc(190px + var(--sb));padding:14px 16px;border-radius:18px;background:#fff;color:var(--ink)}
+#gate p{margin:0 0 10px;line-height:1.45}
+#count{position:absolute;z-index:4;inset:38% 0 auto;text-align:center;font-size:150px;font-weight:700;line-height:1;text-shadow:0 4px 24px #0009;pointer-events:none}
+.cta{min-height:46px;padding:0 20px;border-radius:99px;background:#d92c43;color:#fff;font-weight:600}
+</style>
+  <nav id="tools" aria-label="เครื่องมือ">
+    <button class="tool" id="bScript"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></svg>บท</button>
+    <button class="tool" id="bFx"><svg class="i" viewBox="0 0 24 24"><path d="M10 4l1.7 5.3L17 11l-5.3 1.7L10 18l-1.7-5.3L3 11l5.3-1.7zM18.5 3v4M16.5 5h4M18 16v5M15.5 18.5h5"/></svg>ฟิลเตอร์</button>
+    <button class="tool" id="bShape"><svg class="i" viewBox="0 0 24 24"><path d="M7.500 4C5 8 5.500 14 8 17.500c1.200 1.700 2.500 2.500 4 2.500s2.800-.8 4-2.500C18.500 14 19 8 16.500 4M.8 12h3.400M3 10l1.600 2L3 14M23.200 12h-3.400M21 10l-1.600 2 1.600 2"/></svg>รูปหน้า</button>
+    <button class="tool" id="bSet"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>ปรับ</button>
+    <button class="tool" id="bFlip"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg>สลับกล้อง</button>
+  </nav>
+  <div id="gate"><p id="gateMsg">สคริปต์อยู่ใต้เลนส์ให้อ่าน แต่ในคลิปจะมีแค่หน้าเรา</p><button class="cta" id="bCam">เปิดกล้อง</button></div>
+  <div id="count" aria-live="assertive" hidden></div>
+
+<style>
+#deck{position:absolute;z-index:3;inset:auto 0 0;padding:0 16px calc(14px + var(--sb));display:grid;gap:12px}
+#pace{justify-self:center;display:flex;align-items:center;gap:2px;border-radius:99px;background:#0c0910b8;font-variant-numeric:tabular-nums}
+#pace button{width:46px;height:46px;font-size:24px;line-height:1;border-radius:50%}
+#pace span{min-width:132px;text-align:center;font-size:15px}
+#row{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;justify-items:center}
+#rec{width:80px;height:80px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center}
+#rec i{width:60px;height:60px;border-radius:50%;background:var(--coral);transition:.18s}
+.rec #rec i,.cnt #rec i{width:32px;height:32px;border-radius:9px}
+.done #rec{animation:p 1s infinite alternate}@keyframes p{to{box-shadow:0 0 0 10px #ff4b5c66}}
+.side{min-width:76px;min-height:52px;padding:0 10px;border-radius:16px;font-size:15px;line-height:1.25;text-shadow:0 1px 4px #000c}
+.side.on{background:#fff;color:var(--ink);text-shadow:none}
+#clock{position:absolute;z-index:3;left:12px;top:46%;padding:5px 13px 5px 30px;border-radius:99px;background:#d92c43;font-variant-numeric:tabular-nums;font-weight:600}
+#clock::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff}
+#clock.hold{background:#0c0910d0}
+.rec #tools,.cnt #tools,.cnt #pace,.fxo #tools,.fxo #deck,.fxo #gate{visibility:hidden}
+#toast{position:absolute;z-index:9;left:16px;right:16px;bottom:calc(186px + var(--sb));margin:auto;width:fit-content;display:flex;gap:14px;align-items:center;padding:11px 16px;border-radius:14px;background:#fff;color:var(--ink);font-size:15px;line-height:1.4}
+body.fxo #toast{bottom:calc(290px + var(--sb))}
+#toast button{color:#c3213a;font-weight:600;min-height:30px;flex:none}
+</style>
+  <span id="clock" hidden>0:00</span>
+  <div id="deck">
+    <div id="pace"><button id="slow" aria-label="เลื่อนช้าลง">−</button><span id="paceTxt"></span><button id="fast" aria-label="เลื่อนเร็วขึ้น">+</button></div>
+    <div id="row"><button class="side" id="bLeft">ซ้อมอ่าน</button><button id="rec" aria-label="เริ่มอัด"><i></i></button><button class="side" id="bTakes" hidden>ดูคลิป</button></div>
+  </div>
+  <div id="toast" role="status" hidden><span></span><button></button></div>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:none;background:#fff;color:var(--ink);color-scheme:light;border-radius:22px 22px 0 0;user-select:text;-webkit-user-select:text}
+dialog::backdrop{background:#0008}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 8px}
+.bar h1{margin:0;font-size:21px;line-height:1.2;font-weight:700}
+.ok{min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}
+#dScript[open]{height:calc(100% - var(--st) - 10px);display:flex;flex-direction:column}
+#list{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;flex:none;scrollbar-width:none}
+#list button{flex:none;max-width:190px;min-height:44px;padding:0 15px;border-radius:13px;background:var(--tint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#list button[aria-pressed=true]{background:#d92c43;color:#fff;font-weight:600}
+#list #add{background:none;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600}
+#edit{flex:1;resize:none;border:0;border-block:1px solid var(--line);outline:0;padding:16px;background:#fff;font:500 19px/1.7 "Noto Sans Thai Looped",Anuphan,"Noto Sans Thai",Thonburi,sans-serif}
+#edit::placeholder{color:#857e8d}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px calc(10px + var(--sb));color:var(--soft);font-size:15px}
+.del{min-height:44px;color:#c3213a;font-weight:600}
+</style>
+<dialog id="dScript" aria-labelledby="h1">
+  <div class="bar"><h1 id="h1">บทของฉัน</h1><button class="ok" id="okScript">เสร็จ</button></div>
+  <div id="list"></div>
+  <textarea id="edit" aria-label="เนื้อบท" placeholder="พิมพ์หรือวางบทตรงนี้ เว้นบรรทัดตรงที่อยากพักหายใจ"></textarea>
+  <div class="foot"><span id="meta"></span><button class="del" id="del">ลบบทนี้</button></div>
+</dialog>
+
+<style>
+#dSet[open]{position:fixed;inset:auto 0 0;z-index:8;height:54%;display:flex;flex-direction:column;box-shadow:0 -10px 40px #0007}
+#opts{overflow-y:auto;padding:0 16px calc(20px + var(--sb));overscroll-behavior:contain}
+.opt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.opt:first-child{border:0}.opt label,.opt>b{font-weight:600}.opt output{color:var(--soft);font-variant-numeric:tabular-nums}
+.opt input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:#d92c43}
+.seg{grid-column:1/-1;display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;border-radius:12px;background:var(--tint);font-size:15px;padding:0 4px}
+.seg button[aria-pressed=true]{background:#d92c43;color:#fff;font-weight:600}
+.opt input[type=checkbox]{appearance:none;width:54px;height:32px;margin:0;border-radius:99px;background:#aba4b1;position:relative;transition:.15s;cursor:pointer}
+.opt input[type=checkbox]::after{content:"";position:absolute;inset:3px auto 3px 3px;width:26px;border-radius:50%;background:#fff;transition:.15s}
+.opt input:checked[type=checkbox]{background:#d92c43}.opt input:checked[type=checkbox]::after{translate:22px}
+.opt small{grid-column:1/-1;font-size:14px;color:var(--soft);line-height:1.45}
+</style>
+<dialog id="dSet" aria-labelledby="h2">
+  <div class="bar"><h1 id="h2">ปรับบทและกล้อง</h1><button class="ok" id="okSet">เสร็จ</button></div>
+  <div id="opts"></div>
+</dialog>
+
+<style>
+#dFx[open],#dShape[open]{position:fixed;inset:auto 0 0;z-index:8;background:#0c0910;color:#fff;color-scheme:dark;padding-bottom:calc(12px + var(--sb))}
+#dFx .ok,#dShape .ok{background:#fff;color:var(--ink)}
+#looks{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
+#looks button{flex:none;width:68px;font-size:14px;line-height:1.3;color:#d9d3de}
+#looks canvas{display:block;width:68px;height:84px;margin-bottom:5px;border-radius:14px;background:#2b2630;object-fit:cover}
+#looks button[aria-pressed=true]{color:#fff;font-weight:600}#looks button[aria-pressed=true] canvas{box-shadow:0 0 0 2px #0c0910,0 0 0 5px var(--coral)}
+#looks.flip canvas{transform:scaleX(-1)}
+#parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:2px 10px 6px}
+#parts button{min-height:76px;font-size:13px;line-height:1.3;color:#d9d3de;white-space:nowrap}
+#parts svg{display:block;width:46px;height:46px;margin:3px auto 5px;padding:10px;border-radius:50%;background:#2b2630}
+#parts button[aria-pressed=true]{color:#fff;font-weight:600}#parts button[aria-pressed=true] svg{background:#d92c43}
+#rows{min-height:46px;max-height:104px;overflow-y:auto;overscroll-behavior:contain;padding:0 16px}
+#rows p{margin:0;padding:10px 0;font-size:15px;line-height:1.5;color:#cfc8d4}
+#rows label{display:grid;grid-template-columns:70px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:15px}
+#rows input{width:100%;height:44px;margin:0;accent-color:var(--coral)}#rows output{text-align:end;font-variant-numeric:tabular-nums}
+#dShape .bar{padding:8px 16px 4px}#none{min-height:44px;padding:0 4px;font-size:15px;color:#ff9aa5}#none:disabled{opacity:.35}
+#shMsg{margin:0;padding:0 16px 6px;font-size:15px;color:#cfc8d4}
+.amt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:2px 16px}
+.amt input{width:100%;height:44px;margin:0;accent-color:var(--coral)}
+.peek{min-height:44px;padding:0 14px;border-radius:99px;background:#2b2630;font-size:15px;touch-action:none}
+.amt.off{opacity:.35;pointer-events:none}
+</style>
+<dialog id="dFx" aria-labelledby="h4">
+  <div class="bar"><h1 id="h4">ฟิลเตอร์หน้า</h1><button class="ok" id="okFx">เสร็จ</button></div>
+  <div id="looks" role="group" aria-label="เลือกฟิลเตอร์"></div>
+  <div class="amt" id="amt"><label for="fxAmt">ความแรง</label><input type="range" id="fxAmt" min="10" max="100" step="5"><button class="peek">กดค้างดูหน้าเดิม</button></div>
+</dialog>
+<dialog id="dShape" aria-label="รูปหน้า">
+  <div class="bar"><button id="none">ปิดทั้งหมด</button><button class="peek">กดค้างดูหน้าเดิม</button><button class="ok" id="okShape">เสร็จ</button></div>
+  <p id="shMsg" role="status" hidden></p>
+  <div id="parts" role="group" aria-label="เปิดหรือปิดส่วนที่จะปรับ เลือกได้หลายอย่าง"></div>
+  <div id="rows"></div>
+</dialog>
+
+<style>
+#dTakes{max-width:none;height:100%;margin:0;border-radius:0;background:#000;color:#fff;color-scheme:dark}
+#dTakes[open]{display:flex;flex-direction:column;align-items:center;padding:calc(6px + var(--st)) 0 calc(14px + var(--sb))}
+#dTakes>*{width:100%;max-width:560px}
+#play{flex:1;min-height:0;background:#000;object-fit:contain}
+#dTakes .ok{background:#2b2630}
+#takes{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px}
+#takes button{flex:none;min-height:44px;padding:0 15px;border-radius:13px;background:#2b2630;font-size:15px}
+#takes button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+#info{margin:0;padding:6px 16px 10px;font-size:15px;color:#cfc8d4}
+.acts{display:flex;gap:10px;padding:0 16px}
+.acts button{flex:1;min-height:52px;border-radius:16px;font-weight:600}
+#save{background:#2b2630}#share,#save:only-child,#share[hidden]+#save{background:#d92c43}
+.busy{opacity:.55;pointer-events:none}
+</style>
+<dialog id="dTakes" aria-labelledby="h3">
+  <div class="bar"><h1 id="h3">คลิปที่อัด</h1><button class="ok" id="again">อัดอีกเทก</button></div>
+  <video id="play" playsinline controls loop></video>
+  <div id="takes"></div>
+  <p id="info"></p>
+  <div class="acts"><button id="share">แชร์ไปแอปอื่น</button><button id="save">บันทึกลงเครื่อง</button></div>
+</dialog>
+
+<script type="module">
+{
+const $=i=>document.getElementById(i), root=document.body, framed=self!==top;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const SAMPLE=`สวัสดีค่ะ นี่คือบทตัวอย่าง ลองอ่านออกเสียงตามไปเรื่อยๆ ตัวหนังสือจะเลื่อนขึ้นเอง
+
+บทอยู่ใกล้เลนส์กล้อง คนดูเลยรู้สึกเหมือนเราคุยกับเขาตรงๆ
+
+ถ้าเลื่อนเร็วหรือช้าไป กดลบหรือบวกข้างล่างได้เลย แม้กำลังอัดอยู่
+
+แตะที่กล่องนี้เพื่อวางบทของเราเอง แล้วกดปุ่มแดงเพื่อเริ่มอัด ในคลิปจะเห็นแค่หน้าเรา ไม่มีตัวหนังสือค่ะ`;
+
+/* ---------- saved state ---------- */
+const DEF={speed:1,target:0,size:26,width:86,height:34,alpha:50,color:'white',lens:'center',count:3,auto:false,mirror:false,ns:true,res:1080,facing:'user',look:'off',amt:70,parts:[],slim:null,vee:null,chin:null,eyes:null,nose:null,lips:null};
+const KEY='tp.v1';
+let st={set:{...DEF},scripts:[{id:1,t:SAMPLE}],cur:1};
+const load=d=>{if(!d||!Array.isArray(d.scripts)||!d.scripts.length)return;const s={...DEF,...d.set};
+  if(!Array.isArray(d.set?.parts))s.parts=d.set?.shp?['slim','vee','chin','eyes','nose','lips'].filter(k=>s[k]):[]; // saved before parts could be switched one by one
+  delete s.shp;st={set:s,scripts:d.scripts,cur:d.cur}};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
+let saveT;const keep=()=>{clearTimeout(saveT);saveT=setTimeout(flush,150);self.claude?.hot?.snapshot?.(()=>st)};
+const flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+addEventListener('pagehide',flush);
+const cur=()=>st.scripts.find(s=>s.id===st.cur)||st.scripts[0];
+const title=s=>s.t.trim().split('\n')[0].slice(0,40)||'บทว่าง';
+
+/* ---------- toast ---------- */
+let toastT;
+const toast=(msg,act,fn,ms=4500)=>{const t=$('toast');clearTimeout(toastT);t.firstChild.textContent=msg;t.lastChild.textContent=act||'';t.lastChild.hidden=!act;t.lastChild.onclick=()=>{t.hidden=true;fn?.()};
+  (document.querySelector('dialog:modal')||$('stage')).append(t);t.hidden=false;toastT=setTimeout(()=>t.hidden=true,ms)};
+
+/* ---------- prompter: p runs 0..1 through the script ---------- */
+const CPS=12; // Thai characters read per second at 1.0x
+const chars=t=>t.replace(/\s/g,'').length;
+const dur=()=>st.set.target||Math.max(2,chars(cur().t)/(CPS*st.set.speed));
+let p=0,run=false,H=0,drag=null,mode='idle'; // idle | count | rec
+let last=0;
+const lineH=()=>st.set.size*1.5;
+const place=()=>{$('text').style.transform=`translate3d(0,${(lineH()*.45-p*Math.max(0,H-lineH()*.2)).toFixed(2)}px,0)`};
+const measure=()=>{H=$('text').offsetHeight;place()};
+const paceText=()=>{const s=st.set,left=dur()*(1-p);$('paceTxt').textContent=(s.target?'จบพอดี ':s.speed.toFixed(1)+'× · ')+(run?'เหลือ ':'')+mmss(left)};
+let shown='';
+const tick=t=>{const dt=Math.min(.1,(t-last)/1000);last=t;
+  if(run&&!drag){p=Math.min(1,p+dt/dur());place();if(p>=1){run=false;ended()}}
+  const k=Math.round(dur()*(1-p))+'|'+run;if(k!==shown){shown=k;paceText()}
+  requestAnimationFrame(tick)};
+let autoT;
+const ended=()=>{if(mode==='rec'){root.classList.add('done');if(st.set.auto)autoT=setTimeout(()=>mode==='rec'&&stop(),1500)}ui()};
+const nudge=d=>{const s=st.set;if(s.target){s.speed=clamp(chars(cur().t)/(CPS*s.target),.4,2.5);s.target=0}
+  s.speed=clamp(Math.round((s.speed+d)*10)/10,.4,2.5);keep();paceText();if($('dSet').open)drawOpts()};
+$('slow').onclick=()=>nudge(-.1);$('fast').onclick=()=>nudge(.1);
+
+const apply=()=>{const s=st.set,P=$('panel'),T=$('text');
+  P.style.width=s.width+'%';P.style.height=s.height+'%';P.style.setProperty('--a',s.alpha/100);
+  P.className=(s.lens==='center'?'':s.lens)+(s.color==='ink'?' paper':'');
+  P.style.setProperty('--tc',{white:'#fff',lemon:'#fff27a',mint:'#9bf5cf',ink:'#17141c'}[s.color]);
+  T.style.fontSize=s.size+'px';$('mark').style.top=`calc(var(--st) + ${lineH()*.95}px)`;
+  T.textContent=cur().t||'แตะตรงนี้เพื่อใส่บท';$('cam').classList.toggle('flip',s.facing==='user');fxShow();measure();paceText()};
+new ResizeObserver(measure).observe($('text'));
+
+/* drag the text, tap to pause or edit */
+$('panel').addEventListener('pointerdown',e=>{if(e.target===$('grip')||mode==='count')return;drag={y:e.clientY,p,move:false};$('panel').setPointerCapture(e.pointerId)});
+$('panel').addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>6)drag.move=true;if(drag.move){p=clamp(drag.p-d/Math.max(1,H),0,1);root.classList.toggle('done',mode==='rec'&&p>=1);place()}});
+const tap=()=>{if(mode==='rec'||run||p>0&&rehearse){if(p<1)run=!run;ui()}else if(mode==='idle')openScript()};
+const up=e=>{if(!drag)return;const m=drag.move;drag=null;clearTimeout(m?autoT:0);if(!m&&e.type==='pointerup')tap()};
+$('panel').addEventListener('pointerup',up);$('panel').addEventListener('pointercancel',up);
+$('panel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();tap()}});
+let g=null;
+$('grip').addEventListener('pointerdown',e=>{g={y:e.clientY,h:st.set.height};$('grip').setPointerCapture(e.pointerId);e.stopPropagation()});
+$('grip').addEventListener('pointermove',e=>{if(!g)return;st.set.height=Math.round(clamp(g.h+(e.clientY-g.y)/$('stage').clientHeight*100,16,62));$('panel').style.height=st.set.height+'%'});
+for(const x of['pointerup','pointercancel'])$('grip').addEventListener(x,e=>{g=null;e.stopPropagation();keep();if($('dSet').open)drawOpts()});
+
+/* ---------- camera ---------- */
+let stream=null,rawOK=null,wake=null,opening=false;
+const cam=$('cam');
+const awake=async()=>{try{if(stream&&!document.hidden)wake=await navigator.wakeLock?.request('screen')}catch{}};
+const closeCam=()=>{stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;cam.srcObject=null;cam.hidden=true;$('art').style.display='';fxShow();wake?.release?.().catch(()=>{});wake=null};
+const WHY=e=>{
+  if(!navigator.mediaDevices?.getUserMedia)return'เบราว์เซอร์นี้เปิดกล้องไม่ได้ ลองเปิดลิงก์นี้ใน Chrome หรือ Safari';
+  if(e.name==='NotFoundError'||e.name==='OverconstrainedError')return'ไม่เจอกล้องหรือไมค์ในเครื่องนี้';
+  if(e.name==='NotReadableError')return'แอปอื่นใช้กล้องหรือไมค์อยู่ ปิดแอปนั้นก่อนแล้วลองอีกครั้ง';
+  return framed?'หน้านี้ยังใช้กล้องไม่ได้ ถ้าอยู่ในแอป Claude ให้เปิดลิงก์ใน Chrome แทน ถ้าเพิ่งกดอนุญาต ให้กดเปิดกล้องอีกครั้ง ระหว่างนี้กดซ้อมอ่านได้'
+    :'ยังไม่ได้อนุญาตกล้องหรือไมค์ แตะไอคอนหน้าที่อยู่เว็บ เลือกสิทธิ์ แล้วอนุญาตทั้งสองอย่าง'};
+async function openCam(){
+  if(opening)return false;opening=true;closeCam();$('bCam').classList.add('busy');
+  const s=st.set,big=s.res===1080;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:s.facing},width:{ideal:big?1920:1280},height:{ideal:big?1080:720},frameRate:{ideal:30}},
+      audio:{echoCancellation:false,noiseSuppression:s.ns,autoGainControl:true}});
+    cam.srcObject=stream;cam.hidden=false;await cam.play().catch(()=>{});
+    for(let i=0;i<40&&!cam.videoWidth;i++)await new Promise(r=>setTimeout(r,50));
+    $('art').style.display='none';$('gate').hidden=true;
+    stream.getTracks().forEach(t=>t.onended=()=>{if(mode==='rec')stop();closeCam();ui()});
+    awake();rawOK=null;fxShow();probe();return true;
+  }catch(e){closeCam();$('gateMsg').textContent=WHY(e);$('gate').hidden=false;return false}
+  finally{opening=false;$('bCam').classList.remove('busy');ui()}
+}
+$('bCam').onclick=openCam;
+$('bFlip').onclick=async()=>{st.set.facing=st.set.facing==='user'?'environment':'user';keep();apply();await openCam()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();if(mode==='rec')stop('หยุดอัดให้แล้ว เพราะออกจากหน้ากล้อง');if(mode==='count')cancel()}else if(stream){if(stream.getVideoTracks()[0]?.readyState!=='live')openCam();else{awake();cam.play().catch(()=>{})}}});
+
+/* The size the picture is really drawn at: phones can report it sideways. */
+const drawn=v=>{const a=v.videoWidth,b=v.videoHeight,m=Math.max(a,b);if(!m||a===b)return{w:a,h:b};
+  const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d',{willReadFrequently:true});x.scale(16/m,16/m);x.drawImage(v,0,0);
+  const bl=x.getImageData(1,14,1,1).data[3],tr=x.getImageData(14,1,1,1).data[3],lo=Math.min(a,b);
+  return bl&&!tr?{w:lo,h:m}:tr&&!bl?{w:m,h:lo}:{w:a,h:b}};
+const TYPES=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.4d0028,mp4a.40.2','video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1.640028,opus','video/mp4','video/webm;codecs=h264,opus','video/webm;codecs=vp9,opus','video/webm'];
+const pick=()=>TYPES.find(t=>self.MediaRecorder?.isTypeSupported(t))||'';
+
+/* Record a blink of silent video and see whether it plays upright. If not, record through a canvas. */
+async function probe(){
+  const me=stream,d=drawn(cam);if(!me||Math.abs(d.w/d.h-9/16)>.02||st.set.mirror){rawOK=false;return}
+  try{
+    const r=new MediaRecorder(new MediaStream(me.getVideoTracks()),{mimeType:pick().replace(/,[^,]*$/,'')||undefined}),c=[];
+    r.ondataavailable=e=>c.push(e.data);r.start();await new Promise(f=>setTimeout(f,450));
+    await new Promise(f=>{r.onstop=f;r.stop()});
+    const v=document.createElement('video'),u=URL.createObjectURL(new Blob(c,{type:r.mimeType}));v.muted=true;v.playsInline=true;v.src=u;
+    await new Promise((f,x)=>{v.onloadeddata=f;v.onerror=x;setTimeout(x,2500)});
+    const q=drawn(v);URL.revokeObjectURL(u);if(me===stream)rawOK=q.h>q.w;
+  }catch{if(me===stream){const t=me.getVideoTracks()[0].getSettings();rawOK=t.height>t.width}}
+}
+
+/* ---------- face filters ----------
+   Drawn with WebGL on #fx. What #fx shows is exactly what gets recorded.
+   1) edge-keeping blur at a third of the size, 2) a wide blur for glow,
+   3) blend the blur into skin-coloured areas only, then light and colour. */
+const LOOKS={
+  off:{n:'ไม่ใช้'},
+  smooth:{n:'ผิวเนียน',s:.95,b:.06},
+  clear:{n:'หน้าใส',s:.85,b:.3,g:.05},
+  pink:{n:'อมชมพู',s:.85,b:.2,k:.9,t:[1.005,.985,1.015],c:1},
+  warm:{n:'แดดอุ่น',s:.7,b:.13,t:[1.05,1.005,.92],c:1.06,g:.06},
+  cool:{n:'โทนเย็น',s:.85,b:.24,t:[.97,1,1.045],c:.95},
+  soft:{n:'นุ่มฟุ้ง',s:1,b:.12,g:.34,f:.05},
+  film:{n:'ฟิล์ม',s:.55,b:.05,t:[1.03,1,.955],c:.84,f:.11}};
+const fx=$('fx');let GL=null,slow=false,peek=false,artSrc=null,fxId=0;
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+const BLUR=`precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 d,z;uniform float R,S;
+void main(){vec2 u=(v-.5)*z+.5;vec3 c=texture2D(t,u).rgb,s=c;float w=1.;
+for(int i=1;i<7;i++){float f=float(i),g=exp(-f*f*S);for(int j=0;j<2;j++){vec3 x=texture2D(t,u+d*(j==0?f:-f)).rgb,q=x-c;float k=g*exp(-dot(q,q)*R);s+=x*k;w+=k;}}
+gl_FragColor=vec4(s/w,1.);}`;
+const LOOK=`precision highp float;varying vec2 v;uniform sampler2D t,a,h;uniform vec2 z;uniform vec3 T;uniform float s,b,g,k,c,f;
+void main(){vec3 o=texture2D(t,(v-.5)*z+.5).rgb,l=texture2D(a,v).rgb,w=texture2D(h,v).rgb;
+float Y=dot(l,vec3(.299,.587,.114)),cb=.5+(l.b-Y)*.564,cr=.5+(l.r-Y)*.713;
+float m=smoothstep(.508,.54,cr)*(1.-smoothstep(.69,.75,cr))*(1.-smoothstep(.485,.515,cb))*smoothstep(.1,.24,Y);
+vec3 d=o-l;float e=1.-smoothstep(.22,.42,length(d));
+o=mix(o,l+d*.2,m*e*s);
+if(b>.005){float B=1.001+b*4.;o=mix(o,log(o*(B-1.)+1.)/log(B),mix(.45,1.,m));}
+o+=m*k*vec3(.035,-.008,.014);
+o=1.-(1.-o)*(1.-w*w*g);
+o*=T;o=mix(vec3(dot(o,vec3(.299,.587,.114))),o,c);o=o*(1.-f*1.4)+f;
+gl_FragColor=vec4(clamp(o,0.,1.),1.);}`;
+function glInit(){
+  if(GL)return GL;const g=fx.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});if(!g)return null;
+  const prog=(f,vs=VS)=>{const P=g.createProgram();for(const[t,c]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,f]]){const h=g.createShader(t);g.shaderSource(h,c);g.compileShader(h);g.attachShader(P,h)}
+    g.bindAttribLocation(P,0,'p');g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))throw Error(g.getProgramInfoLog(P)||'shader');const u={};
+    for(let i=0;i<g.getProgramParameter(P,g.ACTIVE_UNIFORMS);i++){const n=g.getActiveUniform(P,i).name;u[n]=g.getUniformLocation(P,n)}return{P,u}};
+  const tex=(w,h)=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);for(const[k,x]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,x);
+    if(!w)return{t};g.texImage2D(g.TEXTURE_2D,0,g.RGBA,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);return{t,f,w,h}};
+  try{
+    const tri=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,tri);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+    GL={g,prog,tex,tri,blur:prog(BLUR),look:prog(LOOK),src:tex(),A:tex(360,640),B:tex(360,640),C:tex(90,160),D:tex(90,160)};
+  }catch(e){console.warn(e);return null}
+  return GL}
+fx.addEventListener('webglcontextlost',e=>{e.preventDefault();GL=null;if(mode==='rec')stop('ฟิลเตอร์สะดุด หยุดอัดให้แล้ว เก็บส่วนที่อัดได้ไว้');st.set.look='off';st.set.parts=[];fxShow();keep()});
+fx.addEventListener('webglcontextrestored',()=>{GL=null});
+/* Put the current frame on the graphics chip. Returns false when there is no picture yet. */
+let flipC=null;
+function fxLoad(){
+  const G=glInit();if(!G)return false;const{g}=G;let src=stream?cam:artSrc,w,h;if(!src)return false;
+  if(stream){const d=fxSize||(fxSize=drawn(cam));if(!d.w){fxSize=null;return false}w=d.w;h=d.h;
+    if(w!==cam.videoWidth){flipC??=document.createElement('canvas');if(flipC.width!==w||flipC.height!==h){flipC.width=w;flipC.height=h}flipC.getContext('2d').drawImage(cam,0,0);src=flipC}
+  }else{w=src.width;h=src.height}
+  const big=Math.max(9/w,16/h),m=stream&&st.set.mirror&&st.set.facing==='user'?-1:1;G.z=[9/big/w*m,-16/big/h];
+  g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,G.src.t);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,src);
+  return true}
+/* Reshape the face if asked, then make the two blurred copies. */
+function fxWork(){
+  const G=GL,{g}=G;G.in=G.src;G.iz=G.z;const sh=shapeNow();if(sh)warp(sh);
+  if(st.set.look==='off'&&!$('dFx').open)return;
+  const{P,u}=G.blur;g.useProgram(P);g.uniform1i(u.t,0);
+  const go=(from,to,d,z,R,S)=>{g.bindFramebuffer(g.FRAMEBUFFER,to.f);g.viewport(0,0,to.w,to.h);g.bindTexture(g.TEXTURE_2D,from.t);g.uniform2f(u.d,...d);g.uniform2f(u.z,...z);g.uniform1f(u.R,R);g.uniform1f(u.S,S);g.drawArrays(g.TRIANGLES,0,3)};
+  const X=[1/360,0],Y=[0,1/640];
+  go(G.in,G.A,[Math.abs(G.iz[0])/360,0],G.iz,7,.05);go(G.A,G.B,Y,[1,1],7,.05);go(G.B,G.A,X,[1,1],12,.05);go(G.A,G.B,Y,[1,1],12,.05);
+  go(G.B,G.C,[1/90,0],[1,1],0,.08);go(G.C,G.D,[0,1/160],[1,1],0,.08)}
+function fxDraw(name,amt,w,h){
+  const{g,look:{P,u},iz:z}=GL,L=LOOKS[name],n=(v,d)=>d+((v??d)-d)*amt,T=(L.t||[1,1,1]).map(x=>n(x,1));
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,w,h);g.useProgram(P);
+  [[GL.in,'t'],[GL.B,'a'],[GL.D,'h']].forEach(([t,k],i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t.t);g.uniform1i(u[k],i)});
+  g.uniform2f(u.z,...z);g.uniform3f(u.T,...T);for(const k of'sbgkf')g.uniform1f(u[k],n(L[k],0));g.uniform1f(u.c,n(L.c,1));g.drawArrays(g.TRIANGLES,0,3);g.activeTexture(g.TEXTURE0)}
+const fxOn=()=>st.set.look!=='off'&&!!LOOKS[st.set.look]||shapeOn();
+let fxSize=null,thumbT=0,seen=0,done=0,t1=0;
+const fxPaint=()=>fxLoad()&&fxFinish();
+function fxFinish(){
+  if(!GL)return false;const k=slow?720:st.set.res;if(mode!=='rec'&&fx.width!==k){fx.width=k;fx.height=k*16/9}
+  fxWork();
+  if($('dFx').open&&performance.now()-thumbT>500){thumbT=performance.now();
+    $('looks').querySelectorAll('button').forEach(b=>{fxDraw(b.dataset.k,.01*st.set.amt,136,242);b.firstChild.getContext('2d').drawImage(fx,0,fx.height-242+38,136,168,0,0,136,168)})}
+  const s=st.set;fxDraw(peek?'off':s.look,s.amt/100,fx.width,fx.height);return true}
+/* One paint per camera frame. If the phone keeps missing frames, drop the filter to 720p before recording. */
+function fxLoop(id,now,info){
+  if(id!==fxId)return;
+  // The frame on the chip waits for its own face points, so the reshaping never slides off a moving face.
+  if(T.wait&&now-T.at<200)seen++;
+  else{if(T.wait){T.wait=false;fxFinish()}
+    const ask=shapeOn()&&T.ready&&!T.busy&&T.grab();
+    if(fxLoad()){if(ask){T.wait=true;T.at=now;T.send()}else fxFinish()}}
+  if(info&&mode==='idle'&&!slow&&!$('dFx').open&&!$('dShape').open){if(!t1){t1=now;seen=info.presentedFrames;done=0}else{done++;if(now-t1>3000){const all=info.presentedFrames-seen;if(all>20&&done/all<.75){slow=true;if(st.set.res>720)toast('ใช้ฟิลเตอร์อยู่ ลดความชัดเป็น 720p ให้ภาพไม่กระตุก')}t1=0}}}else t1=0;
+  cam.requestVideoFrameCallback?cam.requestVideoFrameCallback((n,i)=>fxLoop(id,n,i)):requestAnimationFrame(n=>fxLoop(id,n))}
+/* Show or hide the filtered picture to match the settings. */
+function fxShow(){
+  const want=fxOn()||$('dFx').open,id=++fxId,s=st.set;fxSize=null;t1=0;T.wait=false;
+  if(shapeOn()&&stream)T.start();else if(!shapeOn()&&!$('dShape').open)T.end();
+  for(const e of[fx,$('looks')])e.classList.toggle('flip',!!stream&&s.facing==='user'&&!s.mirror);fx.hidden=!(fxOn()&&GL);$('bFx').lastChild.textContent=s.look!=='off'&&LOOKS[s.look]?LOOKS[s.look].n:'ฟิลเตอร์';$('bShape').style.color=shapeOn()?'#ff9aa5':'';
+  if(!want)return;if(!glInit()){if(fxOn()){s.look='off';s.parts=[];toast('เครื่องนี้ใช้ฟิลเตอร์ไม่ได้')}return}
+  fx.hidden=!fxOn();if(stream)fxLoop(id,performance.now());else if(artSrc)fxPaint();else artLoad()}
+function artLoad(){const i=new Image(),v=$('art').cloneNode(true);v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',720);v.setAttribute('height',1280);v.removeAttribute('style');
+  i.onload=()=>{const c=document.createElement('canvas');c.width=720;c.height=1280;c.getContext('2d').drawImage(i,0,0,720,1280);artSrc=c;if(!stream)fxPaint()};i.src='data:image/svg+xml;utf8,'+encodeURIComponent(v.outerHTML)}
+const setLook=()=>{for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.k===st.set.look);$('amt').classList.toggle('off',st.set.look==='off');$('fxAmt').value=st.set.amt;thumbT=0;fxShow();keep()};
+$('looks').append(...Object.entries(LOOKS).map(([k,L])=>{const b=document.createElement('button'),c=document.createElement('canvas');c.width=136;c.height=168;b.dataset.k=k;b.append(c,L.n);b.onclick=()=>{st.set.look=k===st.set.look?'off':k;setLook()};return b}));
+$('fxAmt').oninput=()=>{st.set.amt=+$('fxAmt').value;thumbT=0;if(!stream)fxPaint();keep()};
+for(const[x,v]of[['pointerdown',true],['pointerup',false],['pointercancel',false],['pointerleave',false]])for(const b of document.querySelectorAll('.peek'))b.addEventListener(x,()=>{peek=v;if(!stream)fxPaint()});
+for(const b of document.querySelectorAll('.peek'))b.oncontextmenu=e=>e.preventDefault();
+$('bFx').onclick=()=>{if($('dSet').open)$('dSet').close();$('dFx').show();setLook();$('looks').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});ui()};
+$('okFx').onclick=()=>$('dFx').close();$('dFx').addEventListener('close',()=>{peek=false;fxShow();ui()});
+
+/* ---------- face shape ----------
+   lib/face/worker.js finds 41 points on the face in each frame, on this device only.
+   The picture is then drawn on a fine grid whose corners are nudged near those points. */
+const PICK=[10,152,168,234,454,93,323,132,361,58,288,172,397,136,365,150,379,148,377,33,133,159,145,362,263,386,374,48,278,98,327,61,291,0,17,127,356,162,389,21,251],AT=Object.fromEntries(PICK.map((k,i)=>[k,i*2]));
+const ART=[0.505,0.466,0.499,0.674,0.503,0.528,0.338,0.551,0.652,0.552,0.342,0.57,0.648,0.57,0.348,0.589,0.641,0.589,0.36,0.61,0.629,0.61,0.376,0.627,0.614,0.626,0.394,0.64,0.598,0.639,0.416,0.651,0.577,0.65,0.473,0.672,0.525,0.672,0.4,0.534,0.465,0.537,0.428,0.528,0.433,0.54,0.538,0.538,0.602,0.535,0.575,0.529,0.57,0.541,0.464,0.584,0.54,0.584,0.465,0.59,0.537,0.59,0.432,0.609,0.567,0.61,0.501,0.609,0.5,0.641,0.334,0.534,0.657,0.535,0.336,0.516,0.658,0.517,0.345,0.501,0.651,0.502]; // the same points on the drawing, so the sliders can be tried without a camera
+const PARTS={slim:['หน้าเรียว','M7 4C5 8 5 14 7.500 17.500 9 19.300 10.500 20 12 20s3-.7 4.500-2.500C19 14 19 8 17 4'],vee:['วีเชฟ','M5 4c0 7 1.500 11.500 7 16.500C17.500 15.500 19 11 19 4'],chin:['คาง','M5 4c0 8 3 12 7 12s7-4 7-12M12 19v4M10 21l2 2 2-2'],
+  eyes:['ตาโต','M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6'],nose:['จมูกเรียว','M10.500 3c0 6-4 9-4 13 0 2.500 2.500 2.500 5.500 2.500s5.500 0 5.500-2.500c0-4-4-7-4-13'],lips:['ปากอิ่ม','M2 12c4-5 7-5.500 10-3.500 3-2 6-1.500 10 3.500-3 5-6 7-10 7s-7-2-10-7zM2 12c6 1.500 14 1.500 20 0']};
+const shapeOn=()=>st.set.parts.some(k=>st.set[k]);
+const T={ready:false,busy:false,wait:false,id:0,k:0,p:null,v:null,t:0,miss:0,w:null,
+  start(){if(this.w)return;let w;try{w=this.w=new Worker('lib/face/worker.js')}catch{return this.fail()}this.say(0);
+    w.onerror=e=>{e.preventDefault?.();this.fail()};w.onmessage=({data:d})=>{if(w!==this.w)return;if(d.fail){console.warn(d.fail);this.fail()}else if(d.load!=null)this.say(d.load);else if(d.ready){this.ready=true;this.say()}else this.got(d)}},
+  end(){this.w?.terminate();this.w=null;this.ready=this.busy=this.wait=false;this.p=null;this.k=0;this.say()},
+  fail(){this.end();st.set.parts=[];fxShow();drawParts();keep();toast('โหลดตัวจับใบหน้าไม่ได้ เช็กเน็ตแล้วลองอีกครั้ง')},
+  say(x){const m=$('shMsg');m.hidden=x==null;if(x!=null)m.textContent=`กำลังโหลดตัวจับใบหน้า ${Math.round(x*100)}% (ครั้งแรกประมาณ 10 MB)`},
+  grab(){const c=this.c??=new OffscreenCanvas(360,640),x=c.getContext('2d'),d=fxSize||(fxSize=drawn(cam));if(!d.w){fxSize=null;return false}const s=Math.max(360/d.w,640/d.h);x.setTransform(s,0,0,s,(360-d.w*s)/2,(640-d.h*s)/2);x.drawImage(cam,0,0);return true},
+  send(){const img=this.c.transferToImageBitmap();this.busy=true;this.w.postMessage({id:++this.id,img,pick:PICK},[img])},
+  got(d){this.busy=false;const now=performance.now(),dt=clamp((now-this.t)/1000,.008,.2);this.t=now;
+    if(d.pts){this.miss=0;const q=d.pts;
+      if(!this.p||this.k===0){this.p=q;this.v=new Float32Array(q.length)}
+      else for(let i=0;i<q.length;i++){const a=f=>1/(1+1/(6.283*f*dt)),sp=(q[i]-this.p[i])/dt;this.v[i]+=a(1.5)*(sp-this.v[i]);this.p[i]+=a(2.2+26*Math.abs(this.v[i]))*(q[i]-this.p[i])}
+      this.k=Math.min(1,this.k+dt*5)}
+    else{this.miss++;this.k=Math.max(0,this.k-dt*5)}
+    if($('dShape').open){const m=$('shMsg');m.hidden=this.miss<12;if(this.miss>=12)m.textContent='หาหน้าไม่เจอ ขยับให้เห็นทั้งหน้าในกรอบ'}
+    if(this.wait&&d.id===this.id){this.wait=false;fxFinish()}}};
+/* Where to push, in units of picture width with y pointing up. */
+function shapeNow(){
+  const s=st.set,pts=stream?T.p:ART,K=stream?T.k:1;if(!shapeOn()||peek||!pts||!K)return null;
+  const flip=stream&&s.mirror&&s.facing==='user',V=k=>s.parts.includes(k)?(s[k]||0)/100*K:0,R=16/9,P=k=>{const i=AT[k];return[flip?1-pts[i]:pts[i],(1-pts[i+1])*R]};
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=a=>Math.hypot(...a),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],mid=(...k)=>{const q=k.map(P);return[0,1].map(i=>q.reduce((a,b)=>a+b[i],0)/q.length)};
+  const chin=P(152),ax0=sub(P(168),chin),l=len(ax0)||1,ax=ax0.map(x=>x/l),nx=[ax[1],-ax[0]],tall=len(sub(P(10),chin)),W=Math.max(len(sub(P(234),P(454))),tall*.7),side=q=>dot(sub(q,chin),nx);
+  const A=[],rad=[],push=(k,inw,down,r,drop=0)=>{const q=P(k),d=-side(q)*inw,o=[q[0]-ax[0]*drop*W,q[1]-ax[1]*drop*W];A.push(o[0],o[1],nx[0]*d-ax[0]*down,nx[1]*d-ax[1]*down);rad.push(r*W)};
+  const a=V('slim')*.18,b=V('vee')*.21,c=V('chin')*tall*.085,n=V('nose')*.34;
+  for(const[i,j,x,y,z]of[[21,251,.06,0,0],[162,389,.18,0,0],[127,356,.36,0,0],[234,454,.55,.03,0],[93,323,.72,.15,0],[132,361,.85,.35,0],[58,288,1,.7,0],[172,397,1,1,.1],[136,365,.9,1,.3],[150,379,.6,.8,.65]])for(const k of[i,j])push(k,a*x+b*y,c*z,.33);
+  for(const k of[148,377])push(k,a*.3+b*.4,c,.3);push(152,0,c,.32);
+  for(const k of[172,397]){push(k,a*.5+b*.5,0,.33,.3);push(k,a*.2+b*.2,0,.33,.58)} // let the neck follow softly
+  for(const k of[61,291,61,291])push(k,a*.25,c*.2,.24);push(17,0,c*.3,.16);for(const k of[33,133,362,263])push(k,0,0,.2);for(const k of[168,0])push(k,0,0,.16);
+  for(const k of[48,278,98,327])push(k,n,0,.13);
+  while(rad.length<48){A.push(-9,-9,0,0);rad.push(.001)}
+  const e=V('eyes')*.36,E1=mid(33,133,159,145),E2=mid(362,263,386,374),M=mid(0,17,61,291);
+  return{A,rad,ax,S:[...E1,Math.max(len(sub(P(33),P(133))),W*.13)*1.18,e,...E2,Math.max(len(sub(P(362),P(263))),W*.13)*1.18,e,...M,len(sub(P(61),P(291)))*.95,V('lips')*.5]}}
+const WARP=`precision highp float;attribute vec2 p;varying vec2 v;uniform vec4 A[48];uniform float r[48];uniform vec4 S[3];uniform vec2 x,z;
+float f(vec2 e,float r){float t=max(0.,1.-dot(e,e)/(r*r));return t*t;}
+void main(){vec2 q=vec2(p.x,p.y*1.777778),m=vec2(0.);float W=0.;
+for(int i=0;i<48;i++){float t=f(q-A[i].xy,r[i]);m+=A[i].zw*t;W+=t;}m/=max(W,1.);
+for(int i=0;i<2;i++){vec2 e=q-S[i].xy;m+=e*S[i].w*f(e,S[i].z);}
+vec2 e=q-S[2].xy,a=x*dot(e,x);m+=(a+(e-a)*.14)*S[2].w*f(e,S[2].z);
+vec2 b=min(p,1.-p);q+=m*smoothstep(0.,.05,min(b.x,b.y));
+gl_Position=vec4(q.x*2.-1.,q.y*1.125-1.,0.,1.);v=(p-.5)*z+.5;}`;
+function warp(sh){
+  const G=GL,{g}=G,w=fx.width,h=fx.height;
+  if(!G.warp){G.warp=G.prog('precision highp float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}',WARP);const nx=90,ny=160,q=[],ix=[];
+    for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){q.push(x/nx,y/ny);if(x<nx&&y<ny){const i=y*(nx+1)+x,j=i+nx+1;ix.push(i,i+1,j,i+1,j+1,j)}}
+    G.grid=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,G.grid);g.bufferData(g.ARRAY_BUFFER,new Float32Array(q),g.STATIC_DRAW);G.gi=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,G.gi);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),g.STATIC_DRAW);G.gn=ix.length}
+  g.activeTexture(g.TEXTURE0);if(G.W?.w!==w){if(G.W){g.deleteTexture(G.W.t);g.deleteFramebuffer(G.W.f)}G.W=G.tex(w,h)}
+  const{P,u}=G.warp;g.useProgram(P);g.bindFramebuffer(g.FRAMEBUFFER,G.W.f);g.viewport(0,0,w,h);g.bindTexture(g.TEXTURE_2D,G.src.t);
+  g.uniform1i(u.t,0);g.uniform4fv(u['A[0]'],sh.A);g.uniform1fv(u['r[0]'],sh.rad);g.uniform4fv(u['S[0]'],sh.S);g.uniform2f(u.x,...sh.ax);g.uniform2f(u.z,...G.z);
+  g.bindBuffer(g.ARRAY_BUFFER,G.grid);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.drawElements(g.TRIANGLES,G.gn,g.UNSIGNED_SHORT,0);
+  g.bindBuffer(g.ARRAY_BUFFER,G.tri);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);G.in=G.W;G.iz=[1,1]}
+const icon=d=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');p.setAttribute('d',d);s.append(p);return s};
+/* Each part is its own switch: tap for on, tap again for off. Strengths are kept while a part is off. */
+const num=(k,v)=>k!=='chin'||!v?v:v<0?'สั้น '+-v:'ยาว '+v;
+function drawParts(fresh){const s=st.set,on=Object.keys(PARTS).filter(k=>s.parts.includes(k));
+  for(const b of $('parts').children)b.setAttribute('aria-pressed',on.includes(b.dataset.k));$('none').disabled=!on.length;
+  if(!on.length){const t=document.createElement('p');t.textContent='แตะเพื่อใช้ แตะซ้ำเพื่อปิด ใช้พร้อมกันได้';$('rows').replaceChildren(t);return}
+  $('rows').replaceChildren(...on.map(k=>{const l=document.createElement('label'),i=document.createElement('input'),o=document.createElement('output');
+    i.type='range';i.id='sh-'+k;i.min=k==='chin'?-100:0;i.max=100;i.step=5;i.value=s[k];o.textContent=num(k,s[k]);
+    i.oninput=()=>{const was=shapeOn();s[k]=+i.value;o.textContent=num(k,s[k]);if(was!==shapeOn()||!stream)shaped();keep()};l.append(PARTS[k][0],i,o);return l}));
+  if(fresh)$('sh-'+fresh)?.closest('label').scrollIntoView({block:'nearest'})}
+const shaped=()=>{fxShow();if(!stream)fxPaint();keep()};
+$('parts').append(...Object.entries(PARTS).map(([k,[n,d]])=>{const b=document.createElement('button');b.dataset.k=k;b.append(icon(d),n);
+  b.onclick=()=>{const s=st.set,had=s.parts.includes(k);s.parts=had?s.parts.filter(x=>x!==k):[...s.parts,k];if(!had)s[k]||=k==='chin'?-30:40;shaped();drawParts(had?'':k)};return b}));
+$('none').onclick=()=>{const old=st.set.parts;st.set.parts=[];shaped();drawParts();toast('ปิดทั้งหมดแล้ว','เลิกทำ',()=>{st.set.parts=old;shaped();drawParts()})};
+$('bShape').onclick=()=>{if($('dSet').open)$('dSet').close();$('dShape').show();drawParts();fxShow();ui()};
+$('okShape').onclick=()=>$('dShape').close();$('dShape').addEventListener('close',()=>{peek=false;fxShow();ui()});
+
+/* ---------- recording ---------- */
+let mr=null,parts=[],t0=0,held=0,holdAt=0,cv=null,cvStop=null,takes=[],note='',rehearse=false;
+function canvasTrack(){
+  if(fxOn()){const tr=fx.captureStream(30).getVideoTracks()[0];cvStop=()=>{tr.stop();cvStop=null};return tr}
+  const k=st.set.res===1080?1080:720;cv=document.createElement('canvas');cv.width=k;cv.height=k*16/9;
+  const x=cv.getContext('2d',{alpha:false,desynchronized:true}),d=drawn(cam),s=Math.max(cv.width/d.w,cv.height/d.h),tx=(cv.width-d.w*s)/2,ty=(cv.height-d.h*s)/2;
+  const m=st.set.mirror&&st.set.facing==='user';let on=true;
+  const draw=()=>{if(!on)return;m?x.setTransform(-s,0,0,s,cv.width-tx,ty):x.setTransform(s,0,0,s,tx,ty);x.drawImage(cam,0,0);cam.requestVideoFrameCallback?cam.requestVideoFrameCallback(draw):requestAnimationFrame(draw)};
+  draw();const tr=cv.captureStream(30).getVideoTracks()[0];cvStop=()=>{on=false;tr.stop();cv=null;cvStop=null};return tr}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let countId=0;
+const cancel=()=>{countId++;mode='idle';$('count').hidden=true;ui()};
+async function start(){
+  if(mode!=='idle'||opening)return;
+  if($('dSet').open)$('dSet').close();for(const d of['dFx','dShape'])if($(d).open)$(d).close();
+  if(!stream&&!await openCam())return;
+  if(!self.MediaRecorder){toast('เบราว์เซอร์นี้อัดวิดีโอไม่ได้ ลองใช้ Chrome หรือ Safari');return}
+  if(shapeOn()&&!T.ready){toast('รอโหลดตัวจับใบหน้าแป๊บนึง แล้วกดอัดอีกที');return}
+  mode='count';rehearse=false;run=false;p=0;place();root.classList.remove('done');const id=++countId;ui();
+  for(let n=st.set.count;n>0;n--){$('count').textContent=n;$('count').hidden=false;await wait(1000);if(id!==countId)return}
+  $('count').hidden=true;
+  for(let i=0;i<25&&rawOK===null&&!fxOn();i++){await wait(100);if(id!==countId)return}
+  try{
+    const vt=rawOK&&!fxOn()?stream.getVideoTracks()[0]:canvasTrack();
+    mr=new MediaRecorder(new MediaStream([vt,...stream.getAudioTracks()]),{mimeType:pick()||undefined,videoBitsPerSecond:st.set.res===1080?10e6:6e6,audioBitsPerSecond:160000});
+    parts=[];mr.ondataavailable=e=>e.data.size&&parts.push(e.data);mr.onstop=finish;mr.onerror=()=>stop('การอัดสะดุด เก็บส่วนที่อัดได้ไว้ให้แล้ว');
+    mr.start(1000);t0=performance.now();held=0;holdAt=0;note='';mode='rec';run=true;
+  }catch(e){cvStop?.();mode='idle';toast('เริ่มอัดไม่ได้ ลองปิดแล้วเปิดกล้องใหม่ ('+e.name+')')}
+  ui()}
+const secs=()=>((holdAt||performance.now())-t0-held)/1000;
+const stop=why=>{if(mode!=='rec')return;note=typeof why==='string'?why:'';clearTimeout(autoT);mode='idle';run=false;mr.len=secs();
+  if(mr.state!=='inactive')mr.stop();navigator.vibrate?.(40);root.classList.remove('done');p=0;place();ui()};
+const hold=()=>{if(mode!=='rec')return;if(mr.state==='recording'){mr.pause();holdAt=performance.now();run=false}else{held+=performance.now()-holdAt;holdAt=0;mr.resume();run=p<1}ui()};
+function finish(){
+  cvStop?.();const type=(mr.mimeType||'video/mp4').split(';')[0],blob=new Blob(parts,{type});parts=[];
+  if(!blob.size){toast('ไม่มีภาพในคลิปนี้ ลองอัดใหม่');return}
+  const d=new Date(),two=n=>String(n).padStart(2,'0');
+  const t={blob,len:mr.len,n:(takes.at(-1)?.n||0)+1,saved:false,name:`clip_${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`};
+  takes.push(t);t.ready=tidy(t);openTakes(t);if(note)toast(note)}
+
+/* Phones record MP4 in fragments with no total length, which some apps show as 0:00.
+   Repack it, without re-encoding, into an ordinary MP4. If that fails the original is kept. */
+async function tidy(t){
+  if(t.blob.size>400e6)return;
+  try{
+    const M=await import('./lib/mediabunny.min.js'),input=new M.Input({source:new M.BlobSource(t.blob),formats:M.ALL_FORMATS}),target=new M.BufferTarget();
+    const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target}),c=await M.Conversion.init({input,output,showWarnings:false});
+    if(!c.isValid||c.discardedTracks.length)return;
+    await c.execute();if(target.buffer?.byteLength>1000)t.blob=new Blob([target.buffer],{type:'video/mp4'});
+  }catch(e){console.warn('kept original file',e)}}
+
+/* ---------- takes ---------- */
+let sel=null,url='';
+const ext=t=>t.blob.type.includes('webm')?'webm':'mp4';
+const fileOf=t=>new File([t.blob],t.name+'.'+ext(t),{type:t.blob.type});
+async function openTakes(t){
+  sel=t;if(!$('dTakes').open)$('dTakes').showModal();drawTakes();
+  $('share').classList.add('busy');$('save').classList.add('busy');await t.ready;if(sel!==t)return;
+  $('share').classList.remove('busy');$('save').classList.remove('busy');
+  const v=$('play');URL.revokeObjectURL(url);url=URL.createObjectURL(t.blob);v.src=url;v.play().catch(()=>{});
+  let can=false;try{can=!framed&&!!navigator.canShare?.({files:[fileOf(t)]})}catch{}
+  $('share').hidden=!can;drawTakes()}
+const drawTakes=()=>{$('takes').replaceChildren(...takes.map(t=>{const b=document.createElement('button');b.textContent=`เทก ${t.n} · ${mmss(t.len)}${t.saved?' ✓':''}`;b.setAttribute('aria-pressed',t===sel);b.onclick=()=>openTakes(t);return b}));
+  $('info').textContent=`${mmss(sel.len)} นาที · ${(sel.blob.size/1e6).toFixed(1)} MB · ${ext(sel).toUpperCase()}${sel.saved?' · บันทึกแล้ว':' · ยังไม่ได้บันทึก ปิดแอปแล้วคลิปจะหาย'}`;ui()};
+$('save').onclick=async()=>{const t=sel,f=t.name+'.'+ext(t);
+  if(framed){const d=await self.claude?.use?.('downloads');if(!d)return toast('บันทึกจากตรงนี้ไม่ได้ เปิดลิงก์ใน Chrome แทน');
+    try{await d.save({filename:f,data:t.blob})}catch(e){if(e.code!=='declined')toast(e.code==='host_unavailable'?'แอป Claude บันทึกไฟล์ไม่ได้ เปิดลิงก์ใน Chrome แทน':e.code==='too_large'?'ไฟล์ใหญ่เกินไปสำหรับที่นี่ เปิดลิงก์ใน Chrome แทน':'บันทึกไม่สำเร็จ ลองอีกครั้ง');return}
+  }else{const a=document.createElement('a');a.href=url;a.download=f;a.click()}
+  t.saved=true;drawTakes();toast('บันทึกแล้ว ดูได้ในโฟลเดอร์ดาวน์โหลด')};
+$('share').onclick=async()=>{const t=sel;try{await navigator.share({files:[fileOf(t)]});t.saved=true;drawTakes()}catch(e){if(e.name!=='AbortError')toast('แชร์ไม่สำเร็จ กดบันทึกลงเครื่องแทน')}};
+$('again').onclick=()=>$('dTakes').close();
+$('dTakes').addEventListener('close',()=>{$('play').pause();ui()});
+$('bTakes').onclick=()=>openTakes(takes.at(-1));
+addEventListener('beforeunload',e=>{if(mode==='rec'||takes.some(t=>!t.saved))e.preventDefault()});
+
+/* ---------- main buttons ---------- */
+$('rec').onclick=()=>mode==='rec'?stop():mode==='count'?cancel():start();
+$('bLeft').onclick=()=>{if(mode==='rec')return hold();if(rehearse){rehearse=run=false;p=0}else{rehearse=run=true;p=0}place();ui()};
+function ui(){
+  const r=mode==='rec',h=r&&mr?.state==='paused';root.classList.toggle('rec',r);root.classList.toggle('cnt',mode==='count');root.classList.toggle('fxo',$('dFx').open||$('dShape').open);
+  if(rehearse&&!run&&p>=1){rehearse=false;p=0;place()}
+  $('rec').setAttribute('aria-label',r?'หยุดอัด':mode==='count'?'ยกเลิก':'เริ่มอัด');
+  $('bLeft').textContent=r?(h?'อัดต่อ':'พักอัด'):rehearse?'หยุดซ้อม':'ซ้อมอ่าน';$('bLeft').classList.toggle('on',rehearse||h);$('bLeft').style.visibility=mode==='count'?'hidden':'';
+  $('bTakes').hidden=!takes.length;$('bTakes').style.visibility=mode==='idle'?'':'hidden';$('bTakes').textContent=`ดูคลิป (${takes.length})`;
+  $('clock').hidden=!r;$('clock').classList.toggle('hold',h);$('gate').hidden=!!stream||mode!=='idle'||rehearse;
+  $('paused').hidden=run||p>=1||h||!(r||rehearse);$('grip').hidden=r;paceText()}
+setInterval(()=>{if(mode==='rec')$('clock').textContent=mmss(Math.floor(secs()))+(mr.state==='paused'?' พัก':'')},200);
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.repeat||/TEXTAREA|INPUT/.test(e.target.tagName))return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){e.preventDefault();$('rec').click()}
+  if(e.key==='ArrowUp')nudge(.1);if(e.key==='ArrowDown')nudge(-.1)});
+
+/* ---------- scripts ---------- */
+const meta=()=>{const n=chars(cur().t);$('meta').textContent=n?`${n.toLocaleString('th')} ตัวอักษร · อ่านประมาณ ${mmss(dur())}`:'ยังไม่มีบท'};
+const drawList=()=>{const add=document.createElement('button');add.id='add';add.textContent='+ บทใหม่';add.onclick=()=>{const id=Date.now();st.scripts.unshift({id,t:''});choose(id);$('edit').focus()};
+  $('list').replaceChildren(add,...st.scripts.map(s=>{const b=document.createElement('button');b.textContent=title(s);b.setAttribute('aria-pressed',s===cur());b.onclick=()=>choose(s.id);return b}))};
+const choose=id=>{st.cur=id;p=0;$('edit').value=cur().t;drawList();meta();apply();keep()};
+const openScript=()=>{rehearse=run=false;if($('dSet').open)$('dSet').close();for(const d of['dFx','dShape'])if($(d).open)$(d).close();$('edit').value=cur().t;drawList();meta();$('dScript').showModal();$('okScript').focus();ui()};
+$('bScript').onclick=openScript;
+$('edit').oninput=()=>{cur().t=$('edit').value;p=0;const b=$('list').querySelector('[aria-pressed=true]');if(b)b.textContent=title(cur());meta();apply();keep()};
+$('okScript').onclick=()=>$('dScript').close();
+$('dScript').addEventListener('close',()=>{if(st.scripts.length>1)st.scripts=st.scripts.filter(s=>s.t.trim()||s===cur());apply();keep();ui()});
+$('del').onclick=()=>{const s=cur(),i=st.scripts.indexOf(s);if(!s.t&&st.scripts.length===1)return;st.scripts.splice(i,1);if(!st.scripts.length)st.scripts.push({id:Date.now(),t:''});choose(st.scripts[Math.min(i,st.scripts.length-1)].id);
+  toast('ลบบทแล้ว','เลิกทำ',()=>{st.scripts.splice(i,0,s);choose(s.id)},7000)};
+
+/* ---------- settings ---------- */
+let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if($('dSet').open)drawOpts()});
+const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const OPTS=()=>[
+  {k:'target',l:'ให้อ่านจบใน',seg:[[0,'ไม่กำหนด'],[30,'30 วิ'],[60,'60 วิ'],[90,'90 วิ']]},
+  {k:'speed',l:'ความเร็ว',r:[.4,2.5,.1],f:v=>v.toFixed(1)+'×'},
+  {k:'size',l:'ขนาดตัวหนังสือ',r:[18,52,1],f:v=>v},
+  {k:'width',l:'ความกว้างของบท',r:[50,100,1],f:v=>v+'%',s:'ยิ่งแคบ ตายิ่งไม่กวาดซ้ายขวา คนดูจับไม่ได้ว่าอ่าน'},
+  {k:'height',l:'ความสูงของกล่อง',r:[16,62,1],f:v=>v+'%'},
+  {k:'alpha',l:'ความทึบของพื้นหลัง',r:[0,95,5],f:v=>v+'%'},
+  {k:'color',l:'สีตัวหนังสือ',seg:[['white','ขาว'],['lemon','เหลือง'],['mint','เขียว'],['ink','ดำบนขาว']]},
+  {k:'lens',l:'เลนส์หน้าอยู่ตรงไหนของจอ',seg:[['left','ซ้าย'],['center','กลาง'],['right','ขวา']]},
+  {k:'count',l:'นับถอยหลัง',seg:[[0,'ไม่นับ'],[3,'3 วิ'],[5,'5 วิ'],[10,'10 วิ']]},
+  {k:'auto',l:'หยุดอัดเองเมื่อบทจบ',c:1},
+  {k:'mirror',l:'กลับซ้ายขวาเหมือนในจอ',c:1,s:'ปิดไว้ถ้ามีตัวหนังสือในฉาก จะได้ไม่กลับด้าน'},
+  {k:'ns',l:'ตัดเสียงรบกวน',c:1},
+  {k:'res',l:'ความชัด',seg:[[1080,'1080p'],[720,'720p (ไฟล์เล็ก)']]}];
+const setOpt=(k,v)=>{st.set[k]=v;if(k==='speed')st.set.target=0;keep();apply();if((k==='ns'||k==='res')&&stream)openCam();if(k==='mirror'&&stream){rawOK=null;probe()}};
+function drawOpts(){const box=$('opts'),y=box.scrollTop,E=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c);return e};
+  const rows=OPTS().map(o=>{const v=st.set[o.k],id='o-'+o.k,row=E('div',{className:'opt'});
+    if(o.r){const out=E('output',{textContent:o.f(v)}),i=E('input',{type:'range',id,min:o.r[0],max:o.r[1],step:o.r[2]});i.value=v;i.oninput=()=>{setOpt(o.k,+i.value);out.textContent=o.f(+i.value)};i.onchange=drawOpts;row.append(E('label',{htmlFor:id,textContent:o.l}),out,i)}
+    else if(o.c){const i=E('input',{type:'checkbox',id,checked:v});i.onchange=()=>setOpt(o.k,i.checked);row.append(E('label',{htmlFor:id,textContent:o.l}),i)}
+    else{row.append(E('b',{textContent:o.l}),E('div',{className:'seg',role:'group'},...o.seg.map(([x,t])=>{const b=E('button',{textContent:t});b.setAttribute('aria-pressed',x===v);b.onclick=()=>{setOpt(o.k,x);drawOpts()};return b})));row.lastChild.setAttribute('aria-label',o.l)}
+    if(o.s)row.append(E('small',{textContent:o.s}));return row});
+  if(!framed&&!app){const row=E('div',{className:'opt'},E('b',{textContent:'ติดตั้งเป็นแอปบนหน้าจอ'}));
+    if(inst){const b=E('button',{className:'ok',textContent:'ติดตั้ง'});b.onclick=async()=>{inst.prompt();await inst.userChoice;inst=null;drawOpts()};row.append(b)}
+    else row.append(E('small',{textContent:'Android: เมนูสามจุดของ Chrome แล้วเลือกติดตั้งแอป · iPhone: ปุ่มแชร์ของ Safari แล้วเลือกเพิ่มไปยังหน้าจอโฮม'}));rows.push(row)}
+  const rb=E('button',{className:'del',textContent:'คืนค่าเริ่มต้น'});rb.onclick=()=>{const old=st.set;st.set={...DEF,facing:old.facing};keep();apply();drawOpts();if(stream)openCam();toast('คืนค่าแล้ว','เลิกทำ',()=>{st.set=old;keep();apply();drawOpts();if(stream)openCam()})};
+  rows.push(E('div',{className:'opt'},rb));box.replaceChildren(...rows);box.scrollTop=y}
+$('bSet').onclick=()=>{if($('dSet').open)return $('dSet').close();for(const d of['dFx','dShape'])if($(d).open)$(d).close();drawOpts();$('dSet').show()};
+$('okSet').onclick=()=>$('dSet').close();
+
+/* ---------- boot ---------- */
+const boot=async d=>{load(d);apply();ui();requestAnimationFrame(t=>{last=t;tick(t)});document.fonts?.ready.then(measure);
+  if(framed)return;
+  const m=document.createElement('link');m.rel='manifest';m.href='manifest.json';document.head.append(m);
+  const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-192.png';document.head.append(a);
+  navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+  try{const q=await Promise.all(['camera','microphone'].map(n=>navigator.permissions.query({name:n})));if(q.every(x=>x.state==='granted'))openCam()}catch{}};
+self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
